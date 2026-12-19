@@ -116,6 +116,9 @@ Timings are for two cores of an ordinary cloud machine; results depend on the ti
 Other programs: `rle` (restricted run-length search), `sweep` (ranks choices of the first
 runs), `special` (direct three-letter search for special sequences).
 
+`scripts/junction_check.py` is separate from the search: it tests the lifting lemmas of Friedman's
+Section 3 on random strong sequences, by brute force.
+
 ## Open ends
 
 * m(4) is probably larger than 1310741: the runs were stopped by a time limit.
