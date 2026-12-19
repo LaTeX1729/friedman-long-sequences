@@ -242,7 +242,8 @@ stopped by time limits while still improving, so $1310741$ should not be read as
 
 \section{Verification}\label{sec:verify}
 
-Each stored sequence was checked after the fact by programs that share no code with the search.
+Each stored sequence was checked after the fact by the following programs. Programs 1 and 3 share
+no code with the search program; program 2 uses the same block test as the search.
 
 \begin{enumerate}
 \item \emph{Brute force in C.} Every pair $i<j$ is tested with a run-by-run greedy subsequence
@@ -256,8 +257,9 @@ $393219$. It was not run on $y$, where it would need well over an hour; $y$ rest
 \end{enumerate}
 
 All three programs were compared with a direct transcription of the definition (enumerate all
-$i<j$, test $B_i \sub B_j$ letter by letter) on $20000$ and $3000$ random sequences of length up
-to $60$ over two and three letters, with no disagreement. The exhaustive searches built on programs
+$i<j$, test $B_i \sub B_j$ letter by letter) on random sequences over two and three letters, some
+valid and some not: $20000$ sequences of length up to $36$ for the Python program and $3000$ of
+length up to $60$ for the C programs, with no disagreement. The exhaustive searches built on programs
 1 and 2 visit identical numbers of nodes for $m(1)$, $m(2)$, $m(3)$.
 
 A reader who prefers not to trust any of this needs only the run-length strings printed above: the
