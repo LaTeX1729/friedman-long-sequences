@@ -4,7 +4,6 @@
 \usepackage{microtype}
 % standard AMS-LaTeX
 \usepackage{amsmath}
-\usepackage{mathtools}
 \usepackage{amssymb}
 % Fonts. Compile with LuaLaTeX (or XeLaTeX) for New Computer Modern, Book weight.
 % With pdfLaTeX, or where the NewCM fonts are not installed, the fonts are Latin Modern.
@@ -94,9 +93,9 @@
 \setlength{\footskip}{4.125pt}
 \fancyhead{} % clear all header fields
 \fancyhead[C]{\emph{Notes on Long Finite Sequences}}
-\fancyhead[RE,LO]{\emph{Kehowski}}
+\fancyhead[L]{\emph{Kehowski}}
 \fancyfoot{} % clear all footer fields
-\fancyhead[LE,RO]{\emph{\thepage}}
+\fancyhead[R]{\emph{\thepage}}
 \fancyfoot{}
 \fancyfoot{}
 %% END PAGESTYLE
@@ -135,7 +134,7 @@
 \thispagestyle{empty}
 
 \title{Notes on Friedman's \emph{Long Finite Sequences}:\\ a roadmap and the lifting lemmas}
-\date{Preliminary version, December 19, 2026, 09:49 MST}
+\date{Preliminary version, December 19, 2026, 10:35 MST}
 \author{Walter A. Kehowski, PhD, Retd\\[3pt] {\normalsize in collaboration with Claude (Anthropic)}}
 
 \maketitle
@@ -151,14 +150,14 @@ These are study notes on H.~M.~Friedman's paper \emph{Long finite sequences} (20
 
 \paragraph{Purpose.} These notes go through most of H.~M.~Friedman's paper \emph{Long finite sequences} \cite{paper:friedman} line by line. That paper proves $n(1)=3$ and $n(2)=11$, gives a lower bound for $n(3)$ in terms of the Ackermann hierarchy, gives asymptotic upper and lower bounds for $n(k)$, treats related problems for binary sequences, and reports computer explorations by R.~Dougherty that raise the lower bound for $n(3)$.
 
-\paragraph{What is Friedman's and what is not.} The definitions, the statements of theorems and lemmas, and the proofs that carry no mark follow Friedman's paper, in places closely. They are his mathematics, not ours. A citation such as \cite[Lemma~3.11]{paper:friedman} in the heading of a statement gives its number in the paper, and \cite[p.~110]{paper:friedman} gives a page of the published version. In the running text, ``Lemma 3.11'' likewise means Friedman's Lemma 3.11. The numbering produced by this document (for example ``Lemma 3.47'') is its own and does not match the paper.
+\paragraph{What is Friedman's and what is not.} The definitions, the statements of theorems and lemmas, and the proofs that carry no mark follow Friedman's paper, in places closely. They are his mathematics, not ours. A citation such as \cite[Lemma~3.11]{paper:friedman} in the heading of a statement gives its number in the paper, and \cite[p.~110]{paper:friedman} gives a page of the published version. In the running text, a reference followed by a citation, such as ``Lemma 3.11 \cite{paper:friedman}'', is to Friedman's numbering. A reference without a citation, such as ``Lemma 3.47'', is to the numbering of this document, which is its own and does not match the paper.
 
 Everything marked \recon{} is \emph{not} from the paper. These proofs, remarks and sections were reconstructed in December 2026 from the statements alone. Section \ref{s:roadmap}, the roadmap, is entirely of this kind.
 
 \paragraph{Disclaimers.}
 \begin{enumerate}
 \item This is a preliminary and incomplete version. Proofs marked ``Postponed'' or ``To be completed'' have not been written, some sections are only outlined, and passages marked ``(?)'' or ``[Verify]'' are questions the author has not yet resolved. Section \ref{ss:still.open} lists what is open.
-\item The proofs marked \recon{} have not yet been compared with Friedman's proofs, and have not yet been checked line by line by the human author. In two places, Lemmas 3.13 and 3.25, the reconstruction concludes more than the paper states; this may indicate an error here.
+\item The proofs marked \recon{} have not yet been compared with Friedman's proofs, and have not yet been checked line by line by the human author. In two places, Lemmas 3.13 and 3.25 \cite{paper:friedman}, the reconstruction concludes more than the paper states; this may indicate an error here.
 \item These notes are an independent study aid. They have not been reviewed or endorsed by H.~M.~Friedman. Any errors of transcription, and any errors in the added material, belong to the present authors.
 \item Nothing here should be cited as a proof of Friedman's results. For those, cite the paper.
 \item The computer checks mentioned in Section \ref{s:roadmap} test the \emph{statements} of the lifting lemmas on examples. They support the statements; they do not verify the reconstructed proofs.
@@ -167,7 +166,7 @@ Everything marked \recon{} is \emph{not} from the paper. These proofs, remarks a
 
 \paragraph{Companion note.} The new lower bound $n(3)>A_{9451}(207952)$ mentioned in Sections \ref{s:roadmap} and \ref{s:computer.explorations} is the subject of a separate short note \cite{note:kehowski}, which contains the explicit sequence and the description of how it was checked.
 
-\section{Finiteness, and $n(1)$, $n(2)$}
+\section{Finiteness, and \texorpdfstring{$n(1)$, $n(2)$}{n(1), n(2)}}
 
 \begin{definition}[Subsequence, proper subsequence]\label{def:subsequence}
 Let $x[1],\dots, x[n]$ and $y[1],\dots, y[m]$ be two finite sequences, where $n,m\geq0$. We say that $x[1],\cdots, x[n]$ is a subsequence of $y[1],\cdots, y[m]$ if and only if there exist $1\leq i_1 < \dots < i_n\leq m$ such that for all $1\leq j\leq n$, we have $x[j]=y_{i_{j}}$. We say that $x[1],\cdots, x[n]$ is a proper subsequence of $y[1],\cdots, y[m]$ if and only if, additionally, $n<m$.
@@ -293,7 +292,7 @@ We define the function $f_k : \mathbf{Z}^{+} \rightarrow \mathbf{Z}^{+}$ as foll
 
 \begin{definition}[The length $f_k(p)$]\label{def:fkp-length}
 We define $f_k(p)$ is the length of the longest sequence $u[1], \dots, u[n]$ from $\mathbf{N}^k$ such that
-\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}
+\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}\renewcommand{\theenumi}{\roman{enumi}}
  \item each $\|u[i]\| \leq i+p-1$;
  \item for no $i<j$ is $u[i] \leq^{*} u[j]$.
 \end{enumerate}
@@ -394,6 +393,7 @@ For the second claim, Lemma \ref{lem:lower} with $p=1$ gives $f_k(1)>f_{k-1}(2)$
 % The roadmap is numbered ``R'' so that the sections after it keep Friedman's numbers.
 \addtocounter{section}{-1}
 \renewcommand{\thesection}{R}
+\renewcommand{\theHsection}{R}% a distinct hyperlink anchor for this section
 \section{Roadmap: how the pieces fit together \recon}\label{s:roadmap}
 
 This section is not in Friedman's paper. It records how the $\{2,3\}$-sequences of Section \ref{s:main-lemma}, the lifting lemmas, and the special sequences of Section \ref{s:lower.bounds.n3} are related. The paper is easiest to follow backwards: start from the engine over $\{2,3\}$, see what it cannot do, and the special sequence turns out to be exactly the patch for that gap.
@@ -466,11 +466,11 @@ Let $C=2^{a_0}\,3\,2^{a_1}\,3\cdots 3\,2^{a_k}$ and $C'=2^{a'_0}\,3\,2^{a'_1}\,3
 If $C$ is a subsequence of $C'$, the $k$ $3$'s of $C$ go to $k$ distinct $3$'s of $C'$ in order, hence the $t$-th $3$ goes to the $t$-th $3$. The $2$'s of the $t$-th gap of $C$ then go into the $t$-th gap of $C'$, so $a_t\le a'_t$. The converse is clear.
 \end{proof}
 
-So ``no cell is a subsequence of a later one'' is the condition ``for no $i<j$ is $u[i]\le^{*}u[j]$'' of Section \ref{s:fixed.length.sequences} for vectors of natural numbers (Definition \ref{def:fkp-length}), and such sequences have Ackermann-type length (Theorem 2.6). This is where $A_{k-1}$ enters, through Lemma 4.2. The bookkeeping of Lemma 4.2 (how the prescribed cell lengths and the strongness conditions use up coordinates) has not been reconstructed here.
+So ``no cell is a subsequence of a later one'' is the condition ``for no $i<j$ is $u[i]\le^{*}u[j]$'' of Section \ref{s:fixed.length.sequences} for vectors of natural numbers (Definition \ref{def:fkp-length}), and such sequences have Ackermann-type length (Theorem 2.6 \cite{paper:friedman}). This is where $A_{k-1}$ enters, through Lemma 4.2 \cite{paper:friedman}. The bookkeeping of Lemma 4.2 \cite{paper:friedman} (how the prescribed cell lengths and the strongness conditions use up coordinates) has not been reconstructed here.
 
 \subsection{The gap, and the Main Lemma}
 
-The engine needs room. Strongness (Definition \ref{def:strong}) demands $n\ge 3b+4k+2$, so the engine can only start at a large index. The Main Lemma pushes the start back as far as it will go, by prefixing $3^{n-1}\,2$ and indexing from $n$. The new blocks, those starting inside that prefix, are the types I--IV of Lemma \ref{lem:consecutive}, and Lemmas 3.11--3.29 are the lifting arguments for them. The conditions ``$C_1$ ends with $3^k22$'' and ``$C_2$ ends with $3^k2$'' exist only to make these junction cases work: they force
+The engine needs room. Strongness (Definition \ref{def:strong}) demands $n\ge 3b+4k+2$, so the engine can only start at a large index. The Main Lemma pushes the start back as far as it will go, by prefixing $3^{n-1}\,2$ and indexing from $n$. The new blocks, those starting inside that prefix, are the types I--IV of Lemma \ref{lem:consecutive}, and Lemmas 3.11--3.29 \cite{paper:friedman} are the lifting arguments for them. The conditions ``$C_1$ ends with $3^k22$'' and ``$C_2$ ends with $3^k2$'' exist only to make these junction cases work: they force
 $$
  C_1 = 2^{\,n-b-k-2}\;3^k\;2\;2, \qquad C_2 = 2^{\,n-b-k}\;3^k\;2,
 $$
@@ -498,11 +498,11 @@ So for $i<j$ there are three cases, and each is handled by a different tool:
  \hline
 \end{tabular}
 \end{center}
-This is the whole proof of Lemma 4.1. The letter $1$ is used once, as a marker that is spent before the engine starts.
+This is the whole proof of Lemma 4.1 \cite{paper:friedman}. The letter $1$ is used once, as a marker that is spent before the engine starts.
 
 \subsection{Where the constants come from}
 
-Lemma 4.2 takes $b=3k+1$, the smallest $b$ with $k<b/3$. Then $n\ge 3b+4k+2$ reads $n\ge 13k+5$, and a special sequence of length $2n-2$ with $n\ge 13k+5$ is one of length at least $26k+8$. The number of cells is $d=A_{k-1}(2n-4k-2)$, and $2n-4k-2\ge 22k+8$. That is Lemma 4.3.
+Lemma 4.2 \cite{paper:friedman} takes $b=3k+1$, the smallest $b$ with $k<b/3$. Then $n\ge 3b+4k+2$ reads $n\ge 13k+5$, and a special sequence of length $2n-2$ with $n\ge 13k+5$ is one of length at least $26k+8$. The number of cells is $d=A_{k-1}(2n-4k-2)$, and $2n-4k-2\ge 22k+8$. That is Lemma 4.3 \cite{paper:friedman}.
 
 Note how weakly the bound depends on the special sequence: a longer $\alpha$ allows a larger $n$, hence a larger $k$, and the subscript of $A$ grows only linearly with the length of $\alpha$.
 
@@ -512,7 +512,7 @@ For $n\le i<j\le F(2n,3n,d-1)$, write the type of $x'[i..2i]$ first and the type
 \begin{center}
 \begin{tabular}{lll}
  \hline
- pair & outcome & lemma\\
+ pair & outcome & lemma in \cite{paper:friedman}\\
  \hline
  B$\to$B, B$\to$C, C$\to$B, C$\to$C & SUB & 3.4--3.7\\
  I$\to$I, II$\to$II, III$\to$III, IV$\to$IV & DNE & 3.11, 3.14, 3.17, 3.21\\
@@ -523,13 +523,13 @@ For $n\le i<j\le F(2n,3n,d-1)$, write the type of $x'[i..2i]$ first and the type
  \hline
 \end{tabular}
 \end{center}
-Two remarks. First, for a strong $x$ the conclusion of Lemma 3.13 can never hold, since $C_1$ is not a subsequence of $C_2$; so II$\to$I never occurs. Second, the reconstruction of Lemma 3.25 below shows that II$\to$C does not occur either.
+Two remarks. First, for a strong $x$ the conclusion of Lemma 3.13 \cite{paper:friedman} can never hold, since $C_1$ is not a subsequence of $C_2$; so II$\to$I never occurs. Second, the reconstruction of Lemma 3.25 \cite{paper:friedman} below shows that II$\to$C does not occur either.
 
 As a sanity check, the program \texttt{junction\_check.py} builds random strong sequences ($k=2,3$; $b=7,8,10$; $31\le n\le 47$; $d=5,6$; 36 instances), tests every pair $n\le i<j\le F(2n,3n,d-1)$ directly, and tabulates the types. Subsequence relations between blocks occurred only for B$\to$B, C$\to$B, C$\to$C and I$\to$B, in agreement with the table, and every instance in which one occurred also had a cell that is a subsequence of a later cell, as the Main Lemma requires.
 
 \subsection{Comparison with the computer-found sequences}
 
-The special sequences found by computer search in December 2026 have the same architecture inside themselves: long runs of $3$ play the role of bars, short words play the role of cells, and the positions double. In Friedman's $x$ the bars are fixed and the cells grow; in the computer-found sequences the bars grow and the separators shrink through a descending chain. The best one found has length $245772$, which by Lemma 4.3 with $k=9452$ gives $n(3)>A_{9451}(207952)$; see Section \ref{s:computer.explorations} and the repository \url{https://github.com/LaTeX1729/friedman-long-sequences}.
+The special sequences found by computer search in December 2026 have the same architecture inside themselves: long runs of $3$ play the role of bars, short words play the role of cells, and the positions double. In Friedman's $x$ the bars are fixed and the cells grow; in the computer-found sequences the bars grow and the separators shrink through a descending chain. The best one found has length $245772$, which by Lemma 4.3 \cite{paper:friedman} with $k=9452$ gives $n(3)>A_{9451}(207952)$; see Section \ref{s:computer.explorations} and the repository \url{https://github.com/LaTeX1729/friedman-long-sequences}.
 
 Friedman's own special sequence of length $216$ (Lemma \ref{lem:special.sequence}) was checked by the same programs and is accepted as special.
 
@@ -537,20 +537,21 @@ Friedman's own special sequence of length $216$ (Lemma \ref{lem:special.sequence
 
 Proofs and remarks marked \recon{} were reconstructed in December 2026 (with Claude, Anthropic) from the statements in these notes. They were not copied from Friedman's paper and should be compared with it. Two points deserve particular attention.
 \begin{enumerate}
-\item The reconstructions of Lemmas 3.13 and 3.25 show that the liftings in question do not exist at all, which is more than the paper states.
-\item The hypothesis $k\ge 3$ in Lemmas 4.2 and 4.3 is as transcribed from the published paper. A machine-extracted copy of the preprint appeared to read $k\ge 2$. This should be checked against the paper.
+\item The reconstructions of Lemmas 3.13 and 3.25 \cite{paper:friedman} show that the liftings in question do not exist at all, which is more than the paper states.
+\item The hypothesis $k\ge 3$ in Lemmas 4.2 and 4.3 \cite{paper:friedman} is as transcribed from the published paper. A machine-extracted copy of the preprint appeared to read $k\ge 2$. This should be checked against the paper.
 \end{enumerate}
 
 \subsection{Still open}\label{ss:still.open}
 
 \begin{enumerate}
-\item The proof of Theorem 2.1 and the second claim of Theorem 2.6.
-\item Lemma 4.2, which supplies the $A_{k-1}(2n-4k-2)$ cells and is the heart of the lower bound; Lemmas 4.4 and 4.5.
+\item The proof of Theorem 2.1 \cite{paper:friedman} and the second claim of Theorem 2.6 \cite{paper:friedman}.
+\item Lemma 4.2 \cite{paper:friedman}, which supplies the $A_{k-1}(2n-4k-2)$ cells and is the heart of the lower bound; Lemmas 4.4 and 4.5 \cite{paper:friedman}.
 \item The proofs of Section \ref{s:nthree}, and the passages marked ``(?)'' or ``[Verify]''.
 \item Every proof marked \recon{} should be compared with Friedman's.
 \end{enumerate}
 
 \renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\theHsection}{\arabic{section}}
 
 \section{The main lemma}\label{s:main-lemma}
 
@@ -618,7 +619,7 @@ Let $n,m$ be positive integers such that $n<m<2n+1$. Further assume $u,v\geq1$. 
 
 \begin{definition}[\Fr{p.~109}: $(n,m,b,k,d)$-sequence]\label{def:nmbkd.sequence}
 Let $n,m,b,k,d$ be positive integers such that $n<m$. We say that $x$ is an $(n,m,b,k,d)$-sequence if and only if
-\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}
+\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}\renewcommand{\theenumi}{\roman{enumi}}
 \item\label{def:nmbkd.sequence.i} $x$ is a sequence of elements from $\{2,3\}$ indexed from $n$ through $F(n,m,d+1)-1$;
 
 \item\label{def:nmbkd.sequence.ii} For all $1\leq i\leq d$, $x[F(n,m,i)]=\dots=x[F(n,m,i)+b-1]=3$;
@@ -638,7 +639,7 @@ The letter ``$b$'' indicates the length of the blocks of 3's indicated in clause
 We introduce some useful terminology.
 \begin{definition}[\Fr{p.~109}: Blocks $B_i$ and $C_i$]\label{def:types.B.and.C}
 Let $x$ be an $(n,m,b,k,d)$--sequence. Then
-\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}
+\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}\renewcommand{\theenumi}{\roman{enumi}}
 \item\label{def:blocks.B.and.C.i} For $1\leq i\leq d$, let $B_i(x)=x[F(n,m,i)],\dots,x[F(n,m,i)+b-1]$ be a block of 3's;
 
 \item\label{def:blocks.B.and.C.ii} For $1\leq i\leq d$, let $C_i(x)=x[F(n,m,i)+b],\dots,x[F(n,m,i+1)-1]$, a block that starts and ends with a 2, and has exactly $k$ 3's;
@@ -716,7 +717,7 @@ Proof of claim 3. Assume $i\geq3$. We have
 \end{align*}
 \end{proof}
 
-See Definition \defref{def:strong}{ii} of a strong $(n,m,b,k,d)$-sequence.
+See \defref{def:strong}{ii} of a strong $(n,m,b,k,d)$-sequence.
 
 \begin{definition}[\Fr{p.~110}: Consecutive subsequence]
 Let $x$ be an $(n,m,b,k,d)$--sequence and suppose that $m$ lies in the interval $\left( (4n+1)/3,(3n+1)/2 \right)$. Further, assume $k<b/3$. A consecutive subsequence $\alpha$ of $x$ is a sequence of the form $x[i],x[i+1],\dots,x[j]$, where $1\leq i\leq j \leq F(n,m,d+1)-1$.
@@ -739,7 +740,7 @@ We wish to consider two classes of consecutive subsequence. There are two types 
  \text{Type C:}\quad 3^{r}C_{p}B_{p+1}C_{p+1}3^{s}w,
  $$
  where
- \begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}
+ \begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}\renewcommand{\theenumi}{\roman{enumi}}
    \item\label{def:typeC.i} $0\leq r< b$;
    \item\label{def:typeC.ii} $s = \min(b,2(b-r)) = \begin{cases} b, & \text{if $0\leq r< b/2$;} \\ 2(b-r), &\text{if $b/2 \leq r < b$.}    \end{cases}$
 
@@ -781,7 +782,7 @@ where $y$ is a proper tail of $C_{p-1}$, $z$ is an initial segment of $C_{p+1}$,
 
 
 Proof of \ref{lem:no.b.is.a.c.2}. We assume that $n\leq i\leq F(n,m,d-1)$ so that $2i\leq F(n,m,d+1)-1$, and so $x[i],\dots,x[2i]$ is a consecutive subsequence of $x$.
-\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}
+\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}\renewcommand{\theenumi}{\roman{enumi}}
 
 \item Suppose $i$ is at the beginning of $B_{p}$, $p\leq d-1$, that is, $i=F(n,m,p)$. Then $F(n,m,p+2)=2i+1$. Hence $x[i],\dots,x[2i] = B_{p}C_{p}B_{p+1}C_{p+1}$, which is of type B.
 
@@ -841,7 +842,7 @@ Therefore, $2i$ lies in $C_{p+2}$. Hence $x[i],\dots,x[2i]$ is of the form $3^{r
 
 \begin{definition}[\Fr{p.~112}: Lifting of a consecutive subsequence]\label{def:lifting}
 Let $\alpha,\beta$ be two consecutive subsequences of $x$. A \emph{lifting of $\alpha$ into $\beta$} is a strictly increasing map $h : \{i,\dots,j\} \rightarrow \{i',\dots,j'\}$, where
-\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}
+\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}\renewcommand{\theenumi}{\roman{enumi}}
  \item\label{def:lifting.i} $\alpha=x_{i},\dots,x_{j}$;
  \item\label{def:lifting.ii} $\beta=x_{i'},\dots,x_{j'}$;
  \item\label{def:lifting.iii} for all $i\leq p\leq j$, $h(p)>i$ and $x[h(p)]=x[p]$.
@@ -947,7 +948,7 @@ In each case the cell in question is sent into a later cell; by Lemma \ref{lem:l
 \end{lemma}
 
 \begin{proof}[\recon]
-By Lemma \ref{lem:lower.bound} the lengths of the cells are strictly increasing. By Lemma \ref{lem:no.b.is.a.c}.\ref{lem:no.b.is.a.c.2}, each of $x[i],\dots,x[2i]$ and $x[j],\dots,x[2j]$ is of type B or of type C. Since the first is a subsequence of the second, there is a lifting $h$ of the first into the second, and $h(m)>m$ for all $m$ by Lemma \ref{lem:lifting}. According to the two types, one of Lemmas 3.4, 3.5, 3.6, 3.7 applies, and gives cells $C_{p'}$, $C_{q'}$ with $p'<q'\leq d$ such that $C_{p'}$ is a proper subsequence of $C_{q'}$.
+By Lemma \ref{lem:lower.bound} the lengths of the cells are strictly increasing. By Lemma \ref{lem:no.b.is.a.c}.\ref{lem:no.b.is.a.c.2}, each of $x[i],\dots,x[2i]$ and $x[j],\dots,x[2j]$ is of type B or of type C. Since the first is a subsequence of the second, there is a lifting $h$ of the first into the second, and $h(m)>m$ for all $m$ by Lemma \ref{lem:lifting}. According to the two types, one of Lemmas 3.4, 3.5, 3.6, 3.7 \cite{paper:friedman} applies, and gives cells $C_{p'}$, $C_{q'}$ with $p'<q'\leq d$ such that $C_{p'}$ is a proper subsequence of $C_{q'}$.
 \end{proof}
 
 \begin{lemma}[\Fr{Lemma~3.9}: $C_{i}$ is a proper subsequence of $C_{j}$]\label{lem:proper39}
@@ -960,7 +961,7 @@ We check the hypothesis of Lemma \ref{lem:proper38} for $(n,m)$ replaced by $(2n
 
 \begin{definition}[\Fr{p.~114}: Strong subsequence]\label{def:strong}
 A $(2n,3n,b,k,d)$-sequence $x$ is called \emph{strong} if and only if
-\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}
+\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}\renewcommand{\theenumi}{\roman{enumi}}
 \item\label{def:strong.i} $2\leq k< b/3$;
 \item\label{def:strong.ii} $n\geq 3b+4k+2$ (see \lemref{lem:lower.bound}{2});
 \item\label{def:strong.iii} $C_{1}$ ends with $3^{k}22$;
@@ -997,7 +998,7 @@ $\blacktriangleright$ We fix $n,b,k,d,x,x'$ according to the hypotheses of the M
 
 \begin{lemma}[\Fr{Lemma~3.10}: General form of a consecutive subsequence]\label{lem:consecutive}
  Let $n\leq i< 2n$. Then the consecutive subsequence $x'[i],\dots,x'[2i]$ of $x'$ is exactly one of the following forms:
-\begin{enumerate}\renewcommand{\labelenumi}{(\Roman{enumi})}
+\begin{enumerate}\renewcommand{\labelenumi}{(\Roman{enumi})}\renewcommand{\theenumi}{\Roman{enumi}}
  \item\label{def:consecutive.i} $3^{t}2|B_{1}C_{1}B_{2}z$, where $0\leq t\leq n-1$, and $z$ is proper initial segment of $C_{2}$;
  \item\label{def:consecutive.ii} $3^{t}2|B_{1}C_{1}3^{s}$, where $0\leq t\leq n-1$, $0\leq s < b$;
  \item\label{def:consecutive.iii} $3^{t}2|B_{1}z$, where $0\leq t\leq n-1$, and $z$ is proper initial segment of $C_{1}$;
@@ -1011,7 +1012,7 @@ We refer to these as the type I, II, III, IV subsequences of $x'$, respectively,
 
 \begin{proof}
 The relevant initial segment of $x'$ is $3^{n-1}2B_1C_1B_2C_2$, where
-\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}
+\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}\renewcommand{\theenumi}{\roman{enumi}}
 \item $3^{n-1}$ starts at position $n$, and ends at $2n-2$;
 \item $B_1$ starts at position $2n$, and ends at $2n+b-1$;
 \item $C_1$ starts at position $2n+b$, and ends at $3n-1$ with $3^{k}22$, and has length $n-b$;
@@ -1043,7 +1044,7 @@ Since $n\leq i< 2n$, then $2n\leq 2i< 4n$ and $B_1$ doesn't start until $2n$, th
 See Definition \ref{def:lifting} for the definition of lifting.
 
 \begin{remark}[Bookkeeping for the junction \recon]\label{rem:junction}
-Fix a strong $(2n,3n,b,k,d)$-sequence $x$ and $x'=3^{n-1}2x$. The following facts are used in the proofs of Lemmas 3.11--3.29. Throughout, $\alpha=x'[i],\dots,x'[2i]$ is the first block and $\beta=x'[j],\dots,x'[2j]$ the second, and $C_1(\beta)$ means the copy of $C_1$ inside $\beta$.
+Fix a strong $(2n,3n,b,k,d)$-sequence $x$ and $x'=3^{n-1}2x$. The following facts are used in the proofs of Lemmas 3.11--3.29 \cite{paper:friedman}. Throughout, $\alpha=x'[i],\dots,x'[2i]$ is the first block and $\beta=x'[j],\dots,x'[2j]$ the second, and $C_1(\beta)$ means the copy of $C_1$ inside $\beta$.
 \begin{enumerate}
 \item\label{rem:junction.cells} Since $C_1$ has exactly $k$ $3$'s, length $n-b$, and ends with $3^k22$, and $C_2$ has exactly $k$ $3$'s, length $n-b+1$, and ends with $3^k2$,
 $$
@@ -1195,7 +1196,7 @@ Let $n\leq i<2n\leq j\leq F(2n,3n,d-1)$ and let $h$ be a lifting from the Type I
 \end{lemma}
 
 \begin{proof}[\recon]
-Here $\alpha=3^{t}2|B_1C_13^{s}$ and $\beta=3^{r'}C_{q}B_{q+1}C_{q+1}3^{s'}w'$. As in the proof of Lemma 3.24, $t>2k$, so every term of $C_1(\alpha)$ has more than $b+2k$ $3$'s to its left. A position in $C_{q}$ has at most $r'+k<b+k$ $3$'s to its left. So no term of $C_1$ is sent into $C_{q}$, and the first and last terms of $C_1$ are sent into $C_{q+1}$ or $w'$. If the last term of $C_1$ is sent into $C_{q+1}$, so is the first, and $C_1$ is sent into $C_{q+1}$, as claimed.
+Here $\alpha=3^{t}2|B_1C_13^{s}$ and $\beta=3^{r'}C_{q}B_{q+1}C_{q+1}3^{s'}w'$. As in the proof of Lemma 3.24 \cite{paper:friedman}, $t>2k$, so every term of $C_1(\alpha)$ has more than $b+2k$ $3$'s to its left. A position in $C_{q}$ has at most $r'+k<b+k$ $3$'s to its left. So no term of $C_1$ is sent into $C_{q}$, and the first and last terms of $C_1$ are sent into $C_{q+1}$ or $w'$. If the last term of $C_1$ is sent into $C_{q+1}$, so is the first, and $C_1$ is sent into $C_{q+1}$, as claimed.
 
 It remains to exclude that the last term of $C_1$ is sent into $w'$. In fact more is true. By Remark \ref{rem:junction}.\ref{rem:junction.tbounds}, $t\geq b+2k+1$, so every term of $C_1(\alpha)$ has at least $2b+2k+1$ $3$'s to its left, whereas a position in $C_{q}$ or $C_{q+1}$ has at most $r'+k+b+k\leq 2b+2k-1$. So the first and last terms of $C_1$, hence all of $C_1$, would be sent into $w'$. But $\len(C_1)=n-b>b\geq\len(w')$ by Remark \ref{rem:junction}.\ref{rem:junction.w}. So no lifting from type II into type C exists at all, and the lemma holds vacuously.
 \end{proof}
@@ -1253,9 +1254,9 @@ Let $\alpha=x'[i],\dots,x'[2i]$ and $\beta=x'[j],\dots,x'[2j]$, and let $h$ be a
 
 \emph{Case 1: $2n\leq i<j$.} Both blocks are consecutive subsequences of $x$, and Lemma \ref{lem:proper39} gives the conclusion.
 
-\emph{Case 2: $n\leq i<j<2n$.} By Lemma \ref{lem:consecutive} both blocks are of types I--IV. As the index increases through $[n,2n)$ the type runs through IV, III, II, I in that order, so the pair of types is one of IV$\to$IV, IV$\to$III, IV$\to$II, IV$\to$I, III$\to$III, III$\to$II, III$\to$I, II$\to$II, II$\to$I, I$\to$I. Lemmas \ref{lem:lifting.I.to.I}--\ref{lem:lifting.IV.to.IV} show that each of these is impossible, except that for II$\to$I with $s\leq k$ Lemma 3.13 gives that $C_1$ is a proper subsequence of $C_2$, which is the conclusion with $i=1$, $j=2$.
+\emph{Case 2: $n\leq i<j<2n$.} By Lemma \ref{lem:consecutive} both blocks are of types I--IV. As the index increases through $[n,2n)$ the type runs through IV, III, II, I in that order, so the pair of types is one of IV$\to$IV, IV$\to$III, IV$\to$II, IV$\to$I, III$\to$III, III$\to$II, III$\to$I, II$\to$II, II$\to$I, I$\to$I. Lemmas \ref{lem:lifting.I.to.I}--\ref{lem:lifting.IV.to.IV} show that each of these is impossible, except that for II$\to$I with $s\leq k$ Lemma 3.13 \cite{paper:friedman} gives that $C_1$ is a proper subsequence of $C_2$, which is the conclusion with $i=1$, $j=2$.
 
-\emph{Case 3: $n\leq i<2n\leq j$.} The first block is of type I--IV and the second, by Lemma \ref{lem:no.b.is.a.c}.\ref{lem:no.b.is.a.c.2}, of type B or C. Lemmas 3.26--3.29 exclude types III and IV for the first block. Lemmas 3.22--3.25 show that for types I and II, $C_1$ is a proper subsequence of some $C_{q}$ with $2\leq q\leq d$.
+\emph{Case 3: $n\leq i<2n\leq j$.} The first block is of type I--IV and the second, by Lemma \ref{lem:no.b.is.a.c}.\ref{lem:no.b.is.a.c.2}, of type B or C. Lemmas 3.26--3.29 \cite{paper:friedman} exclude types III and IV for the first block. Lemmas 3.22--3.25 \cite{paper:friedman} show that for types I and II, $C_1$ is a proper subsequence of some $C_{q}$ with $2\leq q\leq d$.
 \end{proof}
 
 \section{Lower bounds for n(3)}\label{s:lower.bounds.n3}
@@ -1264,7 +1265,7 @@ We use the Main Lemma from Section 3 in order to produce a very long sequence fr
 
 \begin{definition}[\Fr{p.~122}: Special sequence]
 A sequence $\alpha$ is called \emph{special} if and only if
-\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}
+\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}\renewcommand{\theenumi}{\roman{enumi}}
 \item $\alpha$ is a finite sequence from $\{1,2,3\}$, indexed from 1, with Property $*$;
 \item $\alpha$ is of the form $u13^{n-1}$, $n\geq1$, where $\alpha$ is of length $2n-2$. Consequently, $|u|=n-2$.
 \item For all $i\leq n-1$, $\alpha[i],\dots,\alpha[2i]$ has at least one 1.
@@ -1296,7 +1297,7 @@ Suppose there exists a special sequence of length $\geq 26k+8$, $k\geq3$. Then $
 \end{lemma}
 
 \begin{proof}[\recon]
-Let $\alpha=u13^{n-1}$ be the special sequence. Its length is $2n-2\geq 26k+8$, so $n\geq 13k+5$. Let $d=A_{k-1}(2n-4k-2)$ and let $x$ be the strong $(2n,3n,3k+1,k,d)$-sequence of Lemma 4.2, in which no $C_i(x)$ is a subsequence of a later $C_j(x)$. By Lemma 4.1, ${\alpha}2x$ is a sequence from $\{1,2,3\}$ with Property $*$ and of length $F(2n,3n,d+1)-1>d$. Hence
+Let $\alpha=u13^{n-1}$ be the special sequence. Its length is $2n-2\geq 26k+8$, so $n\geq 13k+5$. Let $d=A_{k-1}(2n-4k-2)$ and let $x$ be the strong $(2n,3n,3k+1,k,d)$-sequence of Lemma 4.2 \cite{paper:friedman}, in which no $C_i(x)$ is a subsequence of a later $C_j(x)$. By Lemma 4.1 \cite{paper:friedman}, ${\alpha}2x$ is a sequence from $\{1,2,3\}$ with Property $*$ and of length $F(2n,3n,d+1)-1>d$. Hence
 $$
  n(3) > d = A_{k-1}(2n-4k-2) \geq A_{k-1}(22k+8),
 $$
@@ -1342,7 +1343,7 @@ $\blacktriangleright$ According to the discussion at the beginning of Section \r
 
 \begin{definition}[Length function $N$]
 Define the function $N : \mathbf{Z}^{+}\rightarrow \mathbf{Z}^{+}$ as follows. $N(k)$ is the length of the longest sequence $x[1],\dots,x[n]$ such that
-\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}
+\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}\renewcommand{\theenumi}{\roman{enumi}}
 \item each $x[i]$ is a sequence from $\{1,\dots,k\}$ of length $\leq i+1$;
 \item for no $i<j$ is $x[i]$ a subsequence of $x[j]$.
 \end{enumerate}
@@ -1362,7 +1363,7 @@ Define the function $N : \mathbf{Z}^{+}\rightarrow \mathbf{Z}^{+}$ as follows. $
 
 \begin{definition}[\Fr{p.~131}: Length functions $G_k$]
  We define $G_k : \mathbf{Z}^{+} \rightarrow \mathbf{Z}^{+}$ as the length of the longest sequence $x[1],\dots,x[p]$ such that
-\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}
+\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}\renewcommand{\theenumi}{\roman{enumi}}
 \item each $x[i]$ is a sequence from $\{1,\dots,k\}$ of length $\leq i+n$;
 \item for no $i<j$ is $x[i]$ a subsequence of $x[j]$.
 \end{enumerate}
@@ -1532,7 +1533,7 @@ Here $k$ stands for $\{0,\dots,k-1\}$; we read $\mathbf{N}^m\times k$ as carryin
 \begin{theorem}[\AW{Theorem~1.3}]
 For $m\geq1$,
 $$
-  o(I(\mathbf{N}^m))  = \omega^{\sum_{k=1}^{m}\omega^{m-k}{m \choose {k-1}}} + 1.
+  o(I(\mathbf{N}^m))  = \omega^{\sum_{k=1}^{m}\omega^{m-k}\binom{m}{k-1}} + 1.
 $$
 \end{theorem}
 
