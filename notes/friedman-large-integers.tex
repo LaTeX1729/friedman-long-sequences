@@ -125,7 +125,7 @@
 \thispagestyle{empty}
 
 \title{Notes on Friedman's \emph{Long Finite Sequences}:\\ a roadmap and the lifting lemmas}
-\date{Preliminary version, December 19, 2026, 09:36 MST}
+\date{Preliminary version, December 19, 2026, 09:40 MST}
 \author{Walter A. Kehowski, PhD, Retd\\[3pt] {\normalsize in collaboration with Claude (Anthropic)}}
 
 \maketitle
@@ -537,7 +537,6 @@ Proofs and remarks marked \recon{} were reconstructed in December 2026 (with Cla
 \item The proof of Theorem 2.1 and the second claim of Theorem 2.6.
 \item Lemma 4.2, which supplies the $A_{k-1}(2n-4k-2)$ cells and is the heart of the lower bound; Lemmas 4.4 and 4.5.
 \item The proofs of Section \ref{s:nthree}, and the passages marked ``(?)'' or ``[Verify]''.
-\item The last step of the lower bound in Section \ref{s:order.type}; see Remark \ref{rem:lower.open}.
 \item Every proof marked \recon{} should be compared with Friedman's.
 \end{enumerate}
 
@@ -1618,8 +1617,40 @@ $$
 This completes the induction.
 \end{proof}
 
-\begin{remark}[How Theorem \ref{thm:lower.type} follows \recon]\label{rem:lower.open}
-In \cite{paper:altman.weiermann} the proposition is said to follow from Lemma \ref{lem:ord.monotone}; an earlier draft of these notes marked that step with a question mark, and it is still not written out here. One way to read it: order the finite lower sets by the value of $\ord$, breaking ties by any linear extension of inclusion. By Lemma \ref{lem:ord.monotone} this is a well-order extending inclusion, so $o(D(\mathbf{N}^m))$ is at least the order type of the set of values of $\ord$. It remains to see that this set of values has order type $\omega^{\omega^{m-1}}$. That needs an argument, because not every ordinal below $\omega^{\omega^{m-1}}$ is a value: for $m=2$ the corners of a staircase have last coordinates that increase as the first coordinates decrease, so for instance $\omega\cdot2+1$ is not attained.
+In \cite{paper:altman.weiermann} the proposition is said to follow from Lemma \ref{lem:ord.monotone}. An earlier draft of these notes marked that step with a question mark. The step does need an argument, because not every ordinal below $\omega^{\omega^{m-1}}$ is a value of $\ord$: for $m=2$ the corners of a staircase have last coordinates that increase as the first coordinates decrease, so for instance $\omega\cdot2+1$ is not attained. The following lemma and proof supply the step. They are not taken from \cite{paper:altman.weiermann}.
+
+\begin{lemma}[Enough values \recon]\label{lem:enough.values}
+For every ordinal $\alpha<\omega^{\omega^{m-1}}$ there is a finite lower set $F_\alpha$ of $\mathbf{N}^m$ such that $\alpha<\alpha'$ implies $\ord(F_\alpha)<\ord(F_{\alpha'})$.
+\end{lemma}
+
+\begin{proof}[\recon]
+Put $F_0=\emptyset$. Let $0<\alpha<\omega^{\omega^{m-1}}$, with Cantor normal form
+$$
+ \alpha=\omega^{\beta_1}\cdot c_1+\cdots+\omega^{\beta_r}\cdot c_r,\qquad \omega^{m-1}>\beta_1>\cdots>\beta_r,\quad c_i\geq1 .
+$$
+The map $\ord$ of \eqref{eqn:order.of.sequence} is a bijection from $\mathbf{N}^{m-1}$ onto the ordinals below $\omega^{m-1}$, so there are unique $a_i\in\mathbf{N}^{m-1}$ with $\ord(a_i)=\beta_i$. Replace the coefficients by their partial sums,
+$$
+ b_i=c_1+c_2+\cdots+c_i ,\qquad\text{so that}\qquad 1\leq b_1<b_2<\cdots<b_r ,
+$$
+and let $F_\alpha$ be the downward closure of the points $(a_1,b_1),\dots,(a_r,b_r)$.
+
+\emph{These points form an antichain.} Let $i<j$. Then $(a_j,b_j)\leq(a_i,b_i)$ fails because $b_j>b_i$. And $(a_i,b_i)\leq(a_j,b_j)$ would give $a_i\leq a_j$ coordinatewise with $a_i\neq a_j$, hence $\ord(a_i)<\ord(a_j)$, contrary to $\beta_i>\beta_j$. So $s(F_\alpha)=\{(a_1,b_1),\dots,(a_r,b_r)\}$, and, the exponents being distinct,
+$$
+ \ord(F_\alpha)=1+\Phi(\alpha),\qquad \Phi(\alpha):=\omega^{\beta_1}\cdot b_1+\cdots+\omega^{\beta_r}\cdot b_r ,
+$$
+where the right-hand side is again in Cantor normal form.
+
+\emph{$\Phi$ is strictly increasing.} Let $\alpha<\alpha'$, with data $\beta'_i,c'_i,b'_i$ for $\alpha'$. Comparing Cantor normal forms term by term, there is an index $i$ such that the first $i-1$ terms of $\alpha$ and $\alpha'$ agree and one of the following holds: $\alpha$ has no $i$-th term and $\alpha'$ has one; or $\beta_i<\beta'_i$; or $\beta_i=\beta'_i$ and $c_i<c'_i$. Since the first $i-1$ terms agree, $b_h=b'_h$ for $h<i$, so the first $i-1$ terms of $\Phi(\alpha)$ and $\Phi(\alpha')$ agree as well. In the first two cases the $i$-th term decides in the same way as before. In the third case $b_i=b_{i-1}+c_i<b'_{i-1}+c'_i=b'_i$ (with $b_0=b'_0=0$). In each case $\Phi(\alpha)<\Phi(\alpha')$.
+
+Finally $x\mapsto1+x$ is strictly increasing and $\ord(F_0)=0<1$, so $\alpha\mapsto\ord(F_\alpha)$ is strictly increasing on all of $\omega^{\omega^{m-1}}$.
+\end{proof}
+
+\begin{proof}[of Theorem \ref{thm:lower.type} \recon]
+The partial order $D(\mathbf{N}^m)$ is a well partial order, so inclusion on it extends to a well-order $<_L$. Define $F\prec G$ to mean that $\ord(F)<\ord(G)$, or $\ord(F)=\ord(G)$ and $F<_L G$. This is a well-order, being the lexicographic combination of two well-orders. It extends inclusion: if $F\subsetneq G$ then $\ord(F)\leq\ord(G)$ by Lemma \ref{lem:ord.monotone}, and in case of equality $F<_L G$. By Lemma \ref{lem:enough.values}, $\alpha\mapsto F_\alpha$ is a strictly increasing map from the ordinal $\omega^{\omega^{m-1}}$ into $(D(\mathbf{N}^m),\prec)$, so the order type of $\prec$ is at least $\omega^{\omega^{m-1}}$. Since $o(D(\mathbf{N}^m))$ is the largest order type of a well-order extending inclusion (Definition \ref{def:type}), $o(D(\mathbf{N}^m))\geq\omega^{\omega^{m-1}}$.
+\end{proof}
+
+\begin{remark}[\recon]
+The program \texttt{ord\_embedding\_check.py} tests the construction on small cases ($m=2,3$; exponents with coordinates below $3$, coefficients up to $3$, at most four terms). The points always form an antichain and the map is strictly increasing. For $m=1$ the lemma reads $F_c=\{0,1,\dots,c\}$ with $\ord(F_c)=1+c$.
 \end{remark}
 
 The remaining cases, $k\geq2$ in Theorem \ref{thm:order.type} and the type of $I(\mathbf{N}^m)$, are not treated in these notes; see \cite{paper:altman.weiermann}.
@@ -1627,7 +1658,7 @@ The remaining cases, $k\geq2$ in Theorem \ref{thm:order.type} and the type of $I
 \section*{Statement on the use of AI}
 \addcontentsline{toc}{section}{Statement on the use of AI}
 
-The transcription of Friedman's definitions and statements, and the proofs that carry no mark, were entered by W.~A.~K. working from the published paper. In December 2026 the roadmap (Section \ref{s:roadmap}) and its figure, all material marked \recon{}, the program \texttt{junction\_check.py}, the summary of \cite{paper:altman.weiermann} in Section \ref{s:order.type}, and a pass correcting misprints were produced by Claude (Anthropic; model Claude Fable~5.2) at his direction. As stated above, the material marked \recon{} has not yet been checked line by line by W.~A.~K. or compared with Friedman's proofs.
+The transcription of Friedman's definitions and statements, and the proofs that carry no mark, were entered by W.~A.~K. working from the published paper. In December 2026 the roadmap (Section \ref{s:roadmap}) and its figure, all material marked \recon{}, the summary of \cite{paper:altman.weiermann} in Section \ref{s:order.type}, the programs \texttt{junction\_check.py} and \texttt{ord\_embedding\_check.py}, and a pass correcting misprints were produced by Claude (Anthropic; model Claude Fable~5.2) at his direction. As stated above, the material marked \recon{} has not yet been checked line by line by W.~A.~K. or compared with Friedman's proofs.
 
 \begin{thebibliography}{99}
 \raggedright
