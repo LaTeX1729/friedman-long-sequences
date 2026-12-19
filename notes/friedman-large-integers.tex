@@ -135,7 +135,7 @@
 \thispagestyle{empty}
 
 \title{Notes on Friedman's \emph{Long Finite Sequences}:\\ a roadmap and the lifting lemmas}
-\date{Preliminary version, December 19, 2026, 09:49 MST}
+\date{Preliminary version, December 19, 2026, 10:22 MST}
 \author{Walter A. Kehowski, PhD, Retd\\[3pt] {\normalsize in collaboration with Claude (Anthropic)}}
 
 \maketitle
@@ -293,7 +293,7 @@ We define the function $f_k : \mathbf{Z}^{+} \rightarrow \mathbf{Z}^{+}$ as foll
 
 \begin{definition}[The length $f_k(p)$]\label{def:fkp-length}
 We define $f_k(p)$ is the length of the longest sequence $u[1], \dots, u[n]$ from $\mathbf{N}^k$ such that
-\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}
+\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}\renewcommand{\theenumi}{\roman{enumi}}
  \item each $\|u[i]\| \leq i+p-1$;
  \item for no $i<j$ is $u[i] \leq^{*} u[j]$.
 \end{enumerate}
@@ -618,7 +618,7 @@ Let $n,m$ be positive integers such that $n<m<2n+1$. Further assume $u,v\geq1$. 
 
 \begin{definition}[\Fr{p.~109}: $(n,m,b,k,d)$-sequence]\label{def:nmbkd.sequence}
 Let $n,m,b,k,d$ be positive integers such that $n<m$. We say that $x$ is an $(n,m,b,k,d)$-sequence if and only if
-\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}
+\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}\renewcommand{\theenumi}{\roman{enumi}}
 \item\label{def:nmbkd.sequence.i} $x$ is a sequence of elements from $\{2,3\}$ indexed from $n$ through $F(n,m,d+1)-1$;
 
 \item\label{def:nmbkd.sequence.ii} For all $1\leq i\leq d$, $x[F(n,m,i)]=\dots=x[F(n,m,i)+b-1]=3$;
@@ -638,7 +638,7 @@ The letter ``$b$'' indicates the length of the blocks of 3's indicated in clause
 We introduce some useful terminology.
 \begin{definition}[\Fr{p.~109}: Blocks $B_i$ and $C_i$]\label{def:types.B.and.C}
 Let $x$ be an $(n,m,b,k,d)$--sequence. Then
-\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}
+\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}\renewcommand{\theenumi}{\roman{enumi}}
 \item\label{def:blocks.B.and.C.i} For $1\leq i\leq d$, let $B_i(x)=x[F(n,m,i)],\dots,x[F(n,m,i)+b-1]$ be a block of 3's;
 
 \item\label{def:blocks.B.and.C.ii} For $1\leq i\leq d$, let $C_i(x)=x[F(n,m,i)+b],\dots,x[F(n,m,i+1)-1]$, a block that starts and ends with a 2, and has exactly $k$ 3's;
@@ -716,7 +716,7 @@ Proof of claim 3. Assume $i\geq3$. We have
 \end{align*}
 \end{proof}
 
-See Definition \defref{def:strong}{ii} of a strong $(n,m,b,k,d)$-sequence.
+See \defref{def:strong}{ii} of a strong $(n,m,b,k,d)$-sequence.
 
 \begin{definition}[\Fr{p.~110}: Consecutive subsequence]
 Let $x$ be an $(n,m,b,k,d)$--sequence and suppose that $m$ lies in the interval $\left( (4n+1)/3,(3n+1)/2 \right)$. Further, assume $k<b/3$. A consecutive subsequence $\alpha$ of $x$ is a sequence of the form $x[i],x[i+1],\dots,x[j]$, where $1\leq i\leq j \leq F(n,m,d+1)-1$.
@@ -739,7 +739,7 @@ We wish to consider two classes of consecutive subsequence. There are two types 
  \text{Type C:}\quad 3^{r}C_{p}B_{p+1}C_{p+1}3^{s}w,
  $$
  where
- \begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}
+ \begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}\renewcommand{\theenumi}{\roman{enumi}}
    \item\label{def:typeC.i} $0\leq r< b$;
    \item\label{def:typeC.ii} $s = \min(b,2(b-r)) = \begin{cases} b, & \text{if $0\leq r< b/2$;} \\ 2(b-r), &\text{if $b/2 \leq r < b$.}    \end{cases}$
 
@@ -781,7 +781,7 @@ where $y$ is a proper tail of $C_{p-1}$, $z$ is an initial segment of $C_{p+1}$,
 
 
 Proof of \ref{lem:no.b.is.a.c.2}. We assume that $n\leq i\leq F(n,m,d-1)$ so that $2i\leq F(n,m,d+1)-1$, and so $x[i],\dots,x[2i]$ is a consecutive subsequence of $x$.
-\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}
+\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}\renewcommand{\theenumi}{\roman{enumi}}
 
 \item Suppose $i$ is at the beginning of $B_{p}$, $p\leq d-1$, that is, $i=F(n,m,p)$. Then $F(n,m,p+2)=2i+1$. Hence $x[i],\dots,x[2i] = B_{p}C_{p}B_{p+1}C_{p+1}$, which is of type B.
 
@@ -841,7 +841,7 @@ Therefore, $2i$ lies in $C_{p+2}$. Hence $x[i],\dots,x[2i]$ is of the form $3^{r
 
 \begin{definition}[\Fr{p.~112}: Lifting of a consecutive subsequence]\label{def:lifting}
 Let $\alpha,\beta$ be two consecutive subsequences of $x$. A \emph{lifting of $\alpha$ into $\beta$} is a strictly increasing map $h : \{i,\dots,j\} \rightarrow \{i',\dots,j'\}$, where
-\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}
+\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}\renewcommand{\theenumi}{\roman{enumi}}
  \item\label{def:lifting.i} $\alpha=x_{i},\dots,x_{j}$;
  \item\label{def:lifting.ii} $\beta=x_{i'},\dots,x_{j'}$;
  \item\label{def:lifting.iii} for all $i\leq p\leq j$, $h(p)>i$ and $x[h(p)]=x[p]$.
@@ -960,7 +960,7 @@ We check the hypothesis of Lemma \ref{lem:proper38} for $(n,m)$ replaced by $(2n
 
 \begin{definition}[\Fr{p.~114}: Strong subsequence]\label{def:strong}
 A $(2n,3n,b,k,d)$-sequence $x$ is called \emph{strong} if and only if
-\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}
+\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}\renewcommand{\theenumi}{\roman{enumi}}
 \item\label{def:strong.i} $2\leq k< b/3$;
 \item\label{def:strong.ii} $n\geq 3b+4k+2$ (see \lemref{lem:lower.bound}{2});
 \item\label{def:strong.iii} $C_{1}$ ends with $3^{k}22$;
@@ -997,7 +997,7 @@ $\blacktriangleright$ We fix $n,b,k,d,x,x'$ according to the hypotheses of the M
 
 \begin{lemma}[\Fr{Lemma~3.10}: General form of a consecutive subsequence]\label{lem:consecutive}
  Let $n\leq i< 2n$. Then the consecutive subsequence $x'[i],\dots,x'[2i]$ of $x'$ is exactly one of the following forms:
-\begin{enumerate}\renewcommand{\labelenumi}{(\Roman{enumi})}
+\begin{enumerate}\renewcommand{\labelenumi}{(\Roman{enumi})}\renewcommand{\theenumi}{\Roman{enumi}}
  \item\label{def:consecutive.i} $3^{t}2|B_{1}C_{1}B_{2}z$, where $0\leq t\leq n-1$, and $z$ is proper initial segment of $C_{2}$;
  \item\label{def:consecutive.ii} $3^{t}2|B_{1}C_{1}3^{s}$, where $0\leq t\leq n-1$, $0\leq s < b$;
  \item\label{def:consecutive.iii} $3^{t}2|B_{1}z$, where $0\leq t\leq n-1$, and $z$ is proper initial segment of $C_{1}$;
@@ -1011,7 +1011,7 @@ We refer to these as the type I, II, III, IV subsequences of $x'$, respectively,
 
 \begin{proof}
 The relevant initial segment of $x'$ is $3^{n-1}2B_1C_1B_2C_2$, where
-\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}
+\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}\renewcommand{\theenumi}{\roman{enumi}}
 \item $3^{n-1}$ starts at position $n$, and ends at $2n-2$;
 \item $B_1$ starts at position $2n$, and ends at $2n+b-1$;
 \item $C_1$ starts at position $2n+b$, and ends at $3n-1$ with $3^{k}22$, and has length $n-b$;
@@ -1264,7 +1264,7 @@ We use the Main Lemma from Section 3 in order to produce a very long sequence fr
 
 \begin{definition}[\Fr{p.~122}: Special sequence]
 A sequence $\alpha$ is called \emph{special} if and only if
-\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}
+\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}\renewcommand{\theenumi}{\roman{enumi}}
 \item $\alpha$ is a finite sequence from $\{1,2,3\}$, indexed from 1, with Property $*$;
 \item $\alpha$ is of the form $u13^{n-1}$, $n\geq1$, where $\alpha$ is of length $2n-2$. Consequently, $|u|=n-2$.
 \item For all $i\leq n-1$, $\alpha[i],\dots,\alpha[2i]$ has at least one 1.
@@ -1342,7 +1342,7 @@ $\blacktriangleright$ According to the discussion at the beginning of Section \r
 
 \begin{definition}[Length function $N$]
 Define the function $N : \mathbf{Z}^{+}\rightarrow \mathbf{Z}^{+}$ as follows. $N(k)$ is the length of the longest sequence $x[1],\dots,x[n]$ such that
-\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}
+\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}\renewcommand{\theenumi}{\roman{enumi}}
 \item each $x[i]$ is a sequence from $\{1,\dots,k\}$ of length $\leq i+1$;
 \item for no $i<j$ is $x[i]$ a subsequence of $x[j]$.
 \end{enumerate}
@@ -1362,7 +1362,7 @@ Define the function $N : \mathbf{Z}^{+}\rightarrow \mathbf{Z}^{+}$ as follows. $
 
 \begin{definition}[\Fr{p.~131}: Length functions $G_k$]
  We define $G_k : \mathbf{Z}^{+} \rightarrow \mathbf{Z}^{+}$ as the length of the longest sequence $x[1],\dots,x[p]$ such that
-\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}
+\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}\renewcommand{\theenumi}{\roman{enumi}}
 \item each $x[i]$ is a sequence from $\{1,\dots,k\}$ of length $\leq i+n$;
 \item for no $i<j$ is $x[i]$ a subsequence of $x[j]$.
 \end{enumerate}
