@@ -1,4 +1,6 @@
 CC ?= gcc
+# LuaLaTeX gives New Computer Modern Book where installed; use LATEXMK='latexmk -xelatex' or -pdf otherwise
+LATEXMK ?= latexmk -lualatex
 CFLAGS ?= -O2
 BIN = bin/lfs bin/lfs2 bin/rle bin/sweep bin/special bin/macro
 all: $(BIN)
@@ -16,9 +18,11 @@ selftest: all
 	python3 scripts/verify_independent.py --selftest
 paper:
 	python3 scripts/make_tex_fragments.py > /dev/null
-	cd paper && latexmk -pdf -interaction=nonstopmode friedman-n3-note.tex
+	cd paper && $(LATEXMK) -interaction=nonstopmode friedman-n3-note.tex
+notes:
+	cd notes && $(LATEXMK) -interaction=nonstopmode friedman-large-integers.tex
 small: all
 	for n in 1 2 3; do bin/lfs2 search $$n 60; done
 clean:
 	rm -rf bin
-.PHONY: all verify selftest paper small clean
+.PHONY: all verify selftest paper notes small clean
