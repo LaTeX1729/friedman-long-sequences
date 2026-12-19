@@ -11,8 +11,14 @@ verify: all
 	bin/lfs  check 2 4 data/m4_1310741.txt
 	bin/lfs2 check 4 data/m4_245779.txt
 	python3 scripts/to_special.py data/m4_245779.txt /tmp/special_check.txt 0
+	python3 scripts/verify_independent.py data/special_245772.txt special
+selftest: all
+	python3 scripts/verify_independent.py --selftest
+paper:
+	python3 scripts/make_tex_fragments.py > /dev/null
+	cd paper && latexmk -pdf -interaction=nonstopmode friedman-n3-note.tex
 small: all
 	for n in 1 2 3; do bin/lfs2 search $$n 60; done
 clean:
 	rm -rf bin
-.PHONY: all verify small clean
+.PHONY: all verify selftest paper small clean
