@@ -125,7 +125,7 @@
 \thispagestyle{empty}
 
 \title{Notes on Friedman's \emph{Long Finite Sequences}:\\ a roadmap and the lifting lemmas}
-\date{Preliminary version, December 19, 2026, 09:40 MST}
+\date{Preliminary version, December 19, 2026, 09:45 MST}
 \author{Walter A. Kehowski, PhD, Retd\\[3pt] {\normalsize in collaboration with Claude (Anthropic)}}
 
 \maketitle
@@ -1567,7 +1567,7 @@ We have $o(\mathbf{N}^m)=\omega^m$, so $o(D(\mathbf{N}^m))\leq 2^{\omega^m}=(2^{
 \end{proof}
 
 \begin{remark}[An earlier argument]
-Version 3 of the preprint, from which an earlier draft of these notes was taken, obtained the upper bound differently, by induction on $m$ and using both statements of Theorem \ref{thm:order.type} for smaller $m$. In outline: a finite lower set $S$ lies in a box $k_1\times\cdots\times k_m$. If a lower set $T$ does not contain the box, then every $t\in T$ has $t_i<k_i$ for some $i$, so $T$ lies in the union of the slabs $\mathbf{N}\times\cdots\times k_i\times\cdots\times\mathbf{N}$. This embeds the set of such $T$ into a finite product of posets $D(\mathbf{N}^{m-1}\times k_i)$, whose types $\omega^{\omega^{m-2}k_i}$ are known by induction and have natural product less than $\omega^{\omega^{m-1}}$.
+Version 3 of the preprint (dated December 30, 2019), from which an earlier draft of these notes was taken, arranges the upper bound differently. There the main proof is by induction on $m$, using both statements of Theorem \ref{thm:order.type} for smaller $m$, and the route through Lemma \ref{lem:dlem} appears as ``an alternate proof'', with the lemma credited to Schnoebelen and Schmitz as a result not yet published. The main proof of version 3 runs, in outline, as follows: a finite lower set $S$ lies in a box $k_1\times\cdots\times k_m$. If a lower set $T$ does not contain the box, then every $t\in T$ has $t_i<k_i$ for some $i$, so $T$ lies in the union of the slabs $\mathbf{N}\times\cdots\times k_i\times\cdots\times\mathbf{N}$. This embeds the set of such $T$ into a finite product of posets $D(\mathbf{N}^{m-1}\times k_i)$, whose types $\omega^{\omega^{m-2}k_i}$ are known by induction and have natural product less than $\omega^{\omega^{m-1}}$.
 \end{remark}
 
 \subsection{The lower bound}
@@ -1590,7 +1590,7 @@ $$
 \end{definition}
 
 \begin{remark}[On the question raised in an earlier draft \recon]
-An earlier draft of these notes asked what $\ord(a_i)$ should mean when $a_i\in\mathbf{N}^m$, and whether \eqref{eqn:order.of.sequence} is a formal sum. With the definition as it stands in version 5 the question does not arise. The function $\ord$ on vectors is applied only to the first $m-1$ coordinates $a\in\mathbf{N}^{m-1}$, and \eqref{eqn:order.of.sequence} is an ordinary ordinal in Cantor normal form: the coordinates are listed with the most significant first, so that $\ord$ is strictly increasing for the lexicographic order. The last coordinate $b$ enters as a coefficient, and the sum defining $\ord(F)$ is a natural sum. For $m=2$ a finite lower set is a staircase, $\ord(a)=a$, and $\ord(F)=1+\bigoplus_i\omega^{a_i}\cdot b_i$ over the corners $(a_i,b_i)$ of the staircase.
+An earlier draft of these notes asked what $\ord(a_i)$ should mean when $a_i\in\mathbf{N}^m$, and whether \eqref{eqn:order.of.sequence} is a formal sum. In version 3 the function $\ord$ was introduced for a sequence $a=(a_1,\dots,a_k)$ of unspecified length $k$, which is what prompted the question. With the definition as it stands in version 5 the question does not arise. The function $\ord$ on vectors is applied only to the first $m-1$ coordinates $a\in\mathbf{N}^{m-1}$, and \eqref{eqn:order.of.sequence} is an ordinary ordinal in Cantor normal form: the coordinates are listed with the most significant first, so that $\ord$ is strictly increasing for the lexicographic order. The last coordinate $b$ enters as a coefficient, and the sum defining $\ord(F)$ is a natural sum. For $m=2$ a finite lower set is a staircase, $\ord(a)=a$, and $\ord(F)=1+\bigoplus_i\omega^{a_i}\cdot b_i$ over the corners $(a_i,b_i)$ of the staircase.
 \end{remark}
 
 \begin{lemma}[Monotonicity; \AW{proof of Proposition~2.4}]\label{lem:ord.monotone}
