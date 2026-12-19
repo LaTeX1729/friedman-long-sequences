@@ -4,7 +4,6 @@
 \usepackage{microtype}
 % standard AMS-LaTeX
 \usepackage{amsmath}
-\usepackage{mathtools}
 \usepackage{amssymb}
 % Fonts. Compile with LuaLaTeX (or XeLaTeX) for New Computer Modern, Book weight.
 % With pdfLaTeX, or where the NewCM fonts are not installed, the fonts are Latin Modern.
@@ -94,9 +93,9 @@
 \setlength{\footskip}{4.125pt}
 \fancyhead{} % clear all header fields
 \fancyhead[C]{\emph{Notes on Long Finite Sequences}}
-\fancyhead[RE,LO]{\emph{Kehowski}}
+\fancyhead[L]{\emph{Kehowski}}
 \fancyfoot{} % clear all footer fields
-\fancyhead[LE,RO]{\emph{\thepage}}
+\fancyhead[R]{\emph{\thepage}}
 \fancyfoot{}
 \fancyfoot{}
 %% END PAGESTYLE
@@ -135,7 +134,7 @@
 \thispagestyle{empty}
 
 \title{Notes on Friedman's \emph{Long Finite Sequences}:\\ a roadmap and the lifting lemmas}
-\date{Preliminary version, December 19, 2026, 10:26 MST}
+\date{Preliminary version, December 19, 2026, 10:35 MST}
 \author{Walter A. Kehowski, PhD, Retd\\[3pt] {\normalsize in collaboration with Claude (Anthropic)}}
 
 \maketitle
@@ -167,7 +166,7 @@ Everything marked \recon{} is \emph{not} from the paper. These proofs, remarks a
 
 \paragraph{Companion note.} The new lower bound $n(3)>A_{9451}(207952)$ mentioned in Sections \ref{s:roadmap} and \ref{s:computer.explorations} is the subject of a separate short note \cite{note:kehowski}, which contains the explicit sequence and the description of how it was checked.
 
-\section{Finiteness, and $n(1)$, $n(2)$}
+\section{Finiteness, and \texorpdfstring{$n(1)$, $n(2)$}{n(1), n(2)}}
 
 \begin{definition}[Subsequence, proper subsequence]\label{def:subsequence}
 Let $x[1],\dots, x[n]$ and $y[1],\dots, y[m]$ be two finite sequences, where $n,m\geq0$. We say that $x[1],\cdots, x[n]$ is a subsequence of $y[1],\cdots, y[m]$ if and only if there exist $1\leq i_1 < \dots < i_n\leq m$ such that for all $1\leq j\leq n$, we have $x[j]=y_{i_{j}}$. We say that $x[1],\cdots, x[n]$ is a proper subsequence of $y[1],\cdots, y[m]$ if and only if, additionally, $n<m$.
@@ -394,6 +393,7 @@ For the second claim, Lemma \ref{lem:lower} with $p=1$ gives $f_k(1)>f_{k-1}(2)$
 % The roadmap is numbered ``R'' so that the sections after it keep Friedman's numbers.
 \addtocounter{section}{-1}
 \renewcommand{\thesection}{R}
+\renewcommand{\theHsection}{R}% a distinct hyperlink anchor for this section
 \section{Roadmap: how the pieces fit together \recon}\label{s:roadmap}
 
 This section is not in Friedman's paper. It records how the $\{2,3\}$-sequences of Section \ref{s:main-lemma}, the lifting lemmas, and the special sequences of Section \ref{s:lower.bounds.n3} are related. The paper is easiest to follow backwards: start from the engine over $\{2,3\}$, see what it cannot do, and the special sequence turns out to be exactly the patch for that gap.
@@ -551,6 +551,7 @@ Proofs and remarks marked \recon{} were reconstructed in December 2026 (with Cla
 \end{enumerate}
 
 \renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\theHsection}{\arabic{section}}
 
 \section{The main lemma}\label{s:main-lemma}
 
@@ -1532,7 +1533,7 @@ Here $k$ stands for $\{0,\dots,k-1\}$; we read $\mathbf{N}^m\times k$ as carryin
 \begin{theorem}[\AW{Theorem~1.3}]
 For $m\geq1$,
 $$
-  o(I(\mathbf{N}^m))  = \omega^{\sum_{k=1}^{m}\omega^{m-k}{m \choose {k-1}}} + 1.
+  o(I(\mathbf{N}^m))  = \omega^{\sum_{k=1}^{m}\omega^{m-k}\binom{m}{k-1}} + 1.
 $$
 \end{theorem}
 
