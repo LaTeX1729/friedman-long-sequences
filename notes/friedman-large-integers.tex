@@ -121,20 +121,38 @@
 \begin{document}
 \thispagestyle{empty}
 
-\title{Notes on Friedman's \emph{Long Finite Sequences}}
+\title{Notes on Friedman's \emph{Long Finite Sequences}:\\ a roadmap and the lifting lemmas}
+\date{Preliminary version, December 19, 2026}
 \author{Walter A. Kehowski, PhD, Retd\\[3pt] {\normalsize in collaboration with Claude (Anthropic)}}
 
 \maketitle
 
 \begin{abstract}
-  \emph{Abstract of Friedman's paper.} Let $k$ be a positive integer. There is a longest finite sequence $x_1, \dots, x_n$ in $k$ letters in which no consecutive block $x_i, \dots, x_{2i}$ is a subsequence of any later consecutive block $x_j, \dots, x_{2j}$. Let $n(k)$ be this longest length. We prove that $n(1)=3$, $n(2)=11$, and $n(3)$ is incomprehensibly large. We give a lower bound for $n(3)$ in terms of the familiar Ackermann hierarchy. We also give asymptotic upper and lower bounds for $n(k)$. We view $n(3)$ as a particularly elemental description of an incomprehensibly large integer. Related problems involving binary sequences (two letters) are also addressed. We also report on some recent computer explorations of R. Dougherty which we use to raise the lower bound for $n(3)$.
+These are study notes on H.~M.~Friedman's paper \emph{Long finite sequences} (2001). Friedman shows that the longest sequence over three letters in which no block $x_i,\dots,x_{2i}$ is a subsequence of a later block $x_j,\dots,x_{2j}$ has length $n(3)>A_{7198}(158386)$, where $A_k$ is the Ackermann hierarchy. The notes restate the paper's definitions and results section by section. They add a roadmap explaining how the three ingredients of the lower bound fit together, namely the bar-and-cell sequences over $\{2,3\}$, the lifting lemmas, and the special sequences, and they add proofs, reconstructed from the statements, of the lifting lemmas of Section 3, the Main Lemma, and Lemmas 4.1 and 4.3. The reconstructed proofs are marked as such and have not yet been compared with Friedman's. Several other proofs are not yet written. This is a preliminary version, posted in order to fix the structure early.
 \end{abstract}
 
 \tableofcontents
 
-The purpose of this document is to go through most of H.~M.~Friedman's paper \emph{Long finite sequences}, J. Combin. Theory Ser.~A \textbf{95} (2001), 102--144, line-by-line. Definitions, statements and unmarked proofs follow that paper.
+\section*{About these notes}
+\addcontentsline{toc}{section}{About these notes}
 
-Proofs, remarks and sections marked \recon{} are reconstructions made in December 2026 (with Claude, Anthropic) from the statements recorded here. They are not copied from Friedman's paper and should be compared with it. Section \ref{s:roadmap} is a roadmap of the construction and lists the changes made in that revision.
+\paragraph{Purpose.} These notes go through most of H.~M.~Friedman's paper \emph{Long finite sequences} \cite{paper:friedman} line by line. That paper proves $n(1)=3$ and $n(2)=11$, gives a lower bound for $n(3)$ in terms of the Ackermann hierarchy, gives asymptotic upper and lower bounds for $n(k)$, treats related problems for binary sequences, and reports computer explorations by R.~Dougherty that raise the lower bound for $n(3)$.
+
+\paragraph{What is Friedman's and what is not.} The definitions, the statements of theorems and lemmas, and the proofs that carry no mark follow Friedman's paper, in places closely. They are his mathematics, not ours. A label such as ``3.11'' in the heading of a statement is its number in the paper, and ``p110'' is a page of the published version. The numbering produced by this document (for example ``Lemma 3.47'') is its own and does not match the paper.
+
+Everything marked \recon{} is \emph{not} from the paper. These proofs, remarks and sections were reconstructed in December 2026 from the statements alone. Section \ref{s:roadmap}, the roadmap, is entirely of this kind.
+
+\paragraph{Disclaimers.}
+\begin{enumerate}
+\item This is a preliminary and incomplete version. Proofs marked ``Postponed'' or ``To be completed'' have not been written, some sections are only outlined, and passages marked ``(?)'' or ``[Verify]'' are questions the author has not yet resolved. Section \ref{ss:still.open} lists what is open.
+\item The proofs marked \recon{} have not yet been compared with Friedman's proofs, and have not yet been checked line by line by the human author. In two places, Lemmas 3.13 and 3.25, the reconstruction concludes more than the paper states; this may indicate an error here.
+\item These notes are an independent study aid. They have not been reviewed or endorsed by H.~M.~Friedman. Any errors of transcription, and any errors in the added material, belong to the present authors.
+\item Nothing here should be cited as a proof of Friedman's results. For those, cite the paper.
+\item The computer checks mentioned in Section \ref{s:roadmap} test the \emph{statements} of the lifting lemmas on examples. They support the statements; they do not verify the reconstructed proofs.
+\item Section \ref{s:order.type} is background on order types taken from another source, named there. It is not part of Friedman's paper.
+\end{enumerate}
+
+\paragraph{Companion note.} The new lower bound $n(3)>A_{9451}(207952)$ mentioned in Sections \ref{s:roadmap} and \ref{s:computer.explorations} is the subject of a separate short note \cite{note:kehowski}, which contains the explicit sequence and the description of how it was checked.
 
 \section{Finiteness, and $n(1)$, $n(2)$}
 
@@ -201,7 +219,7 @@ We perform a few illustrative calculations.
 \end{align*}
 which is an exponential tower of 2's of height 65536.
 
-I submit that $A_4(4)$ is a ridiculously large number, but it is not an incomprehensibly large number. One can imagine a tower of 2's of large height, where that height is 65536, and 65536 is not ridiculously large. However, if we go much further, then a profound level of incomprehensibility emerges. The definitions are not incomprehensible, but the largeness is incomprehensible. These higher levels of largeness blur, where one is unable to sense one level of largeness from another. For instance, $A_4(5) = 2^{[A_4(4)]}$, an exponential tower of 2's of height $A_4(4)$. It seems safe to assert that, say, $A_5(5)$ is incomprehensibly large. In Section 4 we prove that $n(3)>A_7(184)=A_6^{184}(1)$, which is considerably larger.
+Friedman remarks that $A_4(4)$, a tower of $2$'s of height $65536$, is ridiculously large but can still be pictured, whereas a little further on the sizes can no longer be told apart by intuition: $A_4(5)$ is a tower of $2$'s of height $A_4(4)$, and he judges it safe to call $A_5(5)$ incomprehensibly large. In Section 4 it is proved that $n(3)>A_7(184)=A_6^{(184)}(1)$, which is considerably larger.
 
 \begin{remark}
  Theorem \ref{thm:lower.bound.2} states that $n(3)>A_{7198}(158386)$. 
@@ -502,22 +520,15 @@ The special sequences found by computer search in December 2026 have the same ar
 
 Friedman's own special sequence of length $216$ (Lemma \ref{lem:special.sequence}) was checked by the same programs and is accepted as special.
 
-\subsection{Changes made in this revision}
+\subsection{Status of the reconstructed material}
 
-Proofs and remarks marked \recon{} were reconstructed in December 2026 (with Claude, Anthropic) from the statements in these notes. They were not copied from Friedman's paper and should be compared with it. In addition:
+Proofs and remarks marked \recon{} were reconstructed in December 2026 (with Claude, Anthropic) from the statements in these notes. They were not copied from Friedman's paper and should be compared with it. Two points deserve particular attention.
 \begin{enumerate}
-\item Lemma 3.1, proof: in the case $i=1$ the bound is $m<(3n+1)/2$, and in the case $i=2$ the inequality is $3m>4n+1$.
-\item Lemma 3.2(1): the proof is completed; no case analysis is needed.
-\item Lemma 3.6, proof of Case 1: the indices are corrected ($C_{p+1}$ is sent into $C_q$).
-\item Lemma 3.17, proof: $y'$ is corrected to $z'$. Lemma 3.19, proof: the final inequality is $n\le 2b+3k$.
-\item Lemma 3.22: the first sequence is of type I, not type IV.
-\item Lemma 4.1: the length bound is $\ge 2^{d/2}$, not $\le$. Lemma 4.2: the missing parameter $k$ is restored.
-\item Two broken cross-references (to Theorems 1.1 and 6.8) are repaired.
-\item The preamble no longer needs the Lucida fonts, MetaPost or shell escape; the fonts are Fourier where installed and Latin Modern otherwise. The title page now presents the document as notes on Friedman's paper, and a number of misprints were corrected without changing any mathematics.
+\item The reconstructions of Lemmas 3.13 and 3.25 show that the liftings in question do not exist at all, which is more than the paper states.
+\item The hypothesis $k\ge 3$ in Lemmas 4.2 and 4.3 is as transcribed from the published paper. A machine-extracted copy of the preprint appeared to read $k\ge 2$. This should be checked against the paper.
 \end{enumerate}
-The hypothesis $k\ge 3$ in Lemmas 4.2 and 4.3 is as transcribed in these notes; a machine-extracted copy of the preprint appeared to read $k\ge 2$. This should be checked against the paper.
 
-\subsection{Still open}
+\subsection{Still open}\label{ss:still.open}
 
 \begin{enumerate}
 \item The proof of Theorem 2.1 and the second claim of Theorem 2.6.
@@ -1468,9 +1479,11 @@ The same search gave $m(4)\geq1310741$ for the related two-letter quantity, wher
 
 \section{List of functions}
 
-\section{Order type of the wpo of finite sequences}
+\emph{To be written.}
 
-The following is excerpted from \url{https://arxiv.org/abs/1909.06719v3}, where it is shown that $o(D(\mathbf{N}^m)) = \omega^{\omega^{m-1}}$, $m\geq1$.
+\section{Background: order type of the wpo of finite sequences}\label{s:order.type}
+
+This section is not part of Friedman's paper. It is background for Section \ref{s:nthree}, and it follows, in places closely, H.~Altman and A.~Weiermann, \emph{Maximum linearizations of lower sets in $\mathbf{N}^m$ with application to monomial ideals} \cite{paper:altman.weiermann} (version 3 of the arXiv preprint), where it is shown that $o(D(\mathbf{N}^m)) = \omega^{\omega^{m-1}}$, $m\geq1$. The remarks and questions interspersed are the present author's.
 
 \subsection{Notes on wqo}\label{ss:notes.wqo}
 
@@ -1628,10 +1641,19 @@ This equation holds since $2^{\eta}$ necessarily contains only a single power of
 \end{proof}
 
 
+\section*{Statement on the use of AI}
+\addcontentsline{toc}{section}{Statement on the use of AI}
+
+The transcription of Friedman's definitions and statements, and the proofs that carry no mark, were entered by W.~A.~K. working from the published paper. In December 2026 the roadmap (Section \ref{s:roadmap}) and its figure, all material marked \recon{}, the program \texttt{junction\_check.py}, and a pass correcting misprints were produced by Claude (Anthropic; model Claude Fable~5.2) at his direction. As stated above, the material marked \recon{} has not yet been checked line by line by W.~A.~K. or compared with Friedman's proofs.
+
 \begin{thebibliography}{99}
 \raggedright
 
 \bibitem{paper:friedman} H.~M.~Friedman, \emph{Long finite sequences}, J. Combin. Theory Ser.~A \textbf{95} (2001), 102--144.
+
+\bibitem{paper:altman.weiermann} H.~Altman and A.~Weiermann, \emph{Maximum linearizations of lower sets in $\mathbb{N}^m$ with application to monomial ideals}, arXiv:1909.06719. \url{https://arxiv.org/abs/1909.06719}
+
+\bibitem{note:kehowski} W.~A.~Kehowski, in collaboration with Claude (Anthropic), \emph{Longer special sequences and an improved lower bound for Friedman's $n(3)$}, 2026. Code and data: \url{https://github.com/LaTeX1729/friedman-long-sequences}
 
 \bibitem{book:levy} A.~Levy, \emph{Basic Set Theory}, Springer, 1979.
 
