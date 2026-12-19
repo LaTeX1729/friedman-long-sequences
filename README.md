@@ -2,6 +2,10 @@
 
 A short write-up is in `paper/` (`friedman-n3-note.pdf`, with LaTeX source).
 
+Study notes on Friedman's paper are in `notes/` (`friedman-large-integers.pdf`, with LaTeX source):
+a roadmap of his construction and reconstructed proofs of the lifting lemmas of his Section 3.
+Proofs marked [R] there are reconstructions and have not been compared with the paper.
+
 Code and data for constructing long sequences with Friedman's property \* from
 H. Friedman, *Long Finite Sequences*, J. Combin. Theory Ser. A 95 (2001), and for turning
 them into "special" sequences, which give lower bounds for n(3).

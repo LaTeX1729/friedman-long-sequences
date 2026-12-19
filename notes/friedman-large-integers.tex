@@ -1,0 +1,1643 @@
+\documentclass[10pt]{article}
+\usepackage{pifont}
+\usepackage{ifthen,calc}
+\usepackage{microtype}
+% standard AMS-LaTeX
+\usepackage{amsmath}
+\usepackage{mathtools}
+% Fonts: Fourier (Utopia) where it is installed, otherwise Latin Modern.
+\usepackage[T1]{fontenc}
+\usepackage{amssymb}
+\IfFileExists{fourier.sty}{\usepackage{fourier}}{\usepackage{lmodern}}
+%% BEGIN NTHEOREM
+\usepackage[thmmarks,amsmath]{ntheorem}
+%% THEOREM
+\theoremstyle{plain}
+\theoremheaderfont{\normalfont\bfseries}\theorembodyfont{\slshape}
+\theoremsymbol{}
+\theoremseparator{.}
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\arabic{section}.\arabic{theorem}}
+
+%% LEMMA
+\theoremsymbol{\ensuremath{\Box}}
+%\theoremindent0.5cm
+\theoremnumbering{arabic}
+\newtheorem{lemma}[theorem]{Lemma}
+\renewcommand{\thelemma}{\arabic{section}.\arabic{lemma}}
+
+%% CONECTURE, COROLLARY
+\theoremindent0cm
+\theoremsymbol{}
+\theoremnumbering{arabic}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{corollary}[theorem]{Corollary}
+
+%% EXAMPLE, EXAMPLES, REMARK
+\theorembodyfont{\upshape}
+\theoremsymbol{}
+\theoremseparator{.}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{examples}[theorem]{Examples}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{remarks}[theorem]{Remarks}
+
+
+%% DEFINITION
+\theoremstyle{plain}
+\theoremsymbol{\ensuremath{\diamondsuit}}
+\theoremseparator{.}
+%\theoremprework{\bigskip\hrule}
+%\theorempostwork{\hrule\bigskip}
+\newtheorem{definition}[theorem]{Definition}
+
+%% PROOF
+\theoremheaderfont{\sc}\theorembodyfont{\upshape}
+\theoremstyle{nonumberplain}
+\theoremseparator{:}
+\theoremsymbol{\ensuremath{\blacksquare}}
+\newtheorem{proof}{Proof}
+%% END NTHEOREM
+\usepackage{verbatim}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{multicol}
+\usepackage{caption}
+\usepackage{graphicx}
+% (The one MetaPost figure is now drawn with TikZ, so gmp and shell escape are no longer needed.
+%  The author's columntypes package was loaded here but not used.)
+%% Page Layout
+\usepackage[left=1.0in,right=1.0in,top=0.75in,bottom=0.75in,includehead]{geometry}
+\usepackage{lastpage}
+\usepackage{parskip}
+\vfuzz2pt % Don't report over-full v-boxes if over-edge is small
+\hfuzz2pt % Don't report over-full h-boxes if over-edge is small
+% ----------------------------------------------------------------
+%%% Everything below Local Customization
+% ----------------------------------------------------------------
+% DOCUMENT ------------------------------------------------------------
+%% BEGIN PAGESTYLE
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{14.0pt}
+\setlength{\footskip}{4.125pt}
+\fancyhead{} % clear all header fields
+\fancyhead[C]{\emph{Notes on Long Finite Sequences}}
+\fancyhead[RE,LO]{\emph{Kehowski}}
+\fancyfoot{} % clear all footer fields
+\fancyhead[LE,RO]{\emph{\thepage}}
+\fancyfoot{}
+\fancyfoot{}
+%% END PAGESTYLE
+
+\usepackage{tcolorbox}
+\newtcolorbox{empheqboxed}[1][]{colback=white,
+ colframe=white,
+ width=\textwidth,
+ sharpish corners,
+ top=0mm, % default value 2mm
+ bottom=3pt,
+ after=
+}
+\usepackage{url}
+\usepackage{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{decorations.pathreplacing}
+% [R] marks proofs and remarks reconstructed in December 2026 (not copied from Friedman's paper)
+\newcommand{\recon}{\textsf{[R]}}
+\newcommand{\fermat}[1]{\ensuremath{2^{2^#1}}}
+\newcommand{\Z}[1]{\ensuremath{\mathbf{Z}_{#1}}}
+\newcommand{\oomega}[1]{\ensuremath{\omega^{{\omega^{#1}}}}}
+\DeclareMathOperator{\len}{\ensuremath{len}}
+\DeclareMathOperator{\dom}{\ensuremath{dom}}
+\DeclareMathOperator{\ord}{\ensuremath{ord}}
+
+\newcommand{\OEIS}[1]{\href{https://oeis.org/#1}{(#1)}}
+\newcommand{\defref}[2]{Definition \ref{#1}.\ref{#1.#2}}
+\newcommand{\lemref}[2]{Lemma \ref{#1}.\ref{#1.#2}}
+
+\def\imagetop#1{\vtop{\null\hbox{#1}}}
+\begin{document}
+\thispagestyle{empty}
+
+\title{Notes on Friedman's \emph{Long Finite Sequences}}
+\author{Walter A. Kehowski, PhD, Retd\\[3pt] {\normalsize in collaboration with Claude (Anthropic)}}
+
+\maketitle
+
+\begin{abstract}
+  \emph{Abstract of Friedman's paper.} Let $k$ be a positive integer. There is a longest finite sequence $x_1, \dots, x_n$ in $k$ letters in which no consecutive block $x_i, \dots, x_{2i}$ is a subsequence of any later consecutive block $x_j, \dots, x_{2j}$. Let $n(k)$ be this longest length. We prove that $n(1)=3$, $n(2)=11$, and $n(3)$ is incomprehensibly large. We give a lower bound for $n(3)$ in terms of the familiar Ackermann hierarchy. We also give asymptotic upper and lower bounds for $n(k)$. We view $n(3)$ as a particularly elemental description of an incomprehensibly large integer. Related problems involving binary sequences (two letters) are also addressed. We also report on some recent computer explorations of R. Dougherty which we use to raise the lower bound for $n(3)$.
+\end{abstract}
+
+\tableofcontents
+
+The purpose of this document is to go through most of H.~M.~Friedman's paper \emph{Long finite sequences}, J. Combin. Theory Ser.~A \textbf{95} (2001), 102--144, line-by-line. Definitions, statements and unmarked proofs follow that paper.
+
+Proofs, remarks and sections marked \recon{} are reconstructions made in December 2026 (with Claude, Anthropic) from the statements recorded here. They are not copied from Friedman's paper and should be compared with it. Section \ref{s:roadmap} is a roadmap of the construction and lists the changes made in that revision.
+
+\section{Finiteness, and $n(1)$, $n(2)$}
+
+\begin{definition}[Subsequence, proper subsequence]\label{def:subsequence}
+Let $x[1],\dots, x[n]$ and $y[1],\dots, y[m]$ be two finite sequences, where $n,m\geq0$. We say that $x[1],\cdots, x[n]$ is a subsequence of $y[1],\cdots, y[m]$ if and only if there exist $1\leq i_1 < \dots < i_n\leq m$ such that for all $1\leq j\leq n$, we have $x[j]=y_{i_{j}}$. We say that $x[1],\cdots, x[n]$ is a proper subsequence of $y[1],\cdots, y[m]$ if and only if, additionally, $n<m$.
+\end{definition}
+
+\begin{definition}[Property $*$]\label{def:property.star}
+ Let $x[1],\dots,x[n]$ be any sequence. We say that $x$ has Property $*$ if and only if for no $i<j\leq n/2$ is it the case that $x[i],\dots,x[2i]$ is a subsequence of $x[j],\dots,x[2j]$. More generally, let $x=x[m],\dots,x[n]$ be a sequence indexed from $m$. We say that $x$ has Property $*$ if and only if for no $m\leq i < j \leq n/2$ is it the case that $x[i],\dots,x[2i]$ is a subsequence of $x[j],\dots,x[2j]$. These definitions also hold for infinite sequences by simply omitting ``$\leq n/2$.''
+\end{definition}
+
+For any set $A$, let $A^{*}$ be the set of all finite sequences from $A$, including the empty sequence.
+
+\begin{theorem}[1.1: Finiteness of Property $*$ sequence]\label{thm:finiteness}
+Let $k\geq1$. 
+\begin{enumerate}
+\item\label{thm:finite.1} No infinite sequence from $\{1,\dots,k\}$ has Property $*$. 
+
+\item\label{thm:finite.2} Let $y[1],y[2],\dots$ be elements of $\{1,\dots,k\}^{*}$. Then there exists $i<j$ such that $y[i]$ is a subsequence of $y[j]$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+To show that \ref{thm:finiteness}.\ref{thm:finite.2} implies \ref{thm:finiteness}.\ref{thm:finite.1}, let $x[1],x[2],\dots$ be elements of $\{1,\dots,k\}$. Define $y[i]=(x[i],\dots,x[2i])$. According to \ref{thm:finiteness}.\ref{thm:finite.2}, let $i<j$ be such that $y[i]$ is a subsequence of $y[j]$. Then $x[1],x[2],\dots$ does not have Property $*$.
+                            
+Suppose \ref{thm:finiteness}.\ref{thm:finite.2} is false. Let $y[1], y[2], \dots$ be a sequence of elements of $\{1,\dots,k\}^{*}$. We say that $y[1], y[2], \dots$ is \emph{bad} if and only if it is a counterexample to \ref{thm:finiteness}.\ref{thm:finite.2}. So there exists a bad sequence.
+ 
+We now construct what Nash-Williams calls a \emph{minimal bad sequence} as follows. Let $y[1]$ be an element of $\{1,\dots,k\}^{*}$ of \emph{minimal length} that starts some bad sequence. Let $y[2]$ be an element of $\{1,\dots,k\}^{*}$ of minimal length such that $y[1], y[2]$ starts some bad sequence. Let $y[3]$ be an element of $\{1,\dots,k\}^{*}$ of minimal length such that $y[1], y[2], y[3]$ starts some bad sequence. Continue in this manner, defining $Y:=y[1], y[2],\dots$. For some $n$ there exists an infinite subsequence of $Y$ whose terms consist of all elements of $Y$ that have the same first term of $y[n]$, call it $Y[n]:=z[1],z[2],\dots$, where $z[1]=y[n]$. Note that $Y[n]$ is bad. Let $Y'[n]:=z'[1],z'[2],\dots$ be the sequence obtained from $Y[n]$ by dropping off the initial term of each element of $Y[n]$. Then the sequence $Y'[n]$ is still bad, and $y[1],y[2],\dots,y[n-1],z'[1],z'[2],\dots$ is also bad. However, $z'[1]$ is shorter than $z[1]=y[n]$, contradicting the definition of $y[n]$.
+\end{proof}
+
+\begin{theorem}[1.2]
+ Let $k\geq1$. There is a longest finite sequence from $\{1,\dots,k\}$ with Property $*$.
+\end{theorem}
+
+\begin{proof}
+Let $k\geq1$, and consider the tree $T$ of all elements of $\{1,\dots,k\}^{*}$ which do not have Property $*$ under extension. Then $T$ is a finitely branching tree. If $T$ has infinitely many nodes then $T$ has an infinite path. (This is the fundamental K\"onig tree lemma, \cite[p.~298]{book:levy}.). But this infinite path results in an infinite sequence from $\{1,\dots,k\}$ without Property $*$, contrary to Theorem \ref{thm:finiteness}. Hence $T$ has finitely many nodes. Any node whose distance from the root of $T$ (the empty sequence) is maximum will be a longest finite sequence from $\{1,\dots,k\}$ with Property $*$, that is, the height of $T$ is finite.
+\end{proof}
+
+We write $n(k)$ for the length of a longest sequence from $\{1,\dots,k\}$ with Property $*$. Obviously, $n(1)=3$.
+
+Omitted: Proof that $n(2)=11$.
+
+\section{Sequences of fixed length sequences}\label{s:fixed.length.sequences}
+
+We now introduce (a version of) the familiar Ackermann hierarchy of functions. We define strictly increasing functions $A_k : \mathbf{Z}^{+} \rightarrow \mathbf{Z}^{+}$, where $k\geq1$, as follows.
+\begin{align*}
+ A_1(n) &= 2n,\\
+ A_{k+1}(n) &= A_k^{(n)}(1) = A_k A_k \cdots A_k (1)\quad\text{($n$ $A_k$'s).}
+\end{align*}
+This is iterated function application, and we have omitted parentheses. Thus, $A_2(n)=A_1^{(n)}(1)=2^n$. Also, $A_3(n)=A_2^{(n)}(1)=2^{[n]}$ is an exponential tower of $2$'s of height $n$. The function $A(n)=A_n(n)$ is often the Ackermann function. [omitted]
+
+We perform a few illustrative calculations.
+\begin{align*}
+ A_3(1) &= A_2^{(1)}(1) = 2^1 = 2,\\
+ A_3(2) &= A_2^{(2)}(1) = A_2(A_2(1)) = A_2(2) = 2^2 = 4,\\
+ A_3(3) &= A_2(4) = 2^4 = 16,\\
+ A_3(4) &= A_2(16) = 2^{16} = 65536,\\
+ A_3(5) &= A_2(65536) = 2^{65536} \approx 10^{19728.3}.
+\intertext{Furthermore,}
+ A_4(1) &= 2,\\
+ A_4(2) &= A_3 A_3(1) = A_3(2) = 4,\\
+ A_4(3) &= A_3 A_4(2) = A_3(4) = 2^{16},\\ 
+ A_4(4) &= A_3 A_4(3) = A_3(65536) = 2^{[65536]},
+\end{align*}
+which is an exponential tower of 2's of height 65536.
+
+I submit that $A_4(4)$ is a ridiculously large number, but it is not an incomprehensibly large number. One can imagine a tower of 2's of large height, where that height is 65536, and 65536 is not ridiculously large. However, if we go much further, then a profound level of incomprehensibility emerges. The definitions are not incomprehensible, but the largeness is incomprehensible. These higher levels of largeness blur, where one is unable to sense one level of largeness from another. For instance, $A_4(5) = 2^{[A_4(4)]}$, an exponential tower of 2's of height $A_4(4)$. It seems safe to assert that, say, $A_5(5)$ is incomprehensibly large. In Section 4 we prove that $n(3)>A_7(184)=A_6^{184}(1)$, which is considerably larger.
+
+\begin{remark}
+ Theorem \ref{thm:lower.bound.2} states that $n(3)>A_{7198}(158386)$. 
+\end{remark}
+
+The following Theorem provides some useful background concerning the Ackermann hierarchy.
+
+\begin{theorem}[2.1]
+\begin{enumerate}
+\item For all $k,n\geq1$:
+\begin{equation}
+n < A_k(n) < A_n(n+1).
+\end{equation}
+
+\item For all $k\geq1$ and $n\geq3$:
+\begin{equation}
+ A_k(n) < A_{k+1}(n).
+\end{equation}
+
+\item For all $k\geq1$ and $n\geq1$:
+\begin{equation}
+ A_k(n) \leq A_{k+1}(n).
+\end{equation}
+
+\item For all $k\geq1$:
+\begin{equation}
+ A_k(1)=2,\quad A_k(2)=4, \quad A_k(3) \geq 2^{k+1}.
+\end{equation}
+
+\item For all $k\geq3$:
+\begin{equation}
+ A_k(3) \geq A_{k-2}(2^k) > A_{k-2}(k-2).
+\end{equation}
+
+\item If $k\geq n+5$, then
+\begin{equation}
+ A_k(3) > A_n(k).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+ Postponed.
+\end{proof}
+
+\begin{definition}[Sum norm, partial ordering]\label{def:partial}
+Fix $k\geq1$. We define the sum norm $\|\cdot\|$ on $\mathbf{N}^k$ given
+$$
+ \|x\| = x[1]+\cdots x[k].
+$$
+We also define the partial ordering on $\mathbf{N}^k$ given by 
+$$
+x\leq^{*} y\quad \text{if and only if for all $1\leq i\leq k$,}\quad x[i] \leq y[i].
+$$
+\end{definition}
+
+We define the function $f_k : \mathbf{Z}^{+} \rightarrow \mathbf{Z}^{+}$ as follows.
+
+\begin{definition}[The length $f_k(p)$]\label{def:fkp-length}
+We define $f_k(p)$ is the length of the longest sequence $u[1], \dots, u[n]$ from $\mathbf{N}^k$ such that
+\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}
+ \item each $\|u[i]\| \leq i+p-1$;
+ \item for no $i<j$ is $u[i] \leq^{*} u[j]$.
+\end{enumerate}
+\end{definition}
+
+We now prove the existence of each $f_k(p)$, that is, that $f_k(p)$ does in fact have domain $\mathbf{Z}^{+}$. We begin with the following infinitary theorem from wqo theory.
+
+\begin{theorem}[2.2]\label{thm:LEQ}
+ Let $k\geq1$ and $u[1], u[2], \dots$ be elements of $\mathbf{N}^k$. Then there exists $i<j$ such that $u[i] \leq^{*} u[j]$.
+\end{theorem}
+
+\begin{proof}
+Choose a subsequence whose first terms are increasing ($\leq$). Then choose a subsequence whose second terms are increasing ($\leq$). Continue in this way for $k$ steps. In the last subsequence, every term is $\leq^{*}$ every later term. 
+\end{proof}
+
+\begin{theorem}[2.3]
+ For all $k, p \geq 1$, $f_k(p)$ exists.
+\end{theorem}
+
+\begin{proof}
+ Fix $k,p \geq 1$ and form the tree $T$ of all finite sequences from $\mathbf{N}^k$ obeying (i) and (ii) above such that no term is $\leq^{*}$ any later term. This is a finitely branching tree, where any infinite branch violates Theorem \ref{thm:LEQ}. Hence $T$ has finitely many nodes. See \cite{book:levy}, page 298. The height of the tree is $f_k(p)$. [Verify]
+\end{proof}
+
+\begin{lemma}[2.4]
+ Let $p\geq1$. Then $f_2(p) \geq 2^{p+2} - p - 3$.
+\end{lemma}
+
+\begin{remark}
+ We have the bound $\|u[i]\| \leq i+1$ in Definition \ref{def:fkp-length}.
+\end{remark}
+
+\begin{proof} Consider the sequence $u$ of elements of $\mathbf{N}^2$ by
+\begin{align*}
+ &(p,0),\\ 
+ &(p-1,2), (p-1,1), (p-1,0),\\
+ &(p-2,6), (p-2,5), \dots, (p-2,0),\\
+ &(p-3,14), (p-3,13), \dots, (p-2,0);\\
+ &\dots,\\
+ &(0,2^{p+1}-2), (0,2^{p+1}-3), \dots, (0,0).
+\end{align*}
+The sequence has been subdivided by lengths $1,3,7,15,\dots,2^{p+1}-1$. So (i) and (ii) are satisfied with $k=2$. The length $\|u\|$ of the sequence is
+\begin{align*}
+ \|u\| &= \sum_{j=0}^{p} \left( 2^{j+1}-1 \right),\\
+ &= \sum_{j=0}^{p} 2^{j+1} - (p+1),\\
+ &= 2^{p+2} - 2 - p - 1 ,\\
+ \|u\| &= 2^{p+2}-p-3.
+\end{align*}
+Therefore, $f_2(p) \geq \|u\| = 2^{p+2} - p - 3$.
+\end{proof}
+
+\begin{lemma}[2.5]\label{lem:lower}
+ Let $k,p\geq1$. Then
+ $$
+  f_{k+1}(p) > f_k^{(p)}(2),
+ $$
+ where $f_k^{(p)}$ denotes iterated composition.
+\end{lemma}
+
+\begin{proof}
+To obtain this lower bound on $f_{k+1}(p)$, we construct a sequence from $\mathbf{N}^k$ obeying (i) and (ii) with $k+1$, $p$ which is of length at least $f_{k}^{(p)}(2)$. 
+\begin{enumerate}
+\item Start the sequence $(p,0,0,\dots,0)$ in $\mathbf{N}^{k+1}$.
+
+\item Let $x[1],\dots,x[n] \in \mathbf{N}^k$ have properties (i) and (ii) for $p=2$, where $n=f_k(2)$. The next $n$ terms are $(p-1,x[1])$, $(p-1,x[2])$, \dots, $(p-1,x[n])$.
+
+\item Let $y[1],\dots,y[m]$ in $\mathbf{N}^{k}$ have properties (i) and (ii) for $p=n=f_k(1)$, where $m=f_k(n)=f_kf_k(2)$. Continue the sequence of elements of $\mathbf{N}^{k+1}$ with $(p-2,y[1])$, \dots, $(p-2,y[m])$. 
+
+\item We can continue this process $p$ times, where the last round of $k+1$--tuples is of the form $(0,z_1)$, \dots, $(0,z_r)$, where $r=f_k^{(p)}(2)$.
+\end{enumerate}
+\end{proof}
+
+\begin{theorem}[2.6]
+\begin{enumerate}
+\item Let $k\geq2$ and $p\geq1$. Then 
+\begin{align*}
+ f_k(p) &\geq A_k(p+1)
+ \intertext{and}
+ f_k(1) &\geq A_{k-1}(3).
+\end{align*}
+\item For $k\geq3$, 
+$$
+f_{k}(1) > A_{k-2}(k-2).
+$$
+\end{enumerate}
+The function $f$ eventually strictly dominates every $A_n$.
+\end{theorem}
+
+\begin{proof}
+We already have $f_2(p) \geq 2^{p+2}-p-3 \geq 2^{p+1}=A_2(p+1)$, which verifies the case $k=2$.
+
+Induction. Suppose that for all $p\geq1$, $f_k(p)\geq A_k(p+1)$, where $k\geq2$. Let $p\geq1$. Then
+$$
+ f_{k+1}(p) > A_k^{(p)}(2) = A_k^{(p)}(A_k(1)) = A_{k}^{(p+1)}(1) = A_{k+1}(p+1).
+$$
+For the second claim, Lemma \ref{lem:lower} with $p=1$ gives $f_k(1)>f_{k-1}(2)$. \emph{[To be completed.]}
+\end{proof}
+
+% The roadmap is numbered ``R'' so that the sections after it keep Friedman's numbers.
+\addtocounter{section}{-1}
+\renewcommand{\thesection}{R}
+\section{Roadmap: how the pieces fit together \recon}\label{s:roadmap}
+
+This section is not in Friedman's paper. It records how the $\{2,3\}$-sequences of Section \ref{s:main-lemma}, the lifting lemmas, and the special sequences of Section \ref{s:lower.bounds.n3} are related. The paper is easiest to follow backwards: start from the engine over $\{2,3\}$, see what it cannot do, and the special sequence turns out to be exactly the patch for that gap.
+
+\subsection{The object being built}
+
+The long sequence over $\{1,2,3\}$ with Property $*$ is
+$$
+ \alpha\;2\;x,
+$$
+where $\alpha=u\,1\,3^{n-1}$ is a special sequence of length $2n-2$, the single $2$ sits at position $2n-1$, and $x$ is a strong $(2n,3n,b,k,d)$-sequence over $\{2,3\}$, indexed from $2n$. Figure \ref{fig:layout} shows which stretch of positions each tool is responsible for.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small}]
+ % the strip
+ \filldraw[fill=black!10] (0,0) rectangle (2.2,0.8);    \node at (1.1,0.4) {$u\,1$};
+ \filldraw[fill=black!28] (2.2,0) rectangle (4.4,0.8);  \node at (3.3,0.4) {$3^{n-1}$};
+ \filldraw[fill=white]    (4.4,0) rectangle (4.75,0.8); \node at (4.575,0.4) {$2$};
+ \foreach \a/\b/\l in {4.75/5.35/1, 6.8/7.4/2, 8.95/9.55/3, 12.45/13.05/4}
+   { \filldraw[fill=black!28] (\a,0) rectangle (\b,0.8); \node at ({(\a+\b)/2},0.4) {$B_{\l}$}; }
+ \foreach \a/\b/\l in {5.35/6.8/1, 7.4/8.95/2, 9.55/12.45/3}
+   { \draw (\a,0) rectangle (\b,0.8); \node at ({(\a+\b)/2},0.4) {$C_{\l}$}; }
+ \draw (13.05,0.8) -- (14.7,0.8); \draw (13.05,0) -- (14.7,0); \node at (13.9,0.4) {$C_4\ \cdots$};
+ % positions
+ \foreach \p/\l in {0/1, 2.2/n, 4.75/2n, 6.8/3n, 8.95/4n{+}1, 12.45/6n{+}1}
+   { \draw (\p,0) -- (\p,-0.12); \node[anchor=north west,inner sep=1pt] at (\p,-0.14) {\footnotesize $\l$}; }
+ % braces
+ \draw[decorate,decoration={brace,amplitude=5pt}] (0,0.95) -- (4.4,0.95)
+   node[midway,above=6pt] {special sequence $\alpha$};
+ \draw[decorate,decoration={brace,amplitude=5pt}] (2.2,1.95) -- (14.7,1.95)
+   node[midway,above=6pt] {$x'=3^{n-1}\,2\,x$, indexed from $n$ (Main Lemma)};
+ \draw[decorate,decoration={brace,amplitude=5pt,mirror}] (4.75,-0.75) -- (14.7,-0.75)
+   node[midway,below=6pt] {$x$: strong $(2n,3n,b,k,d)$-sequence over $\{2,3\}$};
+ % which argument applies
+ \node[anchor=west] at (0,-2.05) {Where a block $x[i],\dots,x[2i]$ starts decides which argument applies:};
+ \filldraw[fill=black!10] (0,-3.6) rectangle (4.6,-2.5);
+   \node at (2.3,-2.85) {$i\le n-1$}; \node at (2.3,-3.3) {block contains a $1$};
+ \filldraw[fill=black!28] (5.05,-3.6) rectangle (9.65,-2.5);
+   \node at (7.35,-2.85) {$n\le i<2n$}; \node at (7.35,-3.3) {types I--IV (the junction)};
+ \draw (10.1,-3.6) rectangle (14.7,-2.5);
+   \node at (12.4,-2.85) {$i\ge 2n$}; \node at (12.4,-3.3) {types B and C};
+\end{tikzpicture}
+\caption{Layout of $\alpha\,2\,x$. The run $3^{n-1}$ belongs both to the special sequence $\alpha$ and to the sequence $x'$ of the Main Lemma; the two are glued by overlapping on it. Bars $B_i=3^b$ have fixed length, cells $C_i$ grow, and the boundaries $F(2n,3n,i)$ double every two steps.}\label{fig:layout}
+\end{figure}
+
+\subsection{The engine: bars and cells}
+
+The sequence $x$ is $B_1C_1B_2C_2\cdots B_dC_d$ (Definitions \ref{def:nmbkd.sequence} and \ref{def:types.B.and.C}). Each \emph{bar} $B_i$ is $3^b$. Each \emph{cell} $C_i$ starts and ends with a $2$ and contains exactly $k$ $3$'s. The boundaries sit at the positions $F(2n,3n,i)$, and $F(n,m,i)=2F(n,m,i-2)+1$, so they double every two steps.
+
+That doubling is the design choice everything rests on. A block $x[i],\dots,x[2i]$ always covers about two consecutive units, so it has one of only two shapes (Lemma \ref{lem:no.b.is.a.c}): type B, which is bar--cell--bar with fringes, or type C, which is cell--bar--cell with fringes.
+
+\subsection{What the lifting lemmas do}
+
+A lifting (Definition \ref{def:lifting}) is just a witness that one block is a subsequence of a later one. The lifting lemmas all make the same argument. Bars are long ($b>3k$) and a cell holds only $k$ $3$'s, so a cell cannot be slid across a bar: its first and last $2$ are pinned inside a single cell of the target (Remark \ref{rem:counting}). The conclusion of each case is therefore the same:
+\begin{quote}
+ if one block is a subsequence of a later block, then some whole cell $C_p$ is a subsequence of a later cell $C_q$.
+\end{quote}
+Turn that around: \emph{if no cell is a subsequence of a later cell, then $x$ has Property $*$.} The lifting lemmas reduce a problem about overlapping windows to a problem about a list of separate words.
+
+\subsection{Why cells are cheap to control}
+
+A cell with exactly $k$ $3$'s is determined by the numbers of $2$'s in the gaps around the $3$'s.
+
+\begin{lemma}[Cells as vectors \recon]\label{lem:cells.as.vectors}
+Let $C=2^{a_0}\,3\,2^{a_1}\,3\cdots 3\,2^{a_k}$ and $C'=2^{a'_0}\,3\,2^{a'_1}\,3\cdots 3\,2^{a'_k}$ be two sequences over $\{2,3\}$, each with exactly $k$ $3$'s. Then $C$ is a subsequence of $C'$ if and only if $a_t\le a'_t$ for all $0\le t\le k$.
+\end{lemma}
+
+\begin{proof}
+If $C$ is a subsequence of $C'$, the $k$ $3$'s of $C$ go to $k$ distinct $3$'s of $C'$ in order, hence the $t$-th $3$ goes to the $t$-th $3$. The $2$'s of the $t$-th gap of $C$ then go into the $t$-th gap of $C'$, so $a_t\le a'_t$. The converse is clear.
+\end{proof}
+
+So ``no cell is a subsequence of a later one'' is the condition ``for no $i<j$ is $u[i]\le^{*}u[j]$'' of Section \ref{s:fixed.length.sequences} for vectors of natural numbers (Definition \ref{def:fkp-length}), and such sequences have Ackermann-type length (Theorem 2.6). This is where $A_{k-1}$ enters, through Lemma 4.2. The bookkeeping of Lemma 4.2 (how the prescribed cell lengths and the strongness conditions use up coordinates) has not been reconstructed here.
+
+\subsection{The gap, and the Main Lemma}
+
+The engine needs room. Strongness (Definition \ref{def:strong}) demands $n\ge 3b+4k+2$, so the engine can only start at a large index. The Main Lemma pushes the start back as far as it will go, by prefixing $3^{n-1}\,2$ and indexing from $n$. The new blocks, those starting inside that prefix, are the types I--IV of Lemma \ref{lem:consecutive}, and Lemmas 3.11--3.29 are the lifting arguments for them. The conditions ``$C_1$ ends with $3^k22$'' and ``$C_2$ ends with $3^k2$'' exist only to make these junction cases work: they force
+$$
+ C_1 = 2^{\,n-b-k-2}\;3^k\;2\;2, \qquad C_2 = 2^{\,n-b-k}\;3^k\;2,
+$$
+so that $C_1$ is \emph{not} a subsequence of $C_2$, although it is shorter (Lemma \ref{lem:cells.as.vectors}: the last gap is $2>1$).
+
+That still leaves the indices $1,\dots,n-1$ with nothing in them, and $n(3)$ requires Property $*$ from index $1$.
+
+\subsection{The special sequence is the missing front end}
+
+Read the definition of ``special'' against that gap.
+\begin{enumerate}
+\item \emph{Form $u\,1\,3^{n-1}$, length $2n-2$.} The tail is exactly the $3^{n-1}$ that the Main Lemma wants at positions $n,\dots,2n-2$.
+\item \emph{Property $*$.} This handles pairs of blocks that both start at or before $n-1$; such blocks lie inside $\alpha$ because $2i\le 2n-2$.
+\item \emph{Every block starting at or before $n-1$ contains a $1$.} This handles the mixed pairs: a block starting at $n$ or later lies entirely to the right of the last $1$, so it contains no $1$, so an earlier block cannot be a subsequence of it.
+\end{enumerate}
+So for $i<j$ there are three cases, and each is handled by a different tool:
+\begin{center}
+\begin{tabular}{lll}
+ \hline
+ pair & why $x[i..2i]$ is not a subsequence of $x[j..2j]$ & source\\
+ \hline
+ $i<j\le n-1$ & Property $*$ of $\alpha$ & special (i)\\
+ $i\le n-1<j$ & the $1$ in the first block has nowhere to go & special (ii), (iii)\\
+ $n\le i<j$ & Main Lemma, and no cell is a subsequence of a later cell & Sections 2, 3\\
+ \hline
+\end{tabular}
+\end{center}
+This is the whole proof of Lemma 4.1. The letter $1$ is used once, as a marker that is spent before the engine starts.
+
+\subsection{Where the constants come from}
+
+Lemma 4.2 takes $b=3k+1$, the smallest $b$ with $k<b/3$. Then $n\ge 3b+4k+2$ reads $n\ge 13k+5$, and a special sequence of length $2n-2$ with $n\ge 13k+5$ is one of length at least $26k+8$. The number of cells is $d=A_{k-1}(2n-4k-2)$, and $2n-4k-2\ge 22k+8$. That is Lemma 4.3.
+
+Note how weakly the bound depends on the special sequence: a longer $\alpha$ allows a larger $n$, hence a larger $k$, and the subscript of $A$ grows only linearly with the length of $\alpha$.
+
+\subsection{Which pairs of block types can occur}\label{ss:pairs}
+
+For $n\le i<j\le F(2n,3n,d-1)$, write the type of $x'[i..2i]$ first and the type of $x'[j..2j]$ second. As $i$ increases through $[n,2n)$ the type runs IV, III, II, I, and from $2n$ on it is B or C. ``DNE'' means that no lifting exists; ``SUB'' means that a lifting forces some cell to be a proper subsequence of a later one.
+\begin{center}
+\begin{tabular}{lll}
+ \hline
+ pair & outcome & lemma\\
+ \hline
+ B$\to$B, B$\to$C, C$\to$B, C$\to$C & SUB & 3.4--3.7\\
+ I$\to$I, II$\to$II, III$\to$III, IV$\to$IV & DNE & 3.11, 3.14, 3.17, 3.21\\
+ II$\to$I & DNE if $s>k$; $C_1\subset C_2$ if $s\le k$ & 3.12, 3.13\\
+ III$\to$I, III$\to$II, IV$\to$I, IV$\to$II, IV$\to$III & DNE & 3.15, 3.16, 3.18--3.20\\
+ I$\to$B, I$\to$C, II$\to$B, II$\to$C & SUB & 3.22--3.25\\
+ III$\to$B, III$\to$C, IV$\to$B, IV$\to$C & DNE & 3.26--3.29\\
+ \hline
+\end{tabular}
+\end{center}
+Two remarks. First, for a strong $x$ the conclusion of Lemma 3.13 can never hold, since $C_1$ is not a subsequence of $C_2$; so II$\to$I never occurs. Second, the reconstruction of Lemma 3.25 below shows that II$\to$C does not occur either.
+
+As a sanity check, the program \texttt{junction\_check.py} builds random strong sequences ($k=2,3$; $b=7,8,10$; $31\le n\le 47$; $d=5,6$; 36 instances), tests every pair $n\le i<j\le F(2n,3n,d-1)$ directly, and tabulates the types. Subsequence relations between blocks occurred only for B$\to$B, C$\to$B, C$\to$C and I$\to$B, in agreement with the table, and every instance in which one occurred also had a cell that is a subsequence of a later cell, as the Main Lemma requires.
+
+\subsection{Comparison with the computer-found sequences}
+
+The special sequences found by computer search in December 2026 have the same architecture inside themselves: long runs of $3$ play the role of bars, short words play the role of cells, and the positions double. In Friedman's $x$ the bars are fixed and the cells grow; in the computer-found sequences the bars grow and the separators shrink through a descending chain. The best one found has length $245772$, which by Lemma 4.3 with $k=9452$ gives $n(3)>A_{9451}(207952)$; see Section \ref{s:computer.explorations} and the repository \url{https://github.com/LaTeX1729/friedman-long-sequences}.
+
+Friedman's own special sequence of length $216$ (Lemma \ref{lem:special.sequence}) was checked by the same programs and is accepted as special.
+
+\subsection{Changes made in this revision}
+
+Proofs and remarks marked \recon{} were reconstructed in December 2026 (with Claude, Anthropic) from the statements in these notes. They were not copied from Friedman's paper and should be compared with it. In addition:
+\begin{enumerate}
+\item Lemma 3.1, proof: in the case $i=1$ the bound is $m<(3n+1)/2$, and in the case $i=2$ the inequality is $3m>4n+1$.
+\item Lemma 3.2(1): the proof is completed; no case analysis is needed.
+\item Lemma 3.6, proof of Case 1: the indices are corrected ($C_{p+1}$ is sent into $C_q$).
+\item Lemma 3.17, proof: $y'$ is corrected to $z'$. Lemma 3.19, proof: the final inequality is $n\le 2b+3k$.
+\item Lemma 3.22: the first sequence is of type I, not type IV.
+\item Lemma 4.1: the length bound is $\ge 2^{d/2}$, not $\le$. Lemma 4.2: the missing parameter $k$ is restored.
+\item Two broken cross-references (to Theorems 1.1 and 6.8) are repaired.
+\item The preamble no longer needs the Lucida fonts, MetaPost or shell escape; the fonts are Fourier where installed and Latin Modern otherwise. The title page now presents the document as notes on Friedman's paper, and a number of misprints were corrected without changing any mathematics.
+\end{enumerate}
+The hypothesis $k\ge 3$ in Lemmas 4.2 and 4.3 is as transcribed in these notes; a machine-extracted copy of the preprint appeared to read $k\ge 2$. This should be checked against the paper.
+
+\subsection{Still open}
+
+\begin{enumerate}
+\item The proof of Theorem 2.1 and the second claim of Theorem 2.6.
+\item Lemma 4.2, which supplies the $A_{k-1}(2n-4k-2)$ cells and is the heart of the lower bound; Lemmas 4.4 and 4.5.
+\item The proofs of Section \ref{s:nthree}, and the passages marked ``(?)'' or ``[Verify]''.
+\item Every proof marked \recon{} should be compared with Friedman's.
+\end{enumerate}
+
+\renewcommand{\thesection}{\arabic{section}}
+
+\section{The main lemma}\label{s:main-lemma}
+
+\begin{definition}[Indexing function $F$]\label{def:indexing.function}
+Let $n,m,i$ be positive integers, where $n<m<2n+1$. We define the \emph{indexing function}  $F(n,m,i)$ as follows.
+\begin{align*}
+ F(n,m,1) &= n,\\
+ F(n,m,2) &= m,\\
+ F(n,m,i) &= 2 F(n,m,i-2) + 1.
+\end{align*}
+\end{definition}
+
+An alternate definition of the indexing function $F$ is as follows.
+
+\begin{definition}[p108: Alternate definition of $F$]\label{def:alternate.indexing}
+\begin{equation}
+F(n,m,i) =
+\begin{cases}
+ (n+1)\cdot 2^{(i-1)/2}-1 & \text{if $i$ is odd;}\\
+ (m+1)\cdot 2^{(i-2)/2}-1 & \text{if $i$ is even.}
+\end{cases}
+\end{equation}
+\end{definition}
+
+\begin{definition}[Mersenne function]
+Define $M(A,i)=M_{A}(i)=A\cdot 2^i - 1$, where $A\geq1$ and $i\geq0$. We have $M(A+1,0)=A$.
+\end{definition}
+
+Thus, we can rewrite Definition \ref{def:alternate.indexing} in terms of Mersenne functions.
+\begin{equation}
+F(n,m,i) =
+\begin{cases}
+ M_{n+1}((i-1)/2) & \text{if $i$ is odd;}\\
+ M_{m+1}((i-2)/2) & \text{if $i$ is even.}
+\end{cases}
+\end{equation}
+
+The following lemma is easy to prove.
+
+\begin{lemma}[p108: Lengths of subintervals]\label{lem:lengths}
+Let $n,m,i$ be positive integers. Then
+\begin{equation}
+ F(n,m,i+1)-F(n,m,i) = 
+ \begin{cases}
+   (m-n)\cdot 2^{(i-1)/2} & \text{if $i$ is odd;}\\
+   (2n-m+1)\cdot 2^{(i-2)/2} & \text{if $i$ is even.}
+ \end{cases}
+\end{equation}
+\end{lemma}
+
+\begin{remark} 
+Because of Lemma \ref{lem:lengths}, the condition $n<m<2n+1$ in Definition \ref{def:indexing.function} appears naturally.
+\end{remark}
+
+\begin{lemma}[Evaluation of $F(n,m,i)$]
+Let $n,m$ be positive integers such that $n<m<2n+1$. Further assume $u,v\geq1$. Then
+\begin{align*}
+  F(n,m,v 2^{u}-1) &= M_{n+1}(v 2^{u-1} - 1),\\
+  F(n,m,v 2^{u}) &= M_{m+1}(v 2^{u-1} - 1).
+  \intertext{In terms of Mersenne functions,}
+  F(n,m,M_{v}(u)) &= M_{n+1}(M_{v}(u-1)),\\
+  F(n,m,M_{v}(u)+1) &= M_{m+1}(M_{v}(u-1)).  
+\end{align*}
+\end{lemma}
+
+\begin{definition}[p109: $(n,m,b,k,d)$-sequence]\label{def:nmbkd.sequence}
+Let $n,m,b,k,d$ be positive integers such that $n<m$. We say that $x$ is an $(n,m,b,k,d)$-sequence if and only if
+\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}
+\item\label{def:nmbkd.sequence.i} $x$ is a sequence of elements from $\{2,3\}$ indexed from $n$ through $F(n,m,d+1)-1$;
+
+\item\label{def:nmbkd.sequence.ii} For all $1\leq i\leq d$, $x[F(n,m,i)]=\dots=x[F(n,m,i)+b-1]=3$;
+
+\item\label{def:nmbkd.sequence.iii} For all $1\leq i\leq d$, $x[F(n,m,i)+b]=2$;
+
+\item\label{def:nmbkd.sequence.iv} For all $2\leq i\leq d+1$, $x[F(n,m,i)-1]=2$;
+
+\item\label{def:nmbkd.sequence.v} For all $1\leq i\leq d$, $x[F(n,m,i)+b],\dots,x[F(n,m,i+1)-1]$ has exactly $k$ 3's.
+\end{enumerate}
+\end{definition}
+
+\begin{remark}
+The letter ``$b$'' indicates the length of the blocks of 3's indicated in clause (ii). The letter ``$k$'' will eventually play the role of the ``$k$'' in the $f_k(p)$ in Section 2.
+\end{remark}
+
+We introduce some useful terminology.
+\begin{definition}[p109: Blocks $B_i$ and $C_i$]\label{def:types.B.and.C}
+Let $x$ be an $(n,m,b,k,d)$--sequence. Then
+\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}
+\item\label{def:blocks.B.and.C.i} For $1\leq i\leq d$, let $B_i(x)=x[F(n,m,i)],\dots,x[F(n,m,i)+b-1]$ be a block of 3's;
+
+\item\label{def:blocks.B.and.C.ii} For $1\leq i\leq d$, let $C_i(x)=x[F(n,m,i)+b],\dots,x[F(n,m,i+1)-1]$, a block that starts and ends with a 2, and has exactly $k$ 3's;
+
+\item\label{def:blocks.B.and.C.iii} The $B_i(x)$ all have the same length, $b$, but the $C_i(x)$ will have expanding lengths.
+
+\item\label{def:blocks.B.and.C.iv} We will often leave off the $x$ when we write $B_i(x)$ or $C_i(x)$. 
+
+\item\label{def:blocks.B.and.C.v} The sequence $x$ is made up of the consecutive blocks $B_1$, $C_1$, $B_2$, $C_2$, \dots, $B_d$, $C_d$. 
+\end{enumerate}
+\end{definition}
+
+We will use $\len(x)$ for the length of a finite sequence $x$. Friedman uses $\mathrm{lth}$.
+
+\begin{lemma}[3.1: Lower bound]\label{lem:lower.bound}
+Let $x$ be an $(n,m,b,k,d)$--sequence and suppose that $m$ lies in the interval $\left( (4n+1)/3, (3n+1)/2 \right)$. Then
+\begin{enumerate}
+\item\label{lem:lower.bound.1} For all $1\leq i\leq d-1$, 
+$$
+ \len(C_{i+1}(x))>\len(C_{i}(x)) \geq b+k+2,
+$$
+or, equivalently,
+$$
+ F(n,m,i+2) - F(n,m,i+1) > F(n,m,i+1) - F(n,m,i) \geq b+k+2.
+$$
+
+\item\label{lem:lower.bound.2} For all $3\leq i\leq d-1$, 
+$$
+ F(n,m,i+1) - F(n,m,i) \geq 2b+2k+4.
+$$
+\end{enumerate}
+\end{lemma}
+
+\begin{remark}
+ Note that the interval $\left( (4n+1)/3,(3n+1)/2 \right)$ has length $(n+1)/6$.
+\end{remark}
+
+\begin{proof}[Lemma \ref{lem:lower.bound}]
+Proof of claim 1. Let $1\leq i\leq d$. There are exactly $b+k$ 3's in the block
+$$
+x[F(n,m,i)],\dots,x[F(n,m,i)+b-1]; x[F(n,m,i)+b],\dots,x[F(n,m,i+1)-1],
+$$
+according to clauses (ii) and (v). According to clauses (iii) and (iv), 
+$$
+x[F(n,m,i)+b]=x[F(n,m,i+1)-1]=2.
+$$
+Also, $F(n,m,i)+b=F(n,m,i+1)-1$ is impossible by clause (v) and $k\geq1$. Hence at least two of the terms in this block are 2. Therefore, the number of terms is at least $b+k+2$. Hence
+$$
+ F(n,m,i+1)-F(n,m,i) \geq b+k+2.
+$$
+Proof of claim 2. It remains to show that
+$$
+ F(n,m,i+2) - F(n,m,i+1) > F(n,m,i+1) - F(n,m,i).
+$$
+We first show this for $i=1$. This reads: $2n+1-m>m-n$, that is, $3n+1>2m$, or $m<(3n+1)/2$.
+
+Next we show the inequality holds for $i=2$. This reads: $(2m+1) - (2n+1) > (2n+1) - m$, that is, $2m-2n>2n+1-m$, which is $3m>4n+1$, or $m>(4n+1)/3$.
+
+We now argue by induction. Suppose the inequality is true strictly below $i\geq3$. Now, by definition,
+$$
+F(n,m,i+2)-F(n,m,i+1)=2\left( F(n,m,i)-F(n,m,i-1) \right).
+$$
+Also, by definition,
+$$
+F(n,m,i+1)-F(n,m,i)=2\left( F(n,m,i-1)-F(n,m,i-2) \right).
+$$
+The LHS of the former is greater than the LHS of the latter by the induction hypothesis.
+
+Proof of claim 3. Assume $i\geq3$. We have
+\begin{align*}
+ F(n,m,i+1) - F(n,m,i) &= \left( 2 F(n,m,i-1)+1 \right) - \left( 2 F(n,m,i-2)+1 \right)\\
+ &= 2 F(n,m,i-1) - 2 F(n,m,i-2) \\
+ &\geq 2(b+k+2)\\
+ F(n,m,i+1) - F(n,m,i) &\geq  2b+2k+4.
+\end{align*}
+\end{proof}
+
+See Definition \defref{def:strong}{ii} of a strong $(n,m,b,k,d)$-sequence.
+
+\begin{definition}[p110: Consecutive subsequence]
+Let $x$ be an $(n,m,b,k,d)$--sequence and suppose that $m$ lies in the interval $\left( (4n+1)/3,(3n+1)/2 \right)$. Further, assume $k<b/3$. A consecutive subsequence $\alpha$ of $x$ is a sequence of the form $x[i],x[i+1],\dots,x[j]$, where $1\leq i\leq j \leq F(n,m,d+1)-1$.
+\end{definition}
+
+We wish to consider two classes of consecutive subsequence. There are two types of consecutive triples, namely, either of the form $B_{p} C_{p} B_{p+1}$, or  $C_{p} B_{p+1} C_{p+1}$, and this motivates the following definitions.
+
+\begin{definition}[p110: Type B subsequence, ``$BCB$'']\label{def:typeB}
+ A type B subsequence of $x$ is a consecutive subsequence of $x$ of the form 
+ $$
+ \text{Type B:}\quad yB_{p}C_{p}B_{p+1}z,
+ $$
+ where $1\leq p\leq d$, $y$ is a proper tail of $C_{p-1}$. One or both of $y,z$ can be empty, $y$ cannot be $C_{p-1}$, but $z$ can be $C_{p+1}$. If $p=1$, then the initial index is $F(n,m,1)=n$, and $y$ must be empty.
+\end{definition}
+
+
+\begin{definition}[p110: Type C subsequence, ``$CBC$'']\label{def:typeC}
+ A type C subsequence of $x$ is a consecutive subsequence of $x$ of the form 
+ $$
+ \text{Type C:}\quad 3^{r}C_{p}B_{p+1}C_{p+1}3^{s}w,
+ $$
+ where
+ \begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}
+   \item\label{def:typeC.i} $0\leq r< b$;
+   \item\label{def:typeC.ii} $s = \min(b,2(b-r)) = \begin{cases} b, & \text{if $0\leq r< b/2$;} \\ 2(b-r), &\text{if $b/2 \leq r < b$.}    \end{cases}$
+
+   
+   \begin{center}
+   \begin{tikzpicture}[x=1.9cm,y=1.9cm,font=\footnotesize]
+    \draw (0,0)--(1,0); \draw (0,0)--(0,1); \draw (0,1)--(0.5,1)--(1,0);
+    \node[below] at (1,0) {$b$}; \node[right] at (0.5,1) {$(b/2,b)$}; \node[left] at (0,1) {$b$};
+   \end{tikzpicture}
+   \end{center}
+
+   \item\label{def:typeC.iii} if $s<b$, then $w$ is empty;
+   \item\label{def:typeC.iv} if $s=b$, then $w$ is an initial segment of $C_{p+2}$,
+ \end{enumerate}
+where $1\leq p\leq d-1$, and $3^s$ represents $s$ consecutive 3's. If $p=d-1$, then $w$ must be empty, that is, we will slide no further forward than $B_{p+1}$.
+\end{definition}
+
+\begin{lemma}[3.2: No type B is a type C]\label{lem:no.b.is.a.c}
+\begin{enumerate}
+ \item\label{lem:no.b.is.a.c.1} No type B sequence is a type C sequence.
+ \item\label{lem:no.b.is.a.c.2} Let $n\leq i\leq F(n,m,d-1)$. Then $x[i],\dots,x[2i]$ is a type B sequence or a type C sequence.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+ Proof of \ref{lem:no.b.is.a.c.1}. Suppose
+\begin{equation}\label{eqn:lemma32.1}
+  yB_{p}C_{p}B_{p+1}z = 3^{r}C_{q}B_{q+1}C_{q+1}3^{s}w.
+\end{equation}
+We first dispense with $p=1$. For here we have $B_{1}C_{1}B_{2}z=3^rC_{q}B_{q+1}3^{s}w$. But the left side begins with $b$ 3's and the right side begins with $r$ 3's, since $C_{q}$ begins with a 2. This is a contradiction since $0\leq r<b$ by hypothesis. Thus, $p\geq2$.
+
+We now consider the maximal blocks on each side of \eqref{eqn:lemma32.1} consisting of at least $b$ 3's. On the left side, there are exactly two such maximal blocks, $B_{p}$ and $B_{p+1}$. This is because there are at most $k$ 3's in $y$, $C_{p}$, $z$; and $y$ ends with a 2; $C_{p}$ begins and ends with a 2; and $z$ begins with a 2; and $k<b/3<b$ by hypothesis. On the right side of \eqref{eqn:lemma32.1}, there are either 1 or 2 such maximal blocks, and these are $B_{q+1}$ and possibly $3^s$. This is because there are fewer than $b$ 3's in $3^r$, $C_{q}$, $C_{q+1}$, $w$; and $C_{q}$, $C_{q+1}$ begin and end with a 2, and $w$ begins with a 2. Since equality holds, there are two such maximal blocks, $B_{q+1}$ and $3^s$, with $s=b$.
+
+Note that the number of terms strictly between these two maximal blocks is $\len(C_p)$ on the left side, and $\len(C_{q+1})$ on the right side. Since equality holds, $\len(C_p)=\len(C_{q+1})$. By Lemma \ref{lem:lower.bound}, the lengths of $C$'s are strictly increasing. Hence $p=q+1$. Also, the number of terms before the first of these two maximal blocks on the left side, $\len(y)$, is the same as the number of terms before the first of these two maximal blocks for the right side, $\len(3^{r}C_{p-1})$. We can thus write the equation in the form
+\begin{equation}\label{eqn:lemma32.2}
+  yB_{p}C_{p}B_{p+1}z = 3^{r}C_{p-1}B_{p}C_{p}B_{p+1}.
+\end{equation}
+where $y$ is a proper tail of $C_{p-1}$, $z$ is an initial segment of $C_{p+1}$, $w$ is an initial segment of $C_{p+1}$, and where $\len(y)=r+\len(C_{p-1})$. But $\len(y)<\len(C_{p-1})$ by hypothesis, since $y$ is a proper tail of $C_{p-1}$, while $r\geq0$. This is a contradiction, and no case analysis is needed. \recon
+
+
+Proof of \ref{lem:no.b.is.a.c.2}. We assume that $n\leq i\leq F(n,m,d-1)$ so that $2i\leq F(n,m,d+1)-1$, and so $x[i],\dots,x[2i]$ is a consecutive subsequence of $x$.
+\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}
+
+\item Suppose $i$ is at the beginning of $B_{p}$, $p\leq d-1$, that is, $i=F(n,m,p)$. Then $F(n,m,p+2)=2i+1$. Hence $x[i],\dots,x[2i] = B_{p}C_{p}B_{p+1}C_{p+1}$, which is of type B.
+
+\item Suppose that $i$ lies in $C_{p}$, but not at the beginning of $C_{p}$, $p\leq d-1$. Then
+$$
+ F(n,m,p)+b < i < F(n,m,p+1).
+$$
+Hence, 
+$$
+ 2F(n,m,p)+2b < 2i < 2F(n,m,p+1).
+$$
+So
+$$
+ F(n,m,p+2)+b < 2i < F(n,m,p+3),
+$$
+by definition of $F$. Therefore, $2i$ lies in $C_{p+2}$. Hence $x[i],\dots,x[2i]$ is of the form $yB_{p+1}C_{p+1}B_{p+2}z$, where $y$ is a proper tail of $C_{p}$, and $z$ is an initial segment of $C_{p+2}$, which is of type B. 
+
+\item Suppose that $i$ is at the beginning of $C_{p}$, $p\leq d-2$. Then $i=F(n,m,p)+b$. Hence
+$$
+ F(n,m,p+2)+b < 2i = 2F(n,m,p)+2b = F(n,m,p+2)+2b-1 < F(n,m,p+3),
+$$
+using Lemma \ref{lem:lower.bound}. Therefore, $x[i],\dots,x[2i]$ is of the form $C_{p}B_{p+1}C_{p+1}B_{p+2}w$, where $w$ is an initial segment of $C_{p+2}$. Also, note that $B_{p+2}=3^b$, and $b=\min(b,2(b-0))$, and so $x[i],\dots,x[2i]$ is of type $C$. 
+
+\item Finally, suppose that $i$ is in $B_{p}$, but not at the beginning of $B_{p}$, $p\leq d-2$. Then
+$$
+ F(n,m,p)+1 \leq i \leq F(n,m,p)+b-1.
+$$
+Then
+$$
+ F(n,m,p+2) \leq 2i \leq 2F(n,m,p) + 2b - 2 = F(n,m,p+2) + 2b - 3 < F(n,m,p+3),
+$$
+using Lemma \ref{lem:lower.bound}. Let $r=F(n,m,p) + b - i$. Then $0\leq r\leq b$.
+\begin{enumerate}
+
+\item First suppose that $r\geq b/2$. Then $F(n,m,p)+b-i\geq b/2$, and so, $i \leq F(n,m,p)+b/2$. Hence, 
+$$
+ 2i \leq 2F(n,m,p) + b = F(n,m,p+2) + b - 1,
+$$
+and so $2i$ lies in $B_{p+2}$. Hence $x[i],\dots,x[2i]$ is of the form $3^{r}C_{p}B_{p+1}C_{p+1}3^{s}$, where $0\leq s\leq b$. Now the position at the end of this sequence is the position of the front of $B_{p+2}$ plus $s-1$, which is
+$$
+ F(n,m,p+2)+s-1 = 2F(n,m,p) + s = 2F(n,m,p) + s = 2i.
+$$
+Also, $i = F(n,m,p)+b-r$. Hence, 
+$$
+2F(n,m,p) + s = 2F(n,m,p) + 2b - 2r.
+$$ 
+So $s=2(b-r)$, that is, $s=\min(b,2(b-r))$, using $r\geq b/2$. 
+
+\item Now suppose that $r<b/2$. Then $F(n,m,p) + b - i < b/2$, and so $i > F(n,m,p) + b/2$. Hence,
+$$
+ 2i > 2F(n,m,p) + b = F(n,m,p+2) + b - 1.
+$$
+Therefore, $2i$ lies in $C_{p+2}$. Hence $x[i],\dots,x[2i]$ is of the form $3^{r}C_{p}B_{p+1}C_{p+1}B_{p+2}w$, where $w$ is an initial segment of $C_{p+2}$. And, clearly, $s=\min(b,2(b-r))$.
+\end{enumerate}
+\end{enumerate}
+\end{proof}
+
+\begin{definition}[p112: Lifting of a consecutive subsequence]\label{def:lifting}
+Let $\alpha,\beta$ be two consecutive subsequences of $x$. A \emph{lifting of $\alpha$ into $\beta$} is a strictly increasing map $h : \{i,\dots,j\} \rightarrow \{i',\dots,j'\}$, where
+\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}
+ \item\label{def:lifting.i} $\alpha=x_{i},\dots,x_{j}$;
+ \item\label{def:lifting.ii} $\beta=x_{i'},\dots,x_{j'}$;
+ \item\label{def:lifting.iii} for all $i\leq p\leq j$, $h(p)>i$ and $x[h(p)]=x[p]$.
+\end{enumerate}
+We say that the term $x[i]$ in $\alpha$ is \emph{sent} to the term $x[h(i)]$ in $\beta$.
+\end{definition}
+
+\begin{remark}[Liftings between blocks \recon]\label{rem:lifting.blocks}
+Liftings are only ever used between two blocks
+$$
+ \alpha=x[i],\dots,x[2i] \quad\text{and}\quad \beta=x[i'],\dots,x[2i'], \qquad i<i',
+$$
+and a lifting exists exactly when $\alpha$ is a subsequence of $\beta$. Clause (iii) of Definition \ref{def:lifting} should presumably be read with this in mind; see Lemma \ref{lem:lifting}.\ref{lem:lifting.1}.
+\end{remark}
+
+\begin{remark}[Counting principle and pinning \recon]\label{rem:counting}
+Every lifting lemma below uses the same two facts. Let $h$ be a lifting of $\alpha$ into $\beta$.
+\begin{enumerate}
+\item \emph{Counting.} If a term of $\alpha$ has at least $N$ $3$'s to its left in $\alpha$, then its image has at least $N$ $3$'s to its left in $\beta$; likewise on the right. Indeed $h$ is strictly increasing and sends $3$'s to $3$'s, so those $N$ $3$'s go to $N$ distinct $3$'s on the same side of the image.
+\item \emph{Pinning.} A $2$ is sent to a $2$, and bars contain no $2$. So once counting has excluded all places but one cell $C_q$ for the first and for the last term of a cell $C_p$ (both are $2$'s), all of $C_p$ is sent into $C_q$, because $h$ is increasing; then $C_p$ is a subsequence of $C_q$.
+\end{enumerate}
+A phrase such as ``no term of $C_p$ is sent into $y'$, since it has at least $b$ $3$'s to its left'' is an application of 1: a position in $y'$ has at most $k<b$ $3$'s to its left.
+\end{remark}
+
+\begin{lemma}[3.3: Lifting of a consecutive subsequence]\label{lem:lifting}
+ Let $h$ be a lifting from the consecutive subsequence $\alpha$ into the consecutive subsequence $\beta$. Then 
+\begin{enumerate}
+ \item\label{lem:lifting.1} For all $m\in \dom(h)$, $h(m)>m$;
+ \item\label{lem:lifting.2} If $h$ sends $C_{p}$ into $C_{q}$, then $p<q$ and $C_p$ is a proper subsequence of $C_{q}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\recon{} Let $\alpha=x[i],\dots,x[2i]$ and $\beta=x[i'],\dots,x[2i']$ with $i<i'$ (Remark \ref{rem:lifting.blocks}). Then $h(i)\geq i'>i$, and since $h$ is strictly increasing, $h(m)\geq h(i)+(m-i)>m$ for all $i\leq m\leq 2i$.
+
+Now suppose that $h$ sends $C_p$ into $C_q$, that is, $h$ sends indices of the terms of $C_p$ in $x$ into the indices of terms of $C_q$ in $x$. Then the index in $x$ of the first term of $C_p$ is sent to a greater index in $x$, which must be the index of some term of $C_q$. Hence the index in $x$ of the first term of $C_p$ is smaller than the index in $x$ of the first term of $C_q$. Therefore, $p<q$. Since the lengths of the $C_p$ are strictly increasing, we see that $C_p$ is a proper subsequence of $C_q$ in the usual sense. 
+\end{proof}
+
+\begin{lemma}[3.4: Lifting B$\rightarrow$B, SUB]\label{lem:lifting.b.to.b}
+Let $h$ be a lifting from the type B subsequence $yB_{p}C_{p}B_{p+1}z$ into the type B subsequence $y'B_{q}C_{q}B_{q+1}z'$. Then $C_{p}$ is a proper subsequence of $C_{q}$.
+\end{lemma}
+
+\begin{proof}
+ No term of $C_p$ is sent into $y'$ since it has at least $b$ 3's to its left, and $b>k$.  No term of $C_p$ is sent into $z'$ since it has at least $b$ 3's to its right, and $b>k$. Therefore the first and last terms of $C_p$, which are 2's, must be sent into $C_q$, that is, $C_p$ is sent into $C_q$. Now apply Lemma \ref{lem:lifting}. 
+\end{proof}
+
+\begin{lemma}[3.5: Lifting B$\rightarrow$C, SUB]\label{lem:lifting.b.to.c}
+Let $h$ be a lifting from the type B subsequence $$yB_{p}C_{p}B_{p+1}z$$ into the type C subsequence $$3^{r}C_{q}B_{q+1}C_{q+1}3^{s}w.$$ Then $C_{p}$ is a proper subsequence of $C_{q}$ or $C_{q+1}$.
+\end{lemma}
+
+\begin{proof}
+We divide the argument into cases. 
+\begin{description}
+\item[\emph{Case 1.}] Suppose $r<b-k$. No term of $C_p$ is sent into $C_q$ since there are at least $b$ 3's to its left, and $b>r+k$. No term of $C_p$ is sent into $w$ since it has at least $b$ 3's to its right, and $b>k$. Therefore, the first and last terms of $C_p$, which are 2's, must be sent into $C_{q+1}$. Hence $C_p$ is sent into $C_{q+1}$. 
+
+\item[\emph{Case 2.}] Suppose $r\geq b-k$. Then $s = \min(b,2(b-r)) \leq 2k < 2b/3 < b$, and hence $w$ must be empty. No term of $C_p$ is sent into $C_{q+1}$, since it has at least $b$ 3's to its right $b > 3k \geq k+s$. Therefore, the first and last terms of $C_{p}$ is sent into $C_{q}$. Hence, $C_{p}$ is sent into $C_{q}$.
+\end{description}
+\end{proof}
+
+\begin{lemma}[3.6: Lifting C$\rightarrow$B, SUB]
+Let $h$ be a lifting from the type C subsequence $$3^{r}C_{p}B_{p+1}C_{p+1}3^{s}w$$ into the type B subsequence $$yB_{q}C_{q}B_{q+1}z.$$ Then $C_{p}$ or $C_{p+1}$ is a proper subsequence of $C_{q}$.
+\end{lemma}
+
+\begin{proof}
+We divide the argument into two cases.
+\begin{description}
+\item[\emph{Case 1.}] Suppose $s>k$. No term of $C_{p+1}$ is sent into $z$, since there are at least $s$ 3's to its right, and $s>k$. No term of $C_{p+1}$ is sent into $y$ since there are at least $b$ 3's to its left, and $b>k$. Therefore, the first and last terms of $C_{p+1}$ are sent into $C_{q}$. Hence, $C_{p+1}$ is sent into $C_{q}$. 
+
+\item[\emph{Case 2.}] Suppose $s\leq k$, that is, suppose $\min(b,2(b-r)) \leq k$. Hence,
+$$ 
+r \geq b - k/2 > 3k - k/2 > k.
+$$
+Also, since $r<b$, $w$ must be empty. No term of $C_{p}$ is sent into $y$, since has $r$ 3's to its left, and $r>k$. No term of $C_{p}$ is sent into $z$, since it has at least $b$ 3's to its right, and $b>k$. Therefore, the first and last terms of $C_{p}$ are sent into $C_{q}$. Hence, $C_{p}$ is sent into $C_{q}$. 
+\end{description}
+\end{proof}
+
+\begin{lemma}[3.7: Lifting C$\rightarrow$C, SUB]
+Let $h$ be a lifting from the type C subsequence $$3^{r}C_{p}B_{p+1}C_{p+1}3^{s}w$$ into the type C subsequence $$3^{r'}C_{q}B_{q+1}C_{q+1}3^{s'}w'.$$ Then either
+\begin{enumerate}
+\item $C_{p}$ is a proper subsequence of $C_{q}$, or
+\item $C_{p}$ is a proper subsequence of $C_{q+1}$, or
+\item $C_{p+1}$ is a proper subsequence of $C_{q+1}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We divide the argument into cases.
+\recon{} We use Remark \ref{rem:counting} throughout. In the first sequence, every term of $C_{p+1}$ has at least $r+k+b$ $3$'s to its left and at least $s$ to its right, and every term of $C_{p}$ has at least $r$ $3$'s to its left and at least $b+k+s$ to its right.
+\begin{description}
+\item[Case 1.] Suppose $s>k$. No term of $C_{p+1}$ is sent into $C_{q}$, where a position has at most $r'+k<b+k$ $3$'s to its left. No term of $C_{p+1}$ is sent into $w'$, where a position has at most $k<s$ $3$'s to its right. Therefore the first and last terms of $C_{p+1}$ are sent into $C_{q+1}$. Hence $C_{p+1}$ is sent into $C_{q+1}$.
+
+\item[Case 2.] Suppose $s'<b$. Then $w'$ is empty. No term of $C_{p}$ is sent into $C_{q+1}$, where a position has at most $k+s'<k+b$ $3$'s to its right. Therefore the first and last terms of $C_{p}$ are sent into $C_{q}$. Hence $C_{p}$ is sent into $C_{q}$.
+
+\item[Case 3.] Suppose $s\leq k$ and $s'=b$. Since $s\leq k<b$ we have $s=2(b-r)\geq2$, and $w$ is empty. No term of $C_{p}$ is sent into $w'$, where a position has at most $k<b$ $3$'s to its right. So the first and the last term of $C_{p}$ are each sent into $C_{q}$ or $C_{q+1}$. If both are sent into the same cell, then $C_{p}$ is sent into $C_{q}$ or into $C_{q+1}$, and we are done.
+
+Suppose the first term of $C_{p}$ is sent into $C_{q}$ and the last into $C_{q+1}$. After the image of the last term, $C_{q+1}$ has at most $k<b$ $3$'s. The first term of $C_{p+1}$ is a $2$ preceded by the $b$ $3$'s of $B_{p+1}$, so it cannot be sent into $C_{q+1}$; it is sent into $w'$. Then all of $C_{p+1}3^{s}$ is sent into $w'$. But $C_{p+1}3^{s}$ has $k+s>k$ $3$'s and $w'$ has at most $k$. This is a contradiction.
+\end{description}
+In each case the cell in question is sent into a later cell; by Lemma \ref{lem:lifting} it is a proper subsequence of it.
+\end{proof}
+
+\begin{lemma}[3.8: $C_{i}$ is a proper subsequence of $C_{j}$]\label{lem:proper38}
+ Let $n,m,b,k,d$ be positive integers such that $m$ lies in the interval $((4n+1)/3,(3n+1)/2))$, and let $k<b/3$. Let $x$ be an $(n,m,b,k,d)$-sequence. Suppose there exists $n\leq i< j\leq F(n,m,d-1)$ such that $x[i],\dots,x[2i]$ is a subsequence of $x[j],\dots,x[2j]$. Then there exists $i<j\leq d$ such that $C_{i}$ is a proper subsequence of $C_{j}$.
+\end{lemma}
+
+\begin{proof}[\recon]
+By Lemma \ref{lem:lower.bound} the lengths of the cells are strictly increasing. By Lemma \ref{lem:no.b.is.a.c}.\ref{lem:no.b.is.a.c.2}, each of $x[i],\dots,x[2i]$ and $x[j],\dots,x[2j]$ is of type B or of type C. Since the first is a subsequence of the second, there is a lifting $h$ of the first into the second, and $h(m)>m$ for all $m$ by Lemma \ref{lem:lifting}. According to the two types, one of Lemmas 3.4, 3.5, 3.6, 3.7 applies, and gives cells $C_{p'}$, $C_{q'}$ with $p'<q'\leq d$ such that $C_{p'}$ is a proper subsequence of $C_{q'}$.
+\end{proof}
+
+\begin{lemma}[3.9: $C_{i}$ is a proper subsequence of $C_{j}$]\label{lem:proper39}
+Let $n,m,b,k,d$ be positive integers, where $n\geq2$ and $k<b/3$. Let $x$ be a $(2n,3n,b,k,d)$-sequence. Suppose there exists $2n\leq i<j\leq F(2n,3n,d-1)$ such that $x[i],\dots,x[2i]$ is a subsequence of $x[j],\dots,x[2j]$. Then there exists $i<j\leq d$ such that $C_{i}$ is a proper subsequence of $C_{j}$.
+\end{lemma}
+
+\begin{proof}[\recon]
+We check the hypothesis of Lemma \ref{lem:proper38} for $(n,m)$ replaced by $(2n,3n)$: we need $(8n+1)/3<3n<(6n+1)/2$. The first inequality is $n>1$ and the second always holds. Now apply Lemma \ref{lem:proper38}.
+\end{proof}
+
+\begin{definition}[p114: Strong subsequence]\label{def:strong}
+A $(2n,3n,b,k,d)$-sequence $x$ is called \emph{strong} if and only if
+\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}
+\item\label{def:strong.i} $2\leq k< b/3$;
+\item\label{def:strong.ii} $n\geq 3b+4k+2$ (see \lemref{lem:lower.bound}{2});
+\item\label{def:strong.iii} $C_{1}$ ends with $3^{k}22$;
+\item\label{def:strong.iv} $C_{2}$ ends with $3^{k}2$.
+\end{enumerate}
+\end{definition}
+
+\begin{remark}
+ Note that, in any $(2n,3n,b,k,d)$-sequence, we have $|C_1|=(3n-2n)2^0-b=n-b$ and $|C_2|=(4n-3n+1)2^0-b=n-b+1$, by Lemma \ref{lem:lengths}. Furthermore,
+ \begin{equation}
+ F(2n,3n,i) =
+\begin{cases}
+ (2n+1)\cdot 2^{(i-1)/2}-1 & \text{if $i$ is odd;}\\
+ (3n+1)\cdot 2^{(i-2)/2}-1 & \text{if $i$ is even.}
+\end{cases}
+\end{equation}
+and
+\begin{equation}
+ F(2n,3n,i+1)-F(2n,3n,i) = 
+ \begin{cases}
+   n\cdot 2^{(i-1)/2} & \text{if $i$ is odd;}\\
+   (n+1)\cdot 2^{(i-2)/2} & \text{if $i$ is even.}
+ \end{cases}
+\end{equation}
+\end{remark}
+
+\begin{lemma}[p115: \textsc{Main Lemma}]\label{lem:main.1}
+ Let $n,b,k,d$ be positive integers, and let $x$ be a strong $(2n,3n,b,k,d)$-sequence. Let $x'=3^{n-1}2x$, where we view $x'$ as being indexed from $n$. Suppose there exists $n\leq i<j\leq F(2n,3n,d-1)$ such that $x'[i],\dots,x'[2i]$ is a subsequence of $x'[j],\dots,x'[2j]$. Then there exists $i<j\leq d$ such that $C_{i}(x)$ is a proper subsequence of $C_{j}(x)$.
+\end{lemma}
+
+$\blacktriangleright$ We will prove the Main Lemma according to the forms $x'[i],\dots,x'[2i]$ and $x'[j],\dots,x'[2j]$, just as we proved Lemma \ref{lem:proper38}. Obviously, Lemma \ref{lem:proper39} takes care of $2n\leq i<j\leq F(2n,3n,d-1)$. We need to do some extra related work in order to handle the case $n\leq i< 2n$, which arises because of the prefix $3^{n-1}2$. 
+
+$\blacktriangleright$ We fix $n,b,k,d,x,x'$ according to the hypotheses of the Main Lemma \ref{lem:main.1}, restated in \ref{lem:main.2}.
+
+\begin{lemma}[3.10: General form of a consecutive subsequence]\label{lem:consecutive}
+ Let $n\leq i< 2n$. Then the consecutive subsequence $x'[i],\dots,x'[2i]$ of $x'$ is exactly one of the following forms:
+\begin{enumerate}\renewcommand{\labelenumi}{(\Roman{enumi})}
+ \item\label{def:consecutive.i} $3^{t}2|B_{1}C_{1}B_{2}z$, where $0\leq t\leq n-1$, and $z$ is proper initial segment of $C_{2}$;
+ \item\label{def:consecutive.ii} $3^{t}2|B_{1}C_{1}3^{s}$, where $0\leq t\leq n-1$, $0\leq s < b$;
+ \item\label{def:consecutive.iii} $3^{t}2|B_{1}z$, where $0\leq t\leq n-1$, and $z$ is proper initial segment of $C_{1}$;
+ \item\label{def:consecutive.iv} $3^{t}2|3^{s}$, where $0\leq t\leq n-1$, $1\leq s < b$.
+\end{enumerate}
+\end{lemma}
+
+\begin{remark}
+We refer to these as the type I, II, III, IV subsequences of $x'$, respectively, with $n \leq i < 2n$.
+\end{remark}
+
+\begin{proof}
+The relevant initial segment of $x'$ is $3^{n-1}2B_1C_1B_2C_2$, where
+\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}
+\item $3^{n-1}$ starts at position $n$, and ends at $2n-2$;
+\item $B_1$ starts at position $2n$, and ends at $2n+b-1$;
+\item $C_1$ starts at position $2n+b$, and ends at $3n-1$ with $3^{k}22$, and has length $n-b$;
+\item $B_2$ starts at position $3n$, and ends at $3n+b-1$;
+\item $C_2$ starts at position $3n+b$, and ends at $4n$ with $3^k2$, and has length $n-b+1$.
+\end{enumerate}
+Recall that, according to Definitions \ref{def:typeB} and \ref{def:typeC}, each $B_i$ is a block of 3's of the same length $b$, and that each $C_i$ starts and ends with a 2, has exactly $k$ 3's, and can have varying length.
+
+The basic idea is that as the interval $[i,2i]$, $n \leq i < 2n$, moves through the interval $[n,4n)$, the types change from IV to I.
+
+Since $n\leq i< 2n$, then $2n\leq 2i< 4n$ and $B_1$ doesn't start until $2n$, the sequence $x[i],\dots,x[2i]$ starts somewhere in $y=3^{n-1}2$, and must end somewhere from the beginning of $B_1$ to before the next to last position in $C_2$. Thus, $x[i],\dots,x[2i]$ starts with $3^t$, where $0\leq t\leq n-1$, and
+\begin{enumerate}\renewcommand{\labelenumi}{\arabic{enumi}.}
+\item Either ends somewhere in $B_1$, but not the end of $B_1$, and so must have the form $3^t23^s$, where $1\leq t < n$, and $1\leq s<b$ (Case IV);
+\item Either ends at the end of $B_1$, and so must have the form $3^t2B_1$, where $1\leq t < n$, and $1\leq s<b$ (Case III);
+\item Ends somewhere in $C_1$ but not at the end of $C_1$ (Case III);
+\item Ends at the end of $C_1$ (Case II);
+\item Ends somewhere in $B_2$, but not the end of $B_2$ (Case II);
+\item Finally, ends somewhere in $C_2$ but not the end of $C_2$ (Case I).
+\end{enumerate}
+\end{proof}
+
+\newcommand{\typeo}[3]{\ensuremath{y{#2}B_{#1}C_{#1}B_{#1+1}z{#3}}}
+\newcommand{\typew}[3]{\ensuremath{3^{r#2}C_{#1}B_{#1+1}C_{#1+1}3^{s#3}w}}
+\newcommand{\typei}[2]{\ensuremath{3^{t#1}2|B_{1}C_{1}B_{2}z#2}}
+\newcommand{\typeii}[2]{\ensuremath{3^{t#1}2|B_{1}C_{1}3^{s#2}}}
+\newcommand{\typeiii}[2]{\ensuremath{3^{t#1}2|B_{1}z#2}}
+\newcommand{\typeiv}[2]{\ensuremath{3^{t#1}2|3^{s#2}}}
+
+See Definition \ref{def:lifting} for the definition of lifting.
+
+\begin{remark}[Bookkeeping for the junction \recon]\label{rem:junction}
+Fix a strong $(2n,3n,b,k,d)$-sequence $x$ and $x'=3^{n-1}2x$. The following facts are used in the proofs of Lemmas 3.11--3.29. Throughout, $\alpha=x'[i],\dots,x'[2i]$ is the first block and $\beta=x'[j],\dots,x'[2j]$ the second, and $C_1(\beta)$ means the copy of $C_1$ inside $\beta$.
+\begin{enumerate}
+\item\label{rem:junction.cells} Since $C_1$ has exactly $k$ $3$'s, length $n-b$, and ends with $3^k22$, and $C_2$ has exactly $k$ $3$'s, length $n-b+1$, and ends with $3^k2$,
+$$
+ C_1=2^{a}\,3^{k}\,2\,2,\qquad C_2=2^{a+2}\,3^{k}\,2,\qquad a=n-b-k-2 .
+$$
+In particular $C_1$ is not a subsequence of $C_2$ (Lemma \ref{lem:cells.as.vectors}).
+\item\label{rem:junction.t} For $n\leq i<2n$ the block starts with $3^{t}$, $t=2n-1-i$. Hence for $n\leq i<j<2n$ we have $t-t'=j-i=:\delta>0$.
+\item\label{rem:junction.ends} The last index $2i$ is: $2n+s-1$ for type IV; $2n+b-1+\len(z)$ for type III; $3n-1+s$ for type II; $3n+b-1+\len(z)$ for type I.
+\item\label{rem:junction.tbounds} Consequently $t\geq (n-b)/2\geq b+2k+1$ for type II; $t\geq n/2\geq (3b+4k+2)/2$ for type III; $t\geq n-b/2$ for type IV. These use $n\geq 3b+4k+2$.
+\item\label{rem:junction.w} In a type C sequence $3^{r}C_{p}B_{p+1}C_{p+1}3^{s}w$ with $s=b$ we have $\len(w)=b-2r\leq b$ (proof of Lemma \ref{lem:no.b.is.a.c}.\ref{lem:no.b.is.a.c.2}), and in all cases $r+s\leq 3b/2$.
+\item\label{rem:junction.threes} A type B sequence has at most $2b+3k$ $3$'s. A type C sequence has at most $r+s+b+3k\leq 5b/2+3k$ $3$'s.
+\end{enumerate}
+\end{remark}
+
+\begin{lemma}[3.11: Lifting I$\rightarrow$I, DNE]\label{lem:lifting.I.to.I}
+Let $n\leq i<j<2n$ and $h$ be a lifting from the type I sequence $x'[i],\dots,x'[2i] = \typei{}{}$ into the type I subsequence $x'[j],\dots,x'[2j] =\typei{'}{'}$. Then we obtain a contradiction.
+\end{lemma}
+
+\begin{proof}
+Since $i<j$, we have $t>t'$. The displayed 2 is sent into $C_1B_2z'$ since it has $t$ 3's to its left and $t>t'$. But it also has $b+k+b$ 3's to its right, and $b+k+b>k+b+k$. This is the desired contradiction.
+
+\recon{} In detail: the displayed $2$ of the first sequence has $t$ $3$'s to its left, and the displayed $2$ of the second has only $t'<t$, so by Remark \ref{rem:counting} the displayed $2$ is sent to a $2$ of $C_1$ or of $z'$ in the second sequence. In the first sequence it has at least $b+k+b$ $3$'s to its right (those of $B_1$, $C_1$, $B_2$). A position in $C_1$ of the second sequence has at most $k+b+k$ $3$'s to its right (the rest of $C_1$, then $B_2$, then $z'$), and a position in $z'$ has at most $k$. Since $b>k$, neither is possible.
+\end{proof}
+
+\begin{lemma}[3.12: Lifting II$\rightarrow$I, $s>k$, DNE]
+Let $n\leq i<j<2n$ and $h$ be a lifting from the type II sequence $x'[i],\dots,x'[2i] = \typeii{}{}$ into the type I subsequence $x'[j],\dots,x'[2j] =\typei{'}{'}$. Assume $s>k$. Then we obtain a contradiction.
+\end{lemma}
+
+\begin{proof}
+No term of $C_{1}$ is sent into $z'$, since there are at least $s$ 3's to its right, and $s>k$. No term of $C_{1}$ is sent to the displayed 2, since there are at least $b+t$ 3's to its left, and $b+t>t'$. Therefore the first and last terms of $C_{1}$ are sent into $C_{1}$. This is a contradiction, by definition of lifting.
+\end{proof}
+
+\begin{lemma}[3.13: Lifting II$\rightarrow$I, $s\leq k$, SUB]
+Let $n\leq i<j<2n$ and $h$ be a lifting from the type II sequence $x'[i],\dots,x'[2i] = \typeii{}{}$ into the type I subsequence $x'[j],\dots,x'[2j] =\typei{'}{'}$. Assume $s\leq k$. Then $C_{1}$ is a proper subsequence of $C_{2}$.
+\end{lemma}
+
+\begin{proof}[\recon]
+The displayed $2$ of $\alpha$ has $t>t'$ $3$'s to its left, so it is not sent to the displayed $2$ of $\beta$; it is sent to a $2$ of $C_1(\beta)$ or of $z'$. Next come the $b$ $3$'s of $B_1(\alpha)$. After any position of $C_1(\beta)$ there are at most $k<b$ $3$'s inside $C_1(\beta)$, so the last $3$ of $B_1(\alpha)$ is sent beyond $C_1(\beta)$, into $B_2(\beta)$ or $z'$. Every term of $C_1(\alpha)$ comes later still, and its first and last terms are $2$'s, so they are sent into $z'$. Hence $C_1$ is sent into $z'$, which is an initial segment of $C_2$, and $C_1$ is a proper subsequence of $C_2$ because $\len(C_2)=\len(C_1)+1$.
+
+The hypothesis $s\leq k$ was not used. Since $C_1$ is not a subsequence of $C_2$ for a strong $x$ (Remark \ref{rem:junction}.\ref{rem:junction.cells}), the argument shows that no lifting from type II into type I exists.
+\end{proof}
+
+\begin{lemma}[3.14: Lifting II$\rightarrow$II, DNE]
+Let $n\leq i<j<2n$ and $h$ be a lifting from the type II sequence $x'[i],\dots,x'[2i] = \typeii{}{}$ into the type II subsequence $x'[j],\dots,x'[2j] =\typeii{'}{'}$. Then we obtain a contradiction.
+\end{lemma}
+
+\begin{proof}
+Since $t>t'$, the displayed 2 must be sent into $C_{1}$. Therefore, the first and last terms of $C_{1}$ are sent into $C_{1}$. Hence, $C_{1}$ is sent into $C_{1}$, which is a contradiction, by definition of lifting.
+\end{proof}
+
+\begin{lemma}[3.15: Lifting III$\rightarrow$I, DNE]
+Let $n\leq i<j<2n$ and $h$ be a lifting from the type III sequence $x'[i],\dots,x'[2i] = \typeiii{}{}$ into the type I subsequence $x'[j],\dots,x'[2j] =\typei{'}{}$. Then we obtain a contradiction.
+\end{lemma}
+
+\begin{proof}[\recon]
+Here $\alpha=3^{t}2|B_1z$ and $\beta=3^{t'}2|B_1C_1B_2z'$. Let $\delta=j-i=t-t'$.
+
+\emph{Step 1: $\delta\leq b+k$.} The displayed $2$ of $\alpha$ is not sent to the displayed $2$ of $\beta$, since $t>t'$. It is not sent into $z'$, because the $b$ $3$'s of $B_1(\alpha)$ follow it and a position of $z'$ has at most $k<b$ $3$'s to its right. So it is sent into $C_1(\beta)$, where a position has at most $t'+b+k$ $3$'s to its left. Hence $t\leq t'+b+k$.
+
+\emph{Step 2: $\len(z)\leq\len(z')$.} After the image of the displayed $2$ there are at most $k$ $3$'s in $C_1(\beta)$, so the last $3$ of $B_1(\alpha)$ is sent into $B_2(\beta)$ or $z'$. If $z$ is nonempty, its first term is a $2$, which must then be sent into $z'$; so all of $z$ is sent into $z'$.
+
+\emph{Step 3.} By Remark \ref{rem:junction}.\ref{rem:junction.ends}, $\len(z)=2i-2n-b+1$ and $\len(z')=2j-3n-b+1$, so $\len(z')-\len(z)=2\delta-n$. By Step 2, $2\delta\geq n$, and by Step 1, $n\leq 2b+2k$. This contradicts $n\geq 3b+4k+2$.
+\end{proof}
+
+\begin{lemma}[3.16: Lifting III$\rightarrow$II, DNE]
+Let $n\leq i<j<2n$ and $h$ be a lifting from the type III sequence $x'[i],\dots,x'[2i] = \typeiii{}{}$ into the type II subsequence $x'[j],\dots,x'[2j] =\typeii{'}{}$. Then we obtain a contradiction.
+\end{lemma}
+
+\begin{proof}[\recon]
+Here $\alpha=3^{t}2|B_1z$ and $\beta=3^{t'}2|B_1C_13^{s'}$. The displayed $2$ of $\alpha$ is sent into $C_1(\beta)$, which holds the only other $2$'s of $\beta$; so $t\leq t'+b+k$, that is, $\delta\leq b+k$. The $b$ $3$'s of $B_1(\alpha)$ follow. After any position of $C_1(\beta)$ there are at most $k+s'$ $3$'s, of which at most $k$ lie in $C_1(\beta)$. So $s'\geq b-k$, and the last $3$ of $B_1(\alpha)$ is sent into the final $3^{s'}$, after which $\beta$ has no $2$. Hence $z$ is empty. By Remark \ref{rem:junction}.\ref{rem:junction.ends}, $2i=2n+b-1$ and $2j=3n-1+s'\geq 3n-1+b-k$, so $2\delta\geq n-k$. Therefore $n\leq 2\delta+k\leq 2b+3k$, contradicting $n\geq 3b+4k+2$.
+\end{proof}
+
+\begin{lemma}[3.17: Lifting III$\rightarrow$III, DNE]
+Let $n\leq i<j<2n$ and $h$ be a lifting from the type III sequence $x'[i],\dots,x'[2i] =\typeiii{}{}$ into the type III subsequence $x'[j],\dots,x'[2j] =\typeiii{'}{'}$. Then we obtain a contradiction.
+\end{lemma}
+
+\begin{proof}
+Since $t>t'$, the displayed 2 is sent into $z'$. But there are at least $b$ 3's to the right of the displayed 2, and at most $k$ to the right of any position of $z'$, contradicting $b>k$.
+\end{proof}
+
+\begin{lemma}[3.18: Lifting IV$\rightarrow$I, DNE]
+Let $n\leq i<j<2n$ and $h$ be a lifting from the type IV sequence $x'[i],\dots,x'[2i] = \typeiv{}{}$ into the type I subsequence $x'[j],\dots,x'[2j] =\typei{'}{}$. Then we obtain a contradiction.
+\end{lemma}
+
+\begin{proof}[\recon]
+Here $\alpha=3^{t}2|3^{s}$ with $1\leq s<b$, and $\beta=3^{t'}2|B_1C_1B_2z'$. By Remark \ref{rem:junction}.\ref{rem:junction.ends}, $2i=2n+s-1$ and $2j=3n+b-1+\len(z')$. The displayed $2$ of $\alpha$ is sent to a $2$ of $C_1(\beta)$ or of $z'$.
+
+\emph{Case 1: into $C_1(\beta)$.} Then $t\leq t'+b+k$, so $\delta\leq b+k$. But $2\delta=2j-2i\geq (3n+b-1)-(2n+b-2)=n+1$. Hence $n+1\leq 2b+2k$, a contradiction.
+
+\emph{Case 2: into $z'$.} Recall that $z'$ is a proper initial segment of $C_2=2^{a+2}3^{k}2$, so its $2$'s precede its $3$'s. The image has at most $t'+2b+k$ $3$'s to its left, so $\delta\leq 2b+k$. The $s\geq1$ $3$'s that follow are sent into $z'$, so $z'$ contains $2^{a+2}3^{s}$ and $\len(z')\geq a+2+s=n-b-k+s$. Then $2j\geq 4n-1-k+s$ and $2\delta\geq 2n-k$. Hence $n\leq \delta+k/2\leq 2b+3k/2$, a contradiction.
+\end{proof}
+
+\begin{lemma}[3.19: Lifting IV$\rightarrow$II, DNE]
+Let $n\leq i<j<2n$ and $h$ be a lifting from the Type IV sequence $x'[i],\dots,x'[2i] = \typeiv{}{}$ into the Type II subsequence $x'[j],\dots,x'[2j] =\typeii{'}{'}$. Then we obtain a contradiction.
+\end{lemma}
+
+\begin{proof}
+Since $t>t'$, the displayed 2 is sent into $C_{1}$. Hence, $s\leq k+s'$, and $t \leq t'+b+k$, so $t-t'\leq b+k$, and $s-s'\leq k$. Note that $2i=2n+s-1$, and $2j=3n+s'-1$. Also, $t=2n-1-i$ and $t'=2n-1-j$. Now $2j-2i=n+s'-s\geq n-k$. But $2j-2i=2(t-t')\leq 2b+2k$. Hence, $n-k\leq 2b+2k$, and so $n\leq 2b+3k$, which is the desired contradiction, since $n\geq 3b+4k+2$.
+\end{proof}
+
+\begin{lemma}[3.20: Lifting IV$\rightarrow$III, DNE]
+Let $n\leq i<j<2n$ and let $h$ be a lifting from the Type IV sequence $x'[i],\dots,x'[2i] = \typeiv{}{}$ into the Type III subsequence $x'[j],\dots,x'[2j] =\typeiii{'}{}$. Then we obtain a contradiction.
+\end{lemma}
+
+\begin{proof}[\recon]
+Here $\alpha=3^{t}2|3^{s}$ with $1\leq s<b$, and $\beta=3^{t'}2|B_1z'$, where $z'$ is a proper initial segment of $C_1=2^{a}3^{k}22$. The displayed $2$ of $\alpha$ is sent to a $2$ of $z'$, and $s\geq1$ $3$'s of $z'$ follow its image. So the image is one of the first $a$ $2$'s of $z'$; it has at most $t'+b$ $3$'s to its left, whence $\delta\leq b$; and $z'$ contains $2^{a}3^{s}$, whence $\len(z')\geq a+s$. By Remark \ref{rem:junction}.\ref{rem:junction.ends}, $2i=2n+s-1$ and $2j=2n+b-1+\len(z')\geq 3n-k-3+s$. So $2\delta\geq n-k-2$, and $n\leq 2b+k+2$, contradicting $n\geq 3b+4k+2$.
+\end{proof}
+
+\begin{lemma}[3.21: Lifting IV$\rightarrow$IV, DNE]\label{lem:lifting.IV.to.IV}
+Let $n\leq i<j<2n$ and let $h$ be a lifting from the Type IV sequence $x'[i],\dots,x'[2i] = \typeiv{}{}$ into the Type IV subsequence $x'[j],\dots,x'[2j] = \typeiv{'}{'}$. Then we obtain a contradiction.
+\end{lemma}
+
+\begin{proof}
+Obviously the displayed 2 is sent to the displayed 2. Hence, $t\leq t'$, which is a contradiction.
+\end{proof}
+
+$\blacktriangleright$ Lemmas \ref{lem:lifting.I.to.I}--\ref{lem:lifting.IV.to.IV} establish the required information concerning the case $n\leq i<j<2n$. We now take up the case $n\leq i < 2n\leq j$. The first sequences will be type I--IV (\ref{lem:consecutive}) of $x'$, and the second sequences will be type B, C (\ref{def:types.B.and.C}) subsequences of $x$.
+
+\begin{lemma}[3.22: Lifting I$\rightarrow$B, SUB]
+Let $n\leq i<2n\leq j\leq F(2n,3n,d-1)$ and let $h$ be a lifting from the Type I sequence $x'[i],\dots,x'[2i] = \typei{}{}$ into the Type B subsequence $x'[j],\dots,x'[2j] = \typeo{q}{'}{'}$. Then $C_{1}$ is a proper subsequence of $C_{q}$.
+\end{lemma}
+
+\begin{proof}
+Note that $B_{1}C_{1}B_{2}z$ is a type B subsequence of $x$. Applying Lemma \ref{lem:lifting.b.to.b}, we see that $C_{1}$ is a subsequence of $C_{q}$. 
+\end{proof}
+
+\begin{lemma}[3.23: Lifting I$\rightarrow$C, SUB]
+Let $n\leq i<2n\leq j\leq F(2n,3n,d-1)$ and let $h$ be a lifting from the Type I sequence $x'[i],\dots,x'[2i] = \typei{}{}$ into the Type C subsequence $x'[j],\dots,x'[2j] = \typew{q}{}{}$. Then $C_{1}$ is a proper subsequence of $C_{q}$ or $C_{q+1}$.
+\end{lemma}
+
+\begin{proof}
+Note that $B_{1}C_{1}B_{2}z$ is a type B subsequence of $x$. Applying Lemma \ref{lem:lifting.b.to.c}, we see that $C_{1}$ is a subsequence of $C_{q}$ or $C_{q+1}$. 
+\end{proof}
+
+\begin{lemma}[3.24: Lifting II$\rightarrow$B, SUB]
+Let $n\leq i<2n\leq j\leq F(2n,3n,d-1)$ and let $h$ be a lifting from the Type II sequence $x'[i],\dots,x'[2i] = \typeii{}{}$ into the Type B subsequence $x'[j],\dots,x'[2j] = \typeo{p}{}{}$. Then $C_{1}$ is a proper subsequence of $C_{p+1}$.
+\end{lemma}
+
+\begin{proof}
+Note that $2i < 3n+b-1$ and $t=2n-1-i$. Hence, 
+$$
+t> 2n-1-(3n+b-1)/2=(n-b-1)/2\geq 2k,
+$$
+since $n\geq b+4k+1$. Therefore, no term of $C_{1}$ is sent to $yB_{p}C_{p}$, since there are at least $t+b$ 3's to its left, and $t+b > k+b+k$. Therefore, the first and last terms of $C_{1}$ are sent into $z$. Hence, $C_{1}$ is sent into $z$.
+\end{proof}
+
+\begin{lemma}[3.25: Lifting II$\rightarrow$C, SUB]
+Let $n\leq i<2n\leq j\leq F(2n,3n,d-1)$ and let $h$ be a lifting from the Type II sequence $x'[i],\dots,x'[2i] = \typeii{}{}$ into the Type C subsequence $x'[j],\dots,x'[2j] = \typew{q}{'}{'}$. Then $C_{1}$ is a proper subsequence of $C_{q+1}$.
+\end{lemma}
+
+\begin{proof}[\recon]
+Here $\alpha=3^{t}2|B_1C_13^{s}$ and $\beta=3^{r'}C_{q}B_{q+1}C_{q+1}3^{s'}w'$. As in the proof of Lemma 3.24, $t>2k$, so every term of $C_1(\alpha)$ has more than $b+2k$ $3$'s to its left. A position in $C_{q}$ has at most $r'+k<b+k$ $3$'s to its left. So no term of $C_1$ is sent into $C_{q}$, and the first and last terms of $C_1$ are sent into $C_{q+1}$ or $w'$. If the last term of $C_1$ is sent into $C_{q+1}$, so is the first, and $C_1$ is sent into $C_{q+1}$, as claimed.
+
+It remains to exclude that the last term of $C_1$ is sent into $w'$. In fact more is true. By Remark \ref{rem:junction}.\ref{rem:junction.tbounds}, $t\geq b+2k+1$, so every term of $C_1(\alpha)$ has at least $2b+2k+1$ $3$'s to its left, whereas a position in $C_{q}$ or $C_{q+1}$ has at most $r'+k+b+k\leq 2b+2k-1$. So the first and last terms of $C_1$, hence all of $C_1$, would be sent into $w'$. But $\len(C_1)=n-b>b\geq\len(w')$ by Remark \ref{rem:junction}.\ref{rem:junction.w}. So no lifting from type II into type C exists at all, and the lemma holds vacuously.
+\end{proof}
+
+\begin{lemma}[3.26: Lifting III$\rightarrow$B, DNE]
+Let $n\leq i<2n\leq j\leq F(2n,3n,d-1)$ and let $h$ be a lifting from the Type III sequence $x'[i],\dots,x'[2i] = \typeiii{}{}$ into the Type B subsequence $x'[j],\dots,x'[2j] = \typeo{p}{}{'}$. Then we obtain a contradiction.
+\end{lemma}
+
+\begin{proof}[\recon]
+Here $\alpha=3^{t}2|B_1z$ and $\beta=yB_{p}C_{p}B_{p+1}z'$. By Remark \ref{rem:junction}.\ref{rem:junction.tbounds}, the displayed $2$ of $\alpha$ has $t\geq(3b+4k+2)/2>b+2k$ $3$'s to its left. A position in $y$ has at most $k$ $3$'s to its left and a position in $C_{p}$ at most $k+b+k$. So the displayed $2$ is sent into $z'$. The $b$ $3$'s of $B_1(\alpha)$ follow it, but a position of $z'$ has at most $k<b$ $3$'s to its right. This is a contradiction.
+\end{proof}
+
+\begin{lemma}[3.27: Lifting III$\rightarrow$C, DNE]
+Let $n\leq i<2n\leq j\leq F(2n,3n,d-1)$ and let $h$ be a lifting from the Type III sequence $x'[i],\dots,x'[2i] = \typeiii{}{}$ into the Type C subsequence $x'[j],\dots,x'[2j] = \typew{q}{'}{'}$. Then we obtain a contradiction.
+\end{lemma}
+
+\begin{proof}[\recon]
+Here $\alpha=3^{t}2|B_1z$ and $\beta=3^{r'}C_{q}B_{q+1}C_{q+1}3^{s'}w'$, and $t\geq(3b+4k+2)/2$ by Remark \ref{rem:junction}.\ref{rem:junction.tbounds}.
+
+The displayed $2$ of $\alpha$ is not sent into $C_{q}$, where a position has at most $r'+k<b+k<t$ $3$'s to its left. It is not sent into $w'$, because the $b$ $3$'s of $B_1(\alpha)$ follow it and $w'$ has at most $k$ $3$'s. So it is sent into $C_{q+1}$, and therefore
+$$
+ t\leq r'+k+b+k=r'+b+2k. \eqno{(*)}
+$$
+After its image, $C_{q+1}$ has at most $k<b$ $3$'s, so the last $3$ of $B_1(\alpha)$ is sent into $3^{s'}$ or $w'$.
+
+If $z$ is nonempty, its first term is a $2$, which must be sent into $w'$. So $w'$ is nonempty, $s'=b$ and $r'<b/2$. Then $(*)$ gives $t<3b/2+2k$, contradicting $t\geq 3b/2+2k+1$.
+
+If $z$ is empty, then $2i=2n+b-1$, so $t=2n-1-i=n-(b+1)/2\geq 5b/2+4k+3/2$. Then $(*)$ fails, since $r'+b+2k<2b+2k$.
+\end{proof}
+
+\begin{lemma}[3.28: Lifting IV$\rightarrow$B, DNE]
+Let $n\leq i<2n\leq j\leq F(2n,3n,d-1)$ and let $h$ be a lifting from the Type IV sequence $x'[i],\dots,x'[2i] = \typeiv{}{}$ into the Type B subsequence $x'[j],\dots,x'[2j] = \typeo{p}{}{}$. Then we obtain a contradiction.
+\end{lemma}
+
+\begin{proof}[\recon]
+The first sequence $3^{t}2|3^{s}$ has more than $t\geq n-b/2\geq 5b/2+4k+2$ $3$'s (Remark \ref{rem:junction}.\ref{rem:junction.tbounds}). The second sequence, of type B, has at most $2b+3k$ $3$'s (Remark \ref{rem:junction}.\ref{rem:junction.threes}). A lifting sends $3$'s to distinct $3$'s, so none exists.
+\end{proof}
+
+\begin{lemma}[3.29: Lifting IV$\rightarrow$C, DNE]
+Let $n\leq i<2n\leq j\leq F(2n,3n,d-1)$ and let $h$ be a lifting from the Type IV sequence $x'[i],\dots,x'[2i] = \typeiv{}{}$ into the Type C subsequence $x'[j],\dots,x'[2j] = \typew{q}{'}{'}$. Then we obtain a contradiction.
+\end{lemma}
+
+\begin{proof}[\recon]
+The first sequence $3^{t}2|3^{s}$ has more than $t\geq n-b/2\geq 5b/2+4k+2$ $3$'s. The second sequence, of type C, has at most $5b/2+3k$ $3$'s (Remark \ref{rem:junction}.\ref{rem:junction.threes}). So no lifting exists.
+\end{proof}
+
+We are now ready to complete the proof of the Main Lemma.
+
+\begin{lemma}[Main Lemma]\label{lem:main.2}
+ Let $n, b, k, d$ be positive integers, and let $x$ be a strong $(2n,3n,b,k,d)$-sequence. Let $x'=3^{n-1}2x$, where we view $x'$ as being indexed from $n$. Let $n\leq i < j \leq F(2n,3n,d-1)$ be such that $x'[i],\dots,x'[2i]$ is a subsequence of $x'[j],\dots,x'[2j]$. Then there exists $i<j\leq d$ such that $C_{i}(x)$ is a proper subsequence of $C_{j}(x)$.
+\end{lemma}
+
+\begin{proof}[\recon]
+Let $\alpha=x'[i],\dots,x'[2i]$ and $\beta=x'[j],\dots,x'[2j]$, and let $h$ be a lifting of $\alpha$ into $\beta$. A strong sequence has $n\geq 3b+4k+2\geq2$ and $k<b/3$, so Lemma \ref{lem:proper39} is available. There are three cases.
+
+\emph{Case 1: $2n\leq i<j$.} Both blocks are consecutive subsequences of $x$, and Lemma \ref{lem:proper39} gives the conclusion.
+
+\emph{Case 2: $n\leq i<j<2n$.} By Lemma \ref{lem:consecutive} both blocks are of types I--IV. As the index increases through $[n,2n)$ the type runs through IV, III, II, I in that order, so the pair of types is one of IV$\to$IV, IV$\to$III, IV$\to$II, IV$\to$I, III$\to$III, III$\to$II, III$\to$I, II$\to$II, II$\to$I, I$\to$I. Lemmas \ref{lem:lifting.I.to.I}--\ref{lem:lifting.IV.to.IV} show that each of these is impossible, except that for II$\to$I with $s\leq k$ Lemma 3.13 gives that $C_1$ is a proper subsequence of $C_2$, which is the conclusion with $i=1$, $j=2$.
+
+\emph{Case 3: $n\leq i<2n\leq j$.} The first block is of type I--IV and the second, by Lemma \ref{lem:no.b.is.a.c}.\ref{lem:no.b.is.a.c.2}, of type B or C. Lemmas 3.26--3.29 exclude types III and IV for the first block. Lemmas 3.22--3.25 show that for types I and II, $C_1$ is a proper subsequence of some $C_{q}$ with $2\leq q\leq d$.
+\end{proof}
+
+\section{Lower bounds for n(3)}\label{s:lower.bounds.n3}
+
+We use the Main Lemma from Section 3 in order to produce a very long sequence from $\{1,2,3\}$ with Property $*$. There is a particular kind of sequence from $\{1,2,3\}$ that plays an important role in the lower bound for $n(3)$. 
+
+\begin{definition}[p122: Special sequence]
+A sequence $\alpha$ is called \emph{special} if and only if
+\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}
+\item $\alpha$ is a finite sequence from $\{1,2,3\}$, indexed from 1, with Property $*$;
+\item $\alpha$ is of the form $u13^{n-1}$, $n\geq1$, where $\alpha$ is of length $2n-2$. Consequently, $|u|=n-2$.
+\item For all $i\leq n-1$, $\alpha[i],\dots,\alpha[2i]$ has at least one 1.
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}[4.1: Lower bound on the length of a special sequence] Let $n\geq1$ and let $\alpha=u13^{n-1}$ be special. Let $b,k,d$ be positive integers and let $x$ be a strong sequence $(2n,3n,b,k,d)$-sequence. Suppose that there does not exist $i<j\leq d$ such that $C_i(x)$ is a subsequence of $C_j(x)$. Then ${\alpha}2x$ has Property $*$ and $\len({\alpha}2x) \geq 2^{d/2}$.
+\end{lemma}
+
+\begin{proof}[\recon]
+Write $w={\alpha}2x$, indexed from $1$. Then $\alpha$ occupies positions $1,\dots,2n-2$, with its last $1$ at position $n-1$ and $3$'s at positions $n,\dots,2n-2$; the $2$ is at position $2n-1$; and $x$ occupies positions $2n,\dots,N$, where $N=F(2n,3n,d+1)-1=2F(2n,3n,d-1)$. So $w[n],\dots,w[N]$ is the sequence $x'=3^{n-1}2x$ of the Main Lemma, indexed from $n$.
+
+Let $i<j\leq N/2=F(2n,3n,d-1)$ and suppose $w[i],\dots,w[2i]$ is a subsequence of $w[j],\dots,w[2j]$.
+
+\emph{Case 1: $j\leq n-1$.} Then $2j\leq 2n-2$, so both blocks lie in $\alpha$. This contradicts Property $*$ of $\alpha$.
+
+\emph{Case 2: $i\leq n-1<j$.} The block $w[i],\dots,w[2i]$ lies in $\alpha$ and contains a $1$ by clause (iii) of the definition of special. The block $w[j],\dots,w[2j]$ lies in positions $\geq n$, where $w$ has no $1$. This is a contradiction.
+
+\emph{Case 3: $n\leq i<j$.} Both blocks are blocks of $x'$, and the Main Lemma \ref{lem:main.2} gives $i'<j'\leq d$ with $C_{i'}(x)$ a proper subsequence of $C_{j'}(x)$, contrary to hypothesis.
+
+Hence $w$ has Property $*$. Finally $\len(w)=N=F(2n,3n,d+1)-1$, which by Definition \ref{def:alternate.indexing} is at least $(2n+1)2^{(d-1)/2}-2\geq 2^{d/2}$.
+\end{proof}
+
+\begin{lemma}[4.2: Nonexistence of subsequence] Let $n\geq 13k+5$, $k\geq3$. There is a strong $(2n,3n,3k+1,k,A_{k-1}(2n-4k-2))$-sequence $x$, where there does not exist $i<j\leq A_{k-1}(2n-4k-2)$ such that $C_i(x)$ is a subsequence of $C_j(x)$.
+\end{lemma}
+
+\begin{lemma}[4.3: Lower bound for $n(3)$]\label{lem:n3.lower.bound}
+Suppose there exists a special sequence of length $\geq 26k+8$, $k\geq3$. Then $n(3) > A_{k-1}(22k+8)$.
+\end{lemma}
+
+\begin{proof}[\recon]
+Let $\alpha=u13^{n-1}$ be the special sequence. Its length is $2n-2\geq 26k+8$, so $n\geq 13k+5$. Let $d=A_{k-1}(2n-4k-2)$ and let $x$ be the strong $(2n,3n,3k+1,k,d)$-sequence of Lemma 4.2, in which no $C_i(x)$ is a subsequence of a later $C_j(x)$. By Lemma 4.1, ${\alpha}2x$ is a sequence from $\{1,2,3\}$ with Property $*$ and of length $F(2n,3n,d+1)-1>d$. Hence
+$$
+ n(3) > d = A_{k-1}(2n-4k-2) \geq A_{k-1}(22k+8),
+$$
+since $2n-4k-2\geq 22k+8$ and $A_{k-1}$ is increasing. Note that with $b=3k+1$ the strongness condition $n\geq 3b+4k+2$ is exactly $n\geq 13k+5$.
+\end{proof}
+
+\begin{lemma}[4.4: Comparison of types] 
+ Postponed.
+\end{lemma}
+
+\begin{lemma}[4.5: Table of a sequence] 
+ Postponed.
+\end{lemma}
+
+\begin{lemma}[4.6: Special sequence of length 216]\label{lem:special.sequence}
+ The sequence 
+ $$
+ \alpha=12^{2}131^{7}3^{2}1313^{8}13^{5}13^{20}1^{2}3^{53}13^{108}
+ $$ 
+ in tabular form on pp. 125--126 is a special sequence of length 216.
+\end{lemma}
+
+\begin{proof}
+ See above.
+\end{proof}
+
+\begin{remark}[\recon]
+This sequence was checked by computer in December 2026 with three independent programs (brute force in C, a Python/numpy program, and a pure Python program). It has length $216=2n-2$ with $n=109$, the form $u13^{108}$, a $1$ in every block $\alpha[i],\dots,\alpha[2i]$ with $i\leq108$, and Property $*$. It is stored as \texttt{data/special\_216\_friedman.txt} in the repository named in Section \ref{s:roadmap}.
+\end{remark}
+
+\begin{theorem}[Lower bound on $n(3)$]\label{thm:lower.bound.1}
+$n(3)> A_7(184)$.
+\end{theorem}
+
+\begin{proof}
+By Lemmas \ref{lem:n3.lower.bound} and \ref{lem:special.sequence}, setting $k=8$.
+\end{proof}
+
+$\blacktriangleright$ According to the discussion at the beginning of Section \ref{s:fixed.length.sequences}, we can regard $n(3)$ as incomprehensibly large. Recent computer explorations by Dougherty have demonstrated the existence of much longer special sequences. We use their existence to strengthen this lower bound for $n(3)$. See Section \ref{s:computer.explorations} and Theorem \ref{thm:lower.bound.2}.
+
+
+\section{The function n(k)}\label{s:nthree}
+
+\begin{definition}[Length function $N$]
+Define the function $N : \mathbf{Z}^{+}\rightarrow \mathbf{Z}^{+}$ as follows. $N(k)$ is the length of the longest sequence $x[1],\dots,x[n]$ such that
+\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}
+\item each $x[i]$ is a sequence from $\{1,\dots,k\}$ of length $\leq i+1$;
+\item for no $i<j$ is $x[i]$ a subsequence of $x[j]$.
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}[5.1: Upper bound on $n(k)$]
+ For all $k\geq1$, $n(k) < 2 N(k)+1$. 
+\end{lemma}
+
+\begin{lemma}[5.2: Successive membership]
+ For all $i\geq1$, $a_{i+1}-a_{i}\geq i+2$. For all $m\geq6$, there is a unique $i$ such that $a_{i},a_{i+1} \in \{m,\dots,2m\}$.
+\end{lemma}
+
+\begin{lemma}[5.3: Bounds on $L(k)$]
+ For all $k\geq1$, $n(k+7) \geq N(k)\geq (n(k)-1)/2$.
+\end{lemma}
+
+\begin{definition}[p131: Length functions $G_k$]
+ We define $G_k : \mathbf{Z}^{+} \rightarrow \mathbf{Z}^{+}$ as the length of the longest sequence $x[1],\dots,x[p]$ such that
+\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}
+\item each $x[i]$ is a sequence from $\{1,\dots,k\}$ of length $\leq i+n$;
+\item for no $i<j$ is $x[i]$ a subsequence of $x[j]$.
+\end{enumerate}
+\end{definition}
+
+\begin{definition}[Dominates, eventually dominates]
+Let $f_1, f_2 : \mathbf{Z}^{+} \rightarrow \mathbf{Z}^{+}$ be functions. We say that $f_1$ dominates $f_2$ if and only if $f_1(n)>f_2(n)$ for all $n\in\mathbf{Z}^{+}$. We say that $f_1$ eventually dominates $f_2$ if and only if $f_1(n)>f_2(n)$ for all sufficiently large $n$. 
+\end{definition}
+
+\begin{lemma}[5.4: $N$ eventually dominates $G_k$]
+\begin{enumerate}
+\item $L$ is strictly increasing.
+\item $G_k(n)$ is strictly increasing in each argument.
+\item $N$ eventually dominates each $G_k$.
+\end{enumerate}
+\end{lemma}
+
+\begin{definition}[p132: Norm on the ordinals $\alpha<\epsilon_0$]
+Let $\alpha<\epsilon_0$ be an ordinal. Let $|\alpha|$ be the total number of occurrences of $\omega$ in the unique Cantor normal form of $\alpha$. Note that we define $|\omega^\beta|=|\beta|+1$, $|\omega|=2$, and for $k\geq0$, $|k|=k$. Clearly, there are only finitely many ordinals of a given norm.
+\end{definition}
+
+\begin{lemma}[5.5: Addition and multiplication of ordinals]
+For $\alpha,\beta<\epsilon_0$, we define
+\begin{enumerate}
+\item $|\alpha+\beta| \leq |\alpha| + |\beta|$;
+\item $|\alpha\cdot\beta| \leq |\alpha|\cdot|\beta|$.
+\end{enumerate}
+\end{lemma}
+
+Recall that $A^{*}$ for the set of all finite sequences from $A$, including the empty sequence.
+\begin{definition}[p132: $g_k : \oomega{k-1} \rightarrow \omega$]
+For each $k\geq1$, we define the map $g_k : \oomega{k-1} \rightarrow \omega$ as follows. Set $g_k(0)=0$. For all $\alpha_1,\dots,\alpha_n< \oomega{k-1}$,
+\begin{align*}
+ g_k(\alpha_1,\dots,\alpha_n) &= \omega^{\omega^{k-1}\cdot n -1} + \omega^{\omega^{k-1}\cdot n -1}\cdot\alpha_1  + \omega^{\omega^{k-1}\cdot n -2}\cdot\alpha_2 +\cdots+\alpha_n \\
+ &= \omega^{\omega^{k-1}\cdot n -1}(1+\alpha_1)  + \omega^{\omega^{k-1}\cdot n - 2}\cdot\alpha_2 +\cdots+\alpha_n.
+\end{align*}
+\end{definition}
+
+\begin{lemma}[5.6: $g_k$ is one-to-one onto] 
+For all $k\geq1$, $g_k$ is one-to-one onto.
+\end{lemma}
+
+\begin{lemma}[5.7: Norm of $g_k$]
+ The first summand of $g_k(\alpha_1,\dots,\alpha_n)$ has norm at least $k(n-1)+|\alpha_1|$, and the remaining summands have norms, respectively, at least $|\alpha_2|,\dots,|\alpha_n|$.
+\end{lemma}
+
+\begin{lemma}[5.8: Lower bound on $g_k$]
+ Let $k\geq1$ and $x\in(\oomega{k-1})^n$. Then 
+ $$
+  |g_k(x)| \geq |x_1| + \cdots + |x_n| + n - 1.
+ $$
+\end{lemma}
+
+\begin{definition}[p133: The functions $h_{k}$]
+  Recursively define the maps $h_k : \{1,\dots,k\}^{*} \rightarrow \oomega{k-1}$ as follows. Let $h_{1}$ be the length function. Suppose $h_{k}$ has been defined. To define $h_{k+1}$, let $x\in\{1,\dots,k\}^{*}$. Then $x$ can be uniquely written as 
+  $$
+   y_{1}.k + 1.y_{2}.k +1. \dots . k+1.y_{n},
+  $$
+  where $n\geq0$, $y_{1},\dots,y_{n}\in\{1,\dots,k\}^{*}$, and the dots are used to separate sequences. The $k+1$ is used to separate sequences and they can now be ordered. Some of the $y$'s may be the empty sequence. Define
+  $$
+   h_{k+1}(x) = g_{k}(h_{k}(y_1),\dots,h_{k}(y_n)).
+  $$
+\end{definition}
+
+\begin{lemma}[5.9: $h_k$ is one-to-one onto]
+ Let $k\geq1$ and $x\in\{1,\dots,k\}^{*}$. Then $h_{k}$ is one-to-one onto and $h_k(x)\geq\len(x)$.
+\end{lemma}
+
+\begin{lemma}[5.10: $h_{k}$ is nondecreasing]
+For all $k\geq1$ and $x,y\in\{1,\dots,k\}^{*}$, if $x$ is a subsequence of $y$, then $h_{k}(x)\leq h_{k}(y)$.
+\end{lemma}
+
+\begin{definition}[p134: The functions $H_{k}$]
+  For each $k\geq1$, we define $H_{k} : \mathbf{Z}^{+} \rightarrow \mathbf{Z}^{+}$ as $H_{k}(n)$ to be the longest sequence 
+  $$
+  \alpha_{1} > \cdots > \alpha_{n}
+  $$ 
+  such that $\alpha_{1} < \oomega{k-1}$ and $|\alpha_{i}| \leq i+n$.
+\end{definition}
+
+\begin{lemma}[5.11: $G_{k}(n)\geq H_{k}(n)$]
+For all $k,n\geq 1$, $G_{k}(n)\geq H_{k}(n)$.
+\end{lemma}
+
+\begin{definition}[p134: The functions $I_{k}(n)$]
+  Let $I_{k}(n)$ be the length of the longest subsequence 
+  $$
+  \alpha_1 > \cdots > \alpha_{p}
+  $$
+  such that $\alpha_{1} \leq \omega^{k}\cdot2$, and each $|\alpha_{i}| \leq i+n$.
+\end{definition}
+
+\begin{lemma}[5.12]
+ For all $n\geq1$, $I_{1}(n)\geq 3n+2\geq A_{1}(n)$.
+\end{lemma}
+
+\begin{lemma}[5.13]
+ For all $n\geq1$, $I_{2}(n)\geq 2^{n+1}\geq A_{2}(n)$.
+\end{lemma}
+
+\begin{lemma}[5.14]
+For all $p\geq1$ and $n\geq 2p+10$, we have $I_{p}(n)\geq A_{p}(n)$, where $A_{p}(n)$ is the Ackermann hierarchy as defined in Section \ref{s:fixed.length.sequences}.
+\end{lemma}
+
+
+
+\section{Related problems and computer explorations}\label{s:computer.explorations}
+
+\begin{theorem}\label{thm:lower.bound.2}
+ $n(3)>A_{7198}(158386)$.
+\end{theorem}
+
+\begin{remark}[\recon]
+This is Lemma \ref{lem:n3.lower.bound} with $k=7199$, applied to Dougherty's special sequence of length at least $187196$: $26\cdot7199+8=187182$ and $22\cdot7199+8=158386$.
+
+A computer search in December 2026 produced an explicit special sequence of length $245772$ (so $n=122887$):
+\begin{multline*}
+1\,2^{2}\,1^{2}\,3\,1^{8}\,3^{5}\,1\,3^{7}\,1\,3^{6}\,1\,3^{22}\,1^{2}\,3^{4}\,1\,3^{53}\,1\,3^{5}\,1\,3^{113}\,1^{2}\,3^{3}\,1\,3^{234}\,1\,3^{4}\,1\,3^{474}\,1^{2}\,3^{2}\,1\,3^{955}\,1\,3^{3}\,1\,3^{1915}\\
+1^{2}\,3\,1\,3^{3836}\,1\,3^{2}\,1\,3^{7676}\,1\,3\,1\,3^{15357}\,1^{5}\,3^{30719}\,1^{2}\,3^{61442}\,1\,3^{122886}.
+\end{multline*}
+With $k=9452$ we have $26k+8=245760\leq245772$ and $22k+8=207952$, so Lemma \ref{lem:n3.lower.bound} gives
+$$
+ n(3)>A_{9451}(207952).
+$$
+The same search gave $m(4)\geq1310741$ for the related two-letter quantity, where Dougherty reported $m(4)\geq187205$. See the note and data in the repository named in Section \ref{s:roadmap}.
+\end{remark}
+
+\section{List of functions}
+
+\section{Order type of the wpo of finite sequences}
+
+The following is excerpted from \url{https://arxiv.org/abs/1909.06719v3}, where it is shown that $o(D(\mathbf{N}^m)) = \omega^{\omega^{m-1}}$, $m\geq1$.
+
+\subsection{Notes on wqo}\label{ss:notes.wqo}
+
+\begin{definition}[Order type of a finite sequence]\label{def:order.of.sequence}
+For a sequence $a=(a_1,\dots,a_k)$ of length $k$, $a_i\in\mathbf{N}$, we define
+\begin{equation}\label{eqn:order.of.sequence}
+ \ord(a) := \omega^{k-1} \cdot a_1 + \cdots + \omega^{0}\cdot a_k.
+\end{equation}
+\end{definition}
+
+
+Question: If $a$ is a sequence of natural numbers, then \eqref{def:order.of.sequence} makes sense, with $\ord(a_i)=a_i$. But what if $a$ is a sequence of elements of $\mathbf{N}^m$, $m\geq2$? Is it just a formal sum? What is a definition of $\ord(a_i)$ if $a_i\in\mathbf{N}^m$? Here are some possibilities.
+$$
+ D(\mathbf{N}^m\times \bar{k}) = \{ (a,u) | a \in D(\mathbf{N}^m), u \in \bar{k}, \text{ordered lexicographically, finite descent} \}.
+$$
+where $\bar{k}=\{1,\dots,k\}$, $k\geq1$.
+$$
+ (a,u) \geq (b,v) \Leftrightarrow \text{$a > b$ or ($a=b$\hspace{0.3333em}and\hspace{0.3333em}$u\geq v$)}.
+$$
+
+$$
+ \ord(a)=\max(a_{1},\dots,a_{m}), (a_{1},\dots,a_{m}) \in \mathbf{N}^m,   (?).
+$$
+
+
+
+\subsection{The order type theorem}\label{ss:order.type.theorem}
+
+\begin{definition}
+  If $X$ is a partial order, we define $I(X)$ to be the poset of lower sets in $X$ ordered under inclusion, and define $D(X)$ to consist of those elements of $I(X)$ that can be obtained as the downward closure of finitely many elements.
+\end{definition}
+
+\begin{theorem}[Order type]\label{thm:order.type}
+  For $m\geq1$,
+\begin{align}
+ o(D(\mathbf{N}^m)) = \omega^{\omega^{m-1}}.\label{thm:order.type.i}
+ \intertext{Furthermore,}
+  o(D(\mathbf{N}^m\times \bar{k})) = \omega^{\omega^{m-1}k}.\label{thm:order.type.ii}
+\end{align}
+\end{theorem}
+
+The paper also proves the following interesting theorem, which we just state here.
+
+\begin{theorem} For $m\geq1$,
+  $$
+  o(I(\mathbf{N}^m))  = \omega^{\sum_{k=1}^{m}\omega^{m-k}{m \choose {k-1}}} + 1.
+  $$
+\end{theorem}
+
+\begin{definition}
+  For $X$ a partially-ordered set and $x\in X$, we define the upward closure of $x$ by
+  $$
+  U(x) = \{ y\in X | y\geq x\}.
+  $$
+\end{definition}
+
+\begin{proof}[\ref{thm:order.type}]
+
+Upper bound: $o(D(\mathbf{N}^m)) \leq \omega^{\omega^{m-1}}$.
+
+By induction on $m$. We assume both \ref{thm:order.type.i} and \ref{thm:order.type.ii} are true for smaller values of $m$. We want to find the smallest ordinal greater than $o(D(\mathbf{N}^m \setminus U(S)))$ for any $S\in D(\mathbf{N}^m)$. Any such $S$ is contained in rectangle $\bar{k}_1 \times \cdots \times \bar{k}_m$, so we assume that $S$ is such a rectangle.
+
+So consider $T\in D(\mathbf{N}^m)$ not containing $S$. Suppose $t$ is any element of $T$. If $t_i\geq k_i$ for all $i$, then, since $T$ is a lower set, it would follow that $S\subseteq T$ (since every element of $S$ would be at most $t$). So, for any $t\in T$, there is at least one $i$ for which $t_i<k_i$. In other words,
+$$
+ T \subseteq (k_1 \times \mathbf{N} \times \cdots \times \mathbf{N}) \cup \cdots \cup (\mathbf{N} \times \cdots \times \mathbf{N} \times k_m),
+$$
+and thus
+$$
+ T \in D((k_1 \times \mathbf{N} \times \cdots \times \mathbf{N}) \cup \cdots \cup (\mathbf{N} \times \cdots \times \mathbf{N} \times k_m)).
+$$
+Since this holds for any such $T$, we see that
+$$
+ D(\mathbf{N}^m) \setminus U(S) \subseteq D((k_1 \times \mathbf{N} \times \cdots \times \mathbf{N}) \cup \cdots \cup (\mathbf{N} \times \cdots \times \mathbf{N} \times k_m)).
+$$
+Moreover, there is an obvious inclusion from
+$$
+D((k_1 \times \mathbf{N} \times \cdots \times \mathbf{N}) \cup \cdots \cup (\mathbf{N} \times \cdots \times \mathbf{N} \times k_m))
+$$
+into 
+$$
+D((k_1 \times \mathbf{N} \times \cdots \times \mathbf{N})) \cup \cdots \cup D((\mathbf{N} \times \cdots \times \mathbf{N} \times k_m)).
+$$
+Therefore, $o(D(\mathbf{N}^m \setminus U(S)))$ is at most a finite natural product of ordinals of the form $o(D(\mathbf{N}^{m-1} \times k)))$, which by the induction hypothesis, is equal to $\omega^{\omega^{m-2}k}$. In particular, it is less than $\omega^{\omega^{m-1}}$. Therefore, $o(D(\mathbf{N}^m)) \leq \omega^{\omega^{m-1}}$.
+
+See Subsection \ref{ss:alternate.proof} for an alternate proof of this upper bound.
+
+Lower bound: $o(D(\mathbf{N}^m)) \geq \omega^{\omega^{m-1}}$.
+
+For a sequence $a=(a_1,\dots,a_k)$ of length $k$, $a_i\in\mathbf{N}$, we define
+$$
+ \ord(a) := \omega^{k-1} \cdot a_1 + \cdots + \omega^{0}\cdot a_k.
+$$
+\begin{remarks}
+Recall that the ascending and descending order are distinct ordinals, but the descending order give us the order type we seek. See Cantor normal form. Is this a formal sum? See Section \ref{ss:notes.wqo}.
+\end{remarks}
+For any finite nonempty downward closed subset $F$ in $\mathbf{N}^{m}$, assume that $F$ is the downward closure of $s(F)=\{(a_1,b_1),\dots,(a_l,b_l)\}$, where $a_i$ is in $\mathbf{N}^{m-1}$, $b_i$ is in $\mathbf{N}$, and each $(a_i,b_i)$ is maximal with respect to the pointwise ordering. Let $\ord(s(F))$ be the natural sum over $1\leq i\leq l$ of the terms $\omega^{\ord(a_i)}\cdot b_i$. Let $\ord(F)=1+\ord(s(F))$. If $F$ is empty, then $\ord(F):=0$. (Note that the zero vector describes the second minimal element.) We prove by induction on the cardinality of $s(G)$ that $F\subseteq G$ implies $\ord(F)\leq\ord(G)$; the proposition then follows from this (?).
+
+So assume $\emptyset \neq F \leq G$ and assume that 
+$$
+s(F)=\{(a_{1},b_{1}),\dots,(a_{l},b_{l})\}
+$$
+and 
+$$
+s(G)=\{(c_{1},d_{1}),\dots,(c_{m},d_{m})\}.
+$$
+Let
+$$
+ S_{1} = \{ (a,b)\in F | \neg (a,b) \leq (c_{1},d_{1}) \}
+$$
+and
+$$
+ S_{2} = \{ (a,b)\in F | (a,b) \leq (c_{1},d_{1}) \}.
+$$
+Then $S_{1} \leq s(G)\setminus \{(c_{1},d_{1})\}$ and by induction hypothesis we may assume that $\ord(s(S_{1})) \leq \ord(s(G)\setminus \{(c_{1},d_{1})\})$, if $S_{1}$ is not nonempty. It thus suffices to show that $\ord(S_{2}) \leq \ord(\{(c_{1},d_{1})\})$. If $S_{2}$ is a singleton, the assertion follows easily. Problems might occur when $S_{2}$ is not a singleton because $\ord(\{(c_{1},d_{1})\})$ is in general not additively closed. We may assume after renumbering that 
+$$
+S_{2} = \{ (a_{1},b_{1}),\dots,(a_{n},b_{n})\}.
+$$
+
+
+\end{proof}
+
+\subsection{Alternative proof of the lower bound}\label{ss:alternate.proof}
+
+\begin{lemma}[Schnoebelen,Schmitz]
+ Let $X$ be a well partial order. Then
+ \begin{equation}
+  o(D(X)) \leq 2^{o(X)}.
+ \end{equation}
+\end{lemma}
+
+\begin{remark}
+ $o(\mathbf{N}^{m})=\omega^{m}$ and $2^{\omega^{m}} = \omega^{\omega^{m-1}}$. 
+\end{remark}
+
+
+\begin{proof}
+First note that if $o(X)=0$, that is, $X$ is empty, the statement is trivial. We first suppose that $o(X)$ is a limit ordinal and then a successor ordinal.
+
+Suppose that $o(X)$ is a limit ordinal. Then $2^{o(X)}$ is a power of $\omega$, i.e., additively closed. Let $I$ be a element of $D(X)$. We know that $I$ is the downward closure of a finite set; call this set $F$. We have to show that the type of $\{ J \in D(X) | J \nsupseteq I \}$ is less than $2^{o(X)}$. So assume that $J$ is an element of $D(X)$ not containing $I$. Then there is some element $x\in F$ not contained in $J$. Hence $J \in D(\{ y | y \ngeq x \})$. So $\{ J \in D(X) | J \nsupseteq I \}$ is contained in the union of the sets $D(\{ y | y \ngeq x \})$ for $x\in F$, and so its type is at most the natural sum of their types. By the inductive hypothesis, 
+$$
+ o(D(\{ y | y \ngeq x \})) \leq 2^{o(\{ y | y \ngeq x \})}.
+$$
+And of course $o(\{ y | y \ngeq x \}) < o(X)$ since the former is a proper lower set in $X$, so $o(D(\{ y | y \ngeq x \})) < 2^{o(X)}$. As $2^{o(X)}$ is additively closed, the natural sum of these types is also less than $2^{o(X)}$.
+
+Suppose that $o(X)$ is a successor; say $o(X)=\alpha+1$. Then there exists $x\in X$ such that $x$ is maximal in $X$ and $o(X\setminus\{x\})=\eta$; this $x$ exists as a corollary of [cite]. So if $I\in D(X)$, then either $I\in D(X\setminus\{x\})$ or $x\in I$. Moreover, there is a monotonic surjection 
+$$
+ D(X\setminus\{x\}) \rightarrow \{ I \in D(X) | x\in I \},
+$$
+given by taking the union with $\{x\}$. So applying the inductive hypothesis (?),
+$$
+ o(D(X)) = o( D(X\setminus\{x\}) \cup D(\{x\}) )\leq 2^{\eta} \oplus 2^{\eta} = 2^{\eta+1} = 2^{o(X)}.
+$$
+This equation holds since $2^{\eta}$ necessarily contains only a single power of $\omega$ in its Cantor normal form. This completes the proof.
+
+\end{proof}
+
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{paper:friedman} H.~M.~Friedman, \emph{Long finite sequences}, J. Combin. Theory Ser.~A \textbf{95} (2001), 102--144.
+
+\bibitem{book:levy} A.~Levy, \emph{Basic Set Theory}, Springer, 1979.
+
+
+
+\end{thebibliography}
+
+
+\end{document}

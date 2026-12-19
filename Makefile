@@ -17,8 +17,10 @@ selftest: all
 paper:
 	python3 scripts/make_tex_fragments.py > /dev/null
 	cd paper && latexmk -pdf -interaction=nonstopmode friedman-n3-note.tex
+notes:
+	cd notes && latexmk -pdf -interaction=nonstopmode friedman-large-integers.tex
 small: all
 	for n in 1 2 3; do bin/lfs2 search $$n 60; done
 clean:
 	rm -rf bin
-.PHONY: all verify selftest paper small clean
+.PHONY: all verify selftest paper notes small clean

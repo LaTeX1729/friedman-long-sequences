@@ -1,0 +1,152 @@
+\contentsline {definition}{{Definition}{1.1}{Subsequence, proper subsequence}}{2}{theorem.1.1}%
+\contentsline {definition}{{Definition}{1.2}{Property $*$}}{2}{theorem.1.2}%
+\contentsline {theorem}{{Theorem}{1.3}{1.1: Finiteness of Property $*$ sequence}}{2}{theorem.1.3}%
+\contentsline {proof}{{Proof}{1}{}}{2}{proof.1}%
+\contentsline {theorem}{{Theorem}{1.4}{1.2}}{2}{theorem.1.4}%
+\contentsline {proof}{{Proof}{2}{}}{2}{proof.2}%
+\contentsline {remark}{{Remark}{2.5}{}}{3}{theorem.2.5}%
+\contentsline {theorem}{{Theorem}{2.6}{2.1}}{3}{theorem.2.6}%
+\contentsline {proof}{{Proof}{3}{}}{4}{proof.3}%
+\contentsline {definition}{{Definition}{2.7}{Sum norm, partial ordering}}{4}{theorem.2.7}%
+\contentsline {definition}{{Definition}{2.8}{The length $f_k(p)$}}{4}{theorem.2.8}%
+\contentsline {theorem}{{Theorem}{2.9}{2.2}}{4}{theorem.2.9}%
+\contentsline {proof}{{Proof}{4}{}}{4}{proof.4}%
+\contentsline {theorem}{{Theorem}{2.10}{2.3}}{4}{theorem.2.10}%
+\contentsline {proof}{{Proof}{5}{}}{4}{proof.5}%
+\contentsline {lemma}{{Lemma}{2.11}{2.4}}{4}{theorem.2.11}%
+\contentsline {remark}{{Remark}{2.12}{}}{4}{theorem.2.12}%
+\contentsline {proof}{{Proof}{6}{}}{4}{proof.6}%
+\contentsline {lemma}{{Lemma}{2.13}{2.5}}{5}{theorem.2.13}%
+\contentsline {proof}{{Proof}{7}{}}{5}{proof.7}%
+\contentsline {theorem}{{Theorem}{2.14}{2.6}}{5}{theorem.2.14}%
+\contentsline {proof}{{Proof}{8}{}}{5}{proof.8}%
+\contentsline {lemma}{{Lemma}{2.15}{Cells as vectors \recon }}{7}{theorem.2.15}%
+\contentsline {proof}{{Proof}{9}{}}{7}{proof.9}%
+\contentsline {definition}{{Definition}{3.16}{Indexing function $F$}}{9}{theorem.3.16}%
+\contentsline {definition}{{Definition}{3.17}{p108: Alternate definition of $F$}}{9}{theorem.3.17}%
+\contentsline {definition}{{Definition}{3.18}{Mersenne function}}{9}{theorem.3.18}%
+\contentsline {lemma}{{Lemma}{3.19}{p108: Lengths of subintervals}}{9}{theorem.3.19}%
+\contentsline {remark}{{Remark}{3.20}{}}{9}{theorem.3.20}%
+\contentsline {lemma}{{Lemma}{3.21}{Evaluation of $F(n,m,i)$}}{9}{theorem.3.21}%
+\contentsline {definition}{{Definition}{3.22}{p109: $(n,m,b,k,d)$-sequence}}{10}{theorem.3.22}%
+\contentsline {remark}{{Remark}{3.23}{}}{10}{theorem.3.23}%
+\contentsline {definition}{{Definition}{3.24}{p109: Blocks $B_i$ and $C_i$}}{10}{theorem.3.24}%
+\contentsline {lemma}{{Lemma}{3.25}{3.1: Lower bound}}{10}{theorem.3.25}%
+\contentsline {remark}{{Remark}{3.26}{}}{10}{theorem.3.26}%
+\contentsline {proof}{{Proof}{10}{Lemma \ref {lem:lower.bound}}}{10}{proof.10}%
+\contentsline {definition}{{Definition}{3.27}{p110: Consecutive subsequence}}{11}{theorem.3.27}%
+\contentsline {definition}{{Definition}{3.28}{p110: Type B subsequence, ``$BCB$''}}{11}{theorem.3.28}%
+\contentsline {definition}{{Definition}{3.29}{p110: Type C subsequence, ``$CBC$''}}{11}{theorem.3.29}%
+\contentsline {lemma}{{Lemma}{3.30}{3.2: No type B is a type C}}{12}{theorem.3.30}%
+\contentsline {proof}{{Proof}{11}{}}{12}{proof.11}%
+\contentsline {definition}{{Definition}{3.31}{p112: Lifting of a consecutive subsequence}}{13}{theorem.3.31}%
+\contentsline {remark}{{Remark}{3.32}{Liftings between blocks \recon }}{13}{theorem.3.32}%
+\contentsline {remark}{{Remark}{3.33}{Counting principle and pinning \recon }}{13}{theorem.3.33}%
+\contentsline {lemma}{{Lemma}{3.34}{3.3: Lifting of a consecutive subsequence}}{14}{theorem.3.34}%
+\contentsline {proof}{{Proof}{12}{}}{14}{proof.12}%
+\contentsline {lemma}{{Lemma}{3.35}{3.4: Lifting B$\rightarrow $B, SUB}}{14}{theorem.3.35}%
+\contentsline {proof}{{Proof}{13}{}}{14}{proof.13}%
+\contentsline {lemma}{{Lemma}{3.36}{3.5: Lifting B$\rightarrow $C, SUB}}{14}{theorem.3.36}%
+\contentsline {proof}{{Proof}{14}{}}{14}{proof.14}%
+\contentsline {lemma}{{Lemma}{3.37}{3.6: Lifting C$\rightarrow $B, SUB}}{14}{theorem.3.37}%
+\contentsline {proof}{{Proof}{15}{}}{14}{proof.15}%
+\contentsline {lemma}{{Lemma}{3.38}{3.7: Lifting C$\rightarrow $C, SUB}}{15}{theorem.3.38}%
+\contentsline {proof}{{Proof}{16}{}}{15}{proof.16}%
+\contentsline {lemma}{{Lemma}{3.39}{3.8: $C_{i}$ is a proper subsequence of $C_{j}$}}{15}{theorem.3.39}%
+\contentsline {proof}{{Proof}{17}{\recon }}{15}{proof.17}%
+\contentsline {lemma}{{Lemma}{3.40}{3.9: $C_{i}$ is a proper subsequence of $C_{j}$}}{15}{theorem.3.40}%
+\contentsline {proof}{{Proof}{18}{\recon }}{15}{proof.18}%
+\contentsline {definition}{{Definition}{3.41}{p114: Strong subsequence}}{15}{theorem.3.41}%
+\contentsline {remark}{{Remark}{3.42}{}}{16}{theorem.3.42}%
+\contentsline {lemma}{{Lemma}{3.43}{p115: \textsc {Main Lemma}}}{16}{theorem.3.43}%
+\contentsline {lemma}{{Lemma}{3.44}{3.10: General form of a consecutive subsequence}}{16}{theorem.3.44}%
+\contentsline {remark}{{Remark}{3.45}{}}{16}{theorem.3.45}%
+\contentsline {proof}{{Proof}{19}{}}{16}{proof.19}%
+\contentsline {remark}{{Remark}{3.46}{Bookkeeping for the junction \recon }}{17}{theorem.3.46}%
+\contentsline {lemma}{{Lemma}{3.47}{3.11: Lifting I$\rightarrow $I, DNE}}{17}{theorem.3.47}%
+\contentsline {proof}{{Proof}{20}{}}{17}{proof.20}%
+\contentsline {lemma}{{Lemma}{3.48}{3.12: Lifting II$\rightarrow $I, $s>k$, DNE}}{17}{theorem.3.48}%
+\contentsline {proof}{{Proof}{21}{}}{17}{proof.21}%
+\contentsline {lemma}{{Lemma}{3.49}{3.13: Lifting II$\rightarrow $I, $s\leq k$, SUB}}{18}{theorem.3.49}%
+\contentsline {proof}{{Proof}{22}{\recon }}{18}{proof.22}%
+\contentsline {lemma}{{Lemma}{3.50}{3.14: Lifting II$\rightarrow $II, DNE}}{18}{theorem.3.50}%
+\contentsline {proof}{{Proof}{23}{}}{18}{proof.23}%
+\contentsline {lemma}{{Lemma}{3.51}{3.15: Lifting III$\rightarrow $I, DNE}}{18}{theorem.3.51}%
+\contentsline {proof}{{Proof}{24}{\recon }}{18}{proof.24}%
+\contentsline {lemma}{{Lemma}{3.52}{3.16: Lifting III$\rightarrow $II, DNE}}{18}{theorem.3.52}%
+\contentsline {proof}{{Proof}{25}{\recon }}{18}{proof.25}%
+\contentsline {lemma}{{Lemma}{3.53}{3.17: Lifting III$\rightarrow $III, DNE}}{18}{theorem.3.53}%
+\contentsline {proof}{{Proof}{26}{}}{18}{proof.26}%
+\contentsline {lemma}{{Lemma}{3.54}{3.18: Lifting IV$\rightarrow $I, DNE}}{18}{theorem.3.54}%
+\contentsline {proof}{{Proof}{27}{\recon }}{19}{proof.27}%
+\contentsline {lemma}{{Lemma}{3.55}{3.19: Lifting IV$\rightarrow $II, DNE}}{19}{theorem.3.55}%
+\contentsline {proof}{{Proof}{28}{}}{19}{proof.28}%
+\contentsline {lemma}{{Lemma}{3.56}{3.20: Lifting IV$\rightarrow $III, DNE}}{19}{theorem.3.56}%
+\contentsline {proof}{{Proof}{29}{\recon }}{19}{proof.29}%
+\contentsline {lemma}{{Lemma}{3.57}{3.21: Lifting IV$\rightarrow $IV, DNE}}{19}{theorem.3.57}%
+\contentsline {proof}{{Proof}{30}{}}{19}{proof.30}%
+\contentsline {lemma}{{Lemma}{3.58}{3.22: Lifting I$\rightarrow $B, SUB}}{19}{theorem.3.58}%
+\contentsline {proof}{{Proof}{31}{}}{19}{proof.31}%
+\contentsline {lemma}{{Lemma}{3.59}{3.23: Lifting I$\rightarrow $C, SUB}}{19}{theorem.3.59}%
+\contentsline {proof}{{Proof}{32}{}}{19}{proof.32}%
+\contentsline {lemma}{{Lemma}{3.60}{3.24: Lifting II$\rightarrow $B, SUB}}{19}{theorem.3.60}%
+\contentsline {proof}{{Proof}{33}{}}{20}{proof.33}%
+\contentsline {lemma}{{Lemma}{3.61}{3.25: Lifting II$\rightarrow $C, SUB}}{20}{theorem.3.61}%
+\contentsline {proof}{{Proof}{34}{\recon }}{20}{proof.34}%
+\contentsline {lemma}{{Lemma}{3.62}{3.26: Lifting III$\rightarrow $B, DNE}}{20}{theorem.3.62}%
+\contentsline {proof}{{Proof}{35}{\recon }}{20}{proof.35}%
+\contentsline {lemma}{{Lemma}{3.63}{3.27: Lifting III$\rightarrow $C, DNE}}{20}{theorem.3.63}%
+\contentsline {proof}{{Proof}{36}{\recon }}{20}{proof.36}%
+\contentsline {lemma}{{Lemma}{3.64}{3.28: Lifting IV$\rightarrow $B, DNE}}{20}{theorem.3.64}%
+\contentsline {proof}{{Proof}{37}{\recon }}{20}{proof.37}%
+\contentsline {lemma}{{Lemma}{3.65}{3.29: Lifting IV$\rightarrow $C, DNE}}{20}{theorem.3.65}%
+\contentsline {proof}{{Proof}{38}{\recon }}{21}{proof.38}%
+\contentsline {lemma}{{Lemma}{3.66}{Main Lemma}}{21}{theorem.3.66}%
+\contentsline {proof}{{Proof}{39}{\recon }}{21}{proof.39}%
+\contentsline {definition}{{Definition}{4.67}{p122: Special sequence}}{21}{theorem.4.67}%
+\contentsline {lemma}{{Lemma}{4.68}{4.1: Lower bound on the length of a special sequence}}{21}{theorem.4.68}%
+\contentsline {proof}{{Proof}{40}{\recon }}{21}{proof.40}%
+\contentsline {lemma}{{Lemma}{4.69}{4.2: Nonexistence of subsequence}}{22}{theorem.4.69}%
+\contentsline {lemma}{{Lemma}{4.70}{4.3: Lower bound for $n(3)$}}{22}{theorem.4.70}%
+\contentsline {proof}{{Proof}{41}{\recon }}{22}{proof.41}%
+\contentsline {lemma}{{Lemma}{4.71}{4.4: Comparison of types}}{22}{theorem.4.71}%
+\contentsline {lemma}{{Lemma}{4.72}{4.5: Table of a sequence}}{22}{theorem.4.72}%
+\contentsline {lemma}{{Lemma}{4.73}{4.6: Special sequence of length 216}}{22}{theorem.4.73}%
+\contentsline {proof}{{Proof}{42}{}}{22}{proof.42}%
+\contentsline {remark}{{Remark}{4.74}{\recon }}{22}{theorem.4.74}%
+\contentsline {theorem}{{Theorem}{4.75}{Lower bound on $n(3)$}}{22}{theorem.4.75}%
+\contentsline {proof}{{Proof}{43}{}}{22}{proof.43}%
+\contentsline {definition}{{Definition}{5.76}{Length function $N$}}{22}{theorem.5.76}%
+\contentsline {lemma}{{Lemma}{5.77}{5.1: Upper bound on $n(k)$}}{22}{theorem.5.77}%
+\contentsline {lemma}{{Lemma}{5.78}{5.2: Successive membership}}{22}{theorem.5.78}%
+\contentsline {lemma}{{Lemma}{5.79}{5.3: Bounds on $L(k)$}}{22}{theorem.5.79}%
+\contentsline {definition}{{Definition}{5.80}{p131: Length functions $G_k$}}{22}{theorem.5.80}%
+\contentsline {definition}{{Definition}{5.81}{Dominates, eventually dominates}}{23}{theorem.5.81}%
+\contentsline {lemma}{{Lemma}{5.82}{5.4: $N$ eventually dominates $G_k$}}{23}{theorem.5.82}%
+\contentsline {definition}{{Definition}{5.83}{p132: Norm on the ordinals $\alpha <\epsilon _0$}}{23}{theorem.5.83}%
+\contentsline {lemma}{{Lemma}{5.84}{5.5: Addition and multiplication of ordinals}}{23}{theorem.5.84}%
+\contentsline {definition}{{Definition}{5.85}{p132: $g_k : \oomega {k-1} \rightarrow \omega $}}{23}{theorem.5.85}%
+\contentsline {lemma}{{Lemma}{5.86}{5.6: $g_k$ is one-to-one onto}}{23}{theorem.5.86}%
+\contentsline {lemma}{{Lemma}{5.87}{5.7: Norm of $g_k$}}{23}{theorem.5.87}%
+\contentsline {lemma}{{Lemma}{5.88}{5.8: Lower bound on $g_k$}}{23}{theorem.5.88}%
+\contentsline {definition}{{Definition}{5.89}{p133: The functions $h_{k}$}}{23}{theorem.5.89}%
+\contentsline {lemma}{{Lemma}{5.90}{5.9: $h_k$ is one-to-one onto}}{23}{theorem.5.90}%
+\contentsline {lemma}{{Lemma}{5.91}{5.10: $h_{k}$ is nondecreasing}}{23}{theorem.5.91}%
+\contentsline {definition}{{Definition}{5.92}{p134: The functions $H_{k}$}}{24}{theorem.5.92}%
+\contentsline {lemma}{{Lemma}{5.93}{5.11: $G_{k}(n)\geq H_{k}(n)$}}{24}{theorem.5.93}%
+\contentsline {definition}{{Definition}{5.94}{p134: The functions $I_{k}(n)$}}{24}{theorem.5.94}%
+\contentsline {lemma}{{Lemma}{5.95}{5.12}}{24}{theorem.5.95}%
+\contentsline {lemma}{{Lemma}{5.96}{5.13}}{24}{theorem.5.96}%
+\contentsline {lemma}{{Lemma}{5.97}{5.14}}{24}{theorem.5.97}%
+\contentsline {theorem}{{Theorem}{6.98}{}}{24}{theorem.6.98}%
+\contentsline {remark}{{Remark}{6.99}{\recon }}{24}{theorem.6.99}%
+\contentsline {definition}{{Definition}{8.100}{Order type of a finite sequence}}{24}{theorem.8.100}%
+\contentsline {definition}{{Definition}{8.101}{}}{25}{theorem.8.101}%
+\contentsline {theorem}{{Theorem}{8.102}{Order type}}{25}{theorem.8.102}%
+\contentsline {theorem}{{Theorem}{8.103}{}}{25}{theorem.8.103}%
+\contentsline {definition}{{Definition}{8.104}{}}{25}{theorem.8.104}%
+\contentsline {proof}{{Proof}{44}{\ref {thm:order.type}}}{25}{proof.44}%
+\contentsline {remarks}{{Remarks}{8.105}{}}{26}{theorem.8.105}%
+\contentsline {lemma}{{Lemma}{8.106}{Schnoebelen,Schmitz}}{26}{theorem.8.106}%
+\contentsline {remark}{{Remark}{8.107}{}}{26}{theorem.8.107}%
+\contentsline {proof}{{Proof}{45}{}}{26}{proof.45}%
