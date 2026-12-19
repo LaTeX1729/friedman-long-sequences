@@ -108,6 +108,7 @@
 \newcommand{\recon}{\textsf{[R]}}
 % \Fr{Lemma~3.11} cites Friedman's paper with a pinpoint; safe inside theorem headings
 \newcommand{\Fr}[1]{\cite[#1]{paper:friedman}}
+\newcommand{\AW}[1]{\cite[#1]{paper:altman.weiermann}}
 \newcommand{\fermat}[1]{\ensuremath{2^{2^#1}}}
 \newcommand{\Z}[1]{\ensuremath{\mathbf{Z}_{#1}}}
 \newcommand{\oomega}[1]{\ensuremath{\omega^{{\omega^{#1}}}}}
@@ -124,7 +125,7 @@
 \thispagestyle{empty}
 
 \title{Notes on Friedman's \emph{Long Finite Sequences}:\\ a roadmap and the lifting lemmas}
-\date{Preliminary version, December 19, 2026, 09:30 MST}
+\date{Preliminary version, December 19, 2026, 09:36 MST}
 \author{Walter A. Kehowski, PhD, Retd\\[3pt] {\normalsize in collaboration with Claude (Anthropic)}}
 
 \maketitle
@@ -151,7 +152,7 @@ Everything marked \recon{} is \emph{not} from the paper. These proofs, remarks a
 \item These notes are an independent study aid. They have not been reviewed or endorsed by H.~M.~Friedman. Any errors of transcription, and any errors in the added material, belong to the present authors.
 \item Nothing here should be cited as a proof of Friedman's results. For those, cite the paper.
 \item The computer checks mentioned in Section \ref{s:roadmap} test the \emph{statements} of the lifting lemmas on examples. They support the statements; they do not verify the reconstructed proofs.
-\item Section \ref{s:order.type} is background on order types taken from another source, named there. It is not part of Friedman's paper.
+\item Section \ref{s:order.type} is background on order types. It summarises part of a paper by Altman and Weiermann, with attribution there, and is not part of Friedman's paper.
 \end{enumerate}
 
 \paragraph{Companion note.} The new lower bound $n(3)>A_{9451}(207952)$ mentioned in Sections \ref{s:roadmap} and \ref{s:computer.explorations} is the subject of a separate short note \cite{note:kehowski}, which contains the explicit sequence and the description of how it was checked.
@@ -536,6 +537,7 @@ Proofs and remarks marked \recon{} were reconstructed in December 2026 (with Cla
 \item The proof of Theorem 2.1 and the second claim of Theorem 2.6.
 \item Lemma 4.2, which supplies the $A_{k-1}(2n-4k-2)$ cells and is the heart of the lower bound; Lemmas 4.4 and 4.5.
 \item The proofs of Section \ref{s:nthree}, and the passages marked ``(?)'' or ``[Verify]''.
+\item The last step of the lower bound in Section \ref{s:order.type}; see Remark \ref{rem:lower.open}.
 \item Every proof marked \recon{} should be compared with Friedman's.
 \end{enumerate}
 
@@ -1485,175 +1487,158 @@ The same search gave $m(4)\geq1310741$ for the related two-letter quantity, wher
 
 \section{Background: order type of the wpo of finite sequences}\label{s:order.type}
 
-This section is not part of Friedman's paper. It is background for Section \ref{s:nthree}, and it follows, in places closely, H.~Altman and A.~Weiermann, \emph{Maximum linearizations of lower sets in $\mathbf{N}^m$ with application to monomial ideals} \cite{paper:altman.weiermann} (version 3 of the arXiv preprint), where it is shown that $o(D(\mathbf{N}^m)) = \omega^{\omega^{m-1}}$, $m\geq1$. The remarks and questions interspersed are the present author's.
+This section is not part of Friedman's paper. It summarises the first two sections of Altman and Weiermann \cite{paper:altman.weiermann}, in version 5 of the arXiv preprint. The statements and the arguments are theirs; the wording here is ours, and a citation such as \AW{Lemma~2.2} refers to their numbering in that version. The material is collected as background for the ordinal assignments $g_k$ and $h_k$ of Section \ref{s:nthree}, where the ordinals $\oomega{k-1}$ also appear. No result of this section is used elsewhere in these notes.
 
-\subsection{Notes on wqo}\label{ss:notes.wqo}
+\subsection{Types of well partial orders}\label{ss:notes.wqo}
 
-\begin{definition}[Order type of a finite sequence]\label{def:order.of.sequence}
-For a sequence $a=(a_1,\dots,a_k)$ of length $k$, $a_i\in\mathbf{N}$, we define
-\begin{equation}\label{eqn:order.of.sequence}
- \ord(a) := \omega^{k-1} \cdot a_1 + \cdots + \omega^{0}\cdot a_k.
-\end{equation}
+\begin{definition}[Type; \AW{Section~1}, after De Jongh and Parikh \cite{paper:dejongh.parikh}]\label{def:type}
+Let $X$ be a well partial order. The \emph{type} $o(X)$ is the largest order type of a well-order extending the order of $X$. Equivalently, $o(X)$ is the smallest ordinal greater than $o(Y)$ for every proper lower set $Y$ of $X$.
 \end{definition}
 
-
-Question: If $a$ is a sequence of natural numbers, then \eqref{def:order.of.sequence} makes sense, with $\ord(a_i)=a_i$. But what if $a$ is a sequence of elements of $\mathbf{N}^m$, $m\geq2$? Is it just a formal sum? What is a definition of $\ord(a_i)$ if $a_i\in\mathbf{N}^m$? Here are some possibilities.
-$$
- D(\mathbf{N}^m\times \bar{k}) = \{ (a,u) | a \in D(\mathbf{N}^m), u \in \bar{k}, \text{ordered lexicographically, finite descent} \}.
-$$
-where $\bar{k}=\{1,\dots,k\}$, $k\geq1$.
-$$
- (a,u) \geq (b,v) \Leftrightarrow \text{$a > b$ or ($a=b$\hspace{0.3333em}and\hspace{0.3333em}$u\geq v$)}.
-$$
-
-$$
- \ord(a)=\max(a_{1},\dots,a_{m}), (a_{1},\dots,a_{m}) \in \mathbf{N}^m,   (?).
-$$
-
-
-
-\subsection{The order type theorem}\label{ss:order.type.theorem}
-
-\begin{definition}
-  If $X$ is a partial order, we define $I(X)$ to be the poset of lower sets in $X$ ordered under inclusion, and define $D(X)$ to consist of those elements of $I(X)$ that can be obtained as the downward closure of finitely many elements.
+\begin{definition}[\AW{Definition~1.1}]
+A \emph{lower set} of a partial order $X$ is a subset $S$ such that $s\in S$ and $t\leq s$ imply $t\in S$. We write $I(X)$ for the set of lower sets of $X$, ordered by inclusion, and $D(X)$ for the subset of those that are finitely generated, that is, downward closures of finite subsets of $X$.
 \end{definition}
 
-\begin{theorem}[Order type]\label{thm:order.type}
-  For $m\geq1$,
-\begin{align}
- o(D(\mathbf{N}^m)) = \omega^{\omega^{m-1}}.\label{thm:order.type.i}
- \intertext{Furthermore,}
-  o(D(\mathbf{N}^m\times \bar{k})) = \omega^{\omega^{m-1}k}.\label{thm:order.type.ii}
-\end{align}
+For $X=\mathbf{N}^m$, the elements of $D(\mathbf{N}^m)$ are exactly the finite lower sets.
+
+\begin{lemma}[Basic properties of the type; \AW{Proposition~2.1}, from \cite{paper:dejongh.parikh}]\label{lem:type.basics}
+Let $X$ and $Y$ be well partial orders.
+\begin{enumerate}
+\item\label{lem:type.basics.1} If $X$ embeds in $Y$, or if there is a weakly increasing surjection from $Y$ onto $X$, then $o(X)\leq o(Y)$.
+\item\label{lem:type.basics.2} $o(X\amalg Y)=o(X)\oplus o(Y)$ and $o(X\times Y)=o(X)\otimes o(Y)$, where $\oplus$ and $\otimes$ are the natural sum and product of ordinals. Consequently, if $S,T\subseteq X$ then $o(S\cup T)\leq o(S)\oplus o(T)$.
+\end{enumerate}
+\end{lemma}
+
+\subsection{The order type theorems}\label{ss:order.type.theorem}
+
+\begin{theorem}[\AW{Theorem~1.2}]\label{thm:order.type}
+For $k,m\geq1$,
+$$
+ o(D(\mathbf{N}^m\times k)) = \omega^{\omega^{m-1}k}, \qquad\text{in particular}\qquad o(D(\mathbf{N}^m)) = \omega^{\omega^{m-1}}.
+$$
 \end{theorem}
 
-The paper also proves the following interesting theorem, which we just state here.
+Here $k$ stands for $\{0,\dots,k-1\}$; we read $\mathbf{N}^m\times k$ as carrying the product order.
 
-\begin{theorem} For $m\geq1$,
-  $$
+\begin{theorem}[\AW{Theorem~1.3}]
+For $m\geq1$,
+$$
   o(I(\mathbf{N}^m))  = \omega^{\sum_{k=1}^{m}\omega^{m-k}{m \choose {k-1}}} + 1.
-  $$
+$$
 \end{theorem}
 
-\begin{definition}
-  For $X$ a partially-ordered set and $x\in X$, we define the upward closure of $x$ by
-  $$
-  U(x) = \{ y\in X | y\geq x\}.
-  $$
-\end{definition}
+Only the case $k=1$ of Theorem \ref{thm:order.type} is treated below. It has two halves.
 
-\begin{proof}[\ref{thm:order.type}]
+\subsection{The upper bound}\label{ss:alternate.proof}
 
-Upper bound: $o(D(\mathbf{N}^m)) \leq \omega^{\omega^{m-1}}$.
-
-By induction on $m$. We assume both \ref{thm:order.type.i} and \ref{thm:order.type.ii} are true for smaller values of $m$. We want to find the smallest ordinal greater than $o(D(\mathbf{N}^m \setminus U(S)))$ for any $S\in D(\mathbf{N}^m)$. Any such $S$ is contained in rectangle $\bar{k}_1 \times \cdots \times \bar{k}_m$, so we assume that $S$ is such a rectangle.
-
-So consider $T\in D(\mathbf{N}^m)$ not containing $S$. Suppose $t$ is any element of $T$. If $t_i\geq k_i$ for all $i$, then, since $T$ is a lower set, it would follow that $S\subseteq T$ (since every element of $S$ would be at most $t$). So, for any $t\in T$, there is at least one $i$ for which $t_i<k_i$. In other words,
-$$
- T \subseteq (k_1 \times \mathbf{N} \times \cdots \times \mathbf{N}) \cup \cdots \cup (\mathbf{N} \times \cdots \times \mathbf{N} \times k_m),
-$$
-and thus
-$$
- T \in D((k_1 \times \mathbf{N} \times \cdots \times \mathbf{N}) \cup \cdots \cup (\mathbf{N} \times \cdots \times \mathbf{N} \times k_m)).
-$$
-Since this holds for any such $T$, we see that
-$$
- D(\mathbf{N}^m) \setminus U(S) \subseteq D((k_1 \times \mathbf{N} \times \cdots \times \mathbf{N}) \cup \cdots \cup (\mathbf{N} \times \cdots \times \mathbf{N} \times k_m)).
-$$
-Moreover, there is an obvious inclusion from
-$$
-D((k_1 \times \mathbf{N} \times \cdots \times \mathbf{N}) \cup \cdots \cup (\mathbf{N} \times \cdots \times \mathbf{N} \times k_m))
-$$
-into 
-$$
-D((k_1 \times \mathbf{N} \times \cdots \times \mathbf{N})) \cup \cdots \cup D((\mathbf{N} \times \cdots \times \mathbf{N} \times k_m)).
-$$
-Therefore, $o(D(\mathbf{N}^m \setminus U(S)))$ is at most a finite natural product of ordinals of the form $o(D(\mathbf{N}^{m-1} \times k)))$, which by the induction hypothesis, is equal to $\omega^{\omega^{m-2}k}$. In particular, it is less than $\omega^{\omega^{m-1}}$. Therefore, $o(D(\mathbf{N}^m)) \leq \omega^{\omega^{m-1}}$.
-
-See Subsection \ref{ss:alternate.proof} for an alternate proof of this upper bound.
-
-Lower bound: $o(D(\mathbf{N}^m)) \geq \omega^{\omega^{m-1}}$.
-
-For a sequence $a=(a_1,\dots,a_k)$ of length $k$, $a_i\in\mathbf{N}$, we define
-$$
- \ord(a) := \omega^{k-1} \cdot a_1 + \cdots + \omega^{0}\cdot a_k.
-$$
-\begin{remarks}
-Recall that the ascending and descending order are distinct ordinals, but the descending order give us the order type we seek. See Cantor normal form. Is this a formal sum? See Section \ref{ss:notes.wqo}.
-\end{remarks}
-For any finite nonempty downward closed subset $F$ in $\mathbf{N}^{m}$, assume that $F$ is the downward closure of $s(F)=\{(a_1,b_1),\dots,(a_l,b_l)\}$, where $a_i$ is in $\mathbf{N}^{m-1}$, $b_i$ is in $\mathbf{N}$, and each $(a_i,b_i)$ is maximal with respect to the pointwise ordering. Let $\ord(s(F))$ be the natural sum over $1\leq i\leq l$ of the terms $\omega^{\ord(a_i)}\cdot b_i$. Let $\ord(F)=1+\ord(s(F))$. If $F$ is empty, then $\ord(F):=0$. (Note that the zero vector describes the second minimal element.) We prove by induction on the cardinality of $s(G)$ that $F\subseteq G$ implies $\ord(F)\leq\ord(G)$; the proposition then follows from this (?).
-
-So assume $\emptyset \neq F \leq G$ and assume that 
-$$
-s(F)=\{(a_{1},b_{1}),\dots,(a_{l},b_{l})\}
-$$
-and 
-$$
-s(G)=\{(c_{1},d_{1}),\dots,(c_{m},d_{m})\}.
-$$
-Let
-$$
- S_{1} = \{ (a,b)\in F | \neg (a,b) \leq (c_{1},d_{1}) \}
-$$
-and
-$$
- S_{2} = \{ (a,b)\in F | (a,b) \leq (c_{1},d_{1}) \}.
-$$
-Then $S_{1} \leq s(G)\setminus \{(c_{1},d_{1})\}$ and by induction hypothesis we may assume that $\ord(s(S_{1})) \leq \ord(s(G)\setminus \{(c_{1},d_{1})\})$, if $S_{1}$ is not nonempty. It thus suffices to show that $\ord(S_{2}) \leq \ord(\{(c_{1},d_{1})\})$. If $S_{2}$ is a singleton, the assertion follows easily. Problems might occur when $S_{2}$ is not a singleton because $\ord(\{(c_{1},d_{1})\})$ is in general not additively closed. We may assume after renumbering that 
-$$
-S_{2} = \{ (a_{1},b_{1}),\dots,(a_{n},b_{n})\}.
-$$
-
-
-\end{proof}
-
-\subsection{Alternative proof of the lower bound}\label{ss:alternate.proof}
-
-\begin{lemma}[Schnoebelen,Schmitz]
+\begin{lemma}[\AW{Lemma~2.2}, after \cite{paper:abriola}]\label{lem:dlem}
  Let $X$ be a well partial order. Then
  \begin{equation}
   o(D(X)) \leq 2^{o(X)}.
  \end{equation}
 \end{lemma}
 
-\begin{remark}
- $o(\mathbf{N}^{m})=\omega^{m}$ and $2^{\omega^{m}} = \omega^{\omega^{m-1}}$. 
-\end{remark}
+Altman and Weiermann attribute this lemma to Abriola, Halfon, Lopez, Schmitz, Schnoebelen and Vialard \cite{paper:abriola}, and include a proof for the reader's convenience, which we follow.
 
+\begin{proof}[after \cite{paper:altman.weiermann}]
+By induction on $o(X)$. If $o(X)=0$ then $X$ is empty and there is nothing to prove.
 
-\begin{proof}
-First note that if $o(X)=0$, that is, $X$ is empty, the statement is trivial. We first suppose that $o(X)$ is a limit ordinal and then a successor ordinal.
+\emph{Limit case.} Suppose $o(X)$ is a limit ordinal. Then $2^{o(X)}$ is a power of $\omega$, so it is closed under natural sums. By Definition \ref{def:type} it suffices to bound the type of every proper lower set of $D(X)$. Such a set omits some $I\in D(X)$, and is then contained in $\{J\in D(X) : J\nsupseteq I\}$. Write $I$ as the downward closure of a finite set $A$. If $J\nsupseteq I$ then $J$ misses some $a\in A$, so $J$ is a finitely generated lower set of
+$$
+ X^{\ngeq a}=\{x\in X : x\ngeq a\},
+$$
+which is a proper lower set of $X$, so that $o(X^{\ngeq a})<o(X)$. Hence, by Lemma \ref{lem:type.basics} and the induction hypothesis,
+$$
+ o\bigl(\{J : J\nsupseteq I\}\bigr) \leq \bigoplus_{a\in A} o\bigl(D(X^{\ngeq a})\bigr) \leq \bigoplus_{a\in A} 2^{o(X^{\ngeq a})} < 2^{o(X)} .
+$$
 
-Suppose that $o(X)$ is a limit ordinal. Then $2^{o(X)}$ is a power of $\omega$, i.e., additively closed. Let $I$ be a element of $D(X)$. We know that $I$ is the downward closure of a finite set; call this set $F$. We have to show that the type of $\{ J \in D(X) | J \nsupseteq I \}$ is less than $2^{o(X)}$. So assume that $J$ is an element of $D(X)$ not containing $I$. Then there is some element $x\in F$ not contained in $J$. Hence $J \in D(\{ y | y \ngeq x \})$. So $\{ J \in D(X) | J \nsupseteq I \}$ is contained in the union of the sets $D(\{ y | y \ngeq x \})$ for $x\in F$, and so its type is at most the natural sum of their types. By the inductive hypothesis, 
+\emph{Successor case.} Suppose $o(X)=\eta+1$. A theorem of De Jongh and Parikh gives a maximal element $x\in X$ with $o(X\setminus\{x\})=\eta$. Every $I\in D(X)$ either lies in $D(X\setminus\{x\})$ or contains $x$, and $J\mapsto J\cup\{x\}$ is an increasing surjection from $D(X\setminus\{x\})$ onto $\{I\in D(X) : x\in I\}$. The induction hypothesis gives $o(D(X\setminus\{x\}))\leq 2^{\eta}$, and by Lemma \ref{lem:type.basics}.\ref{lem:type.basics.1} the same bound holds for the image of the surjection. Therefore
 $$
- o(D(\{ y | y \ngeq x \})) \leq 2^{o(\{ y | y \ngeq x \})}.
+ o(D(X)) \leq 2^{\eta}\oplus 2^{\eta} = 2^{\eta+1} = 2^{o(X)},
 $$
-And of course $o(\{ y | y \ngeq x \}) < o(X)$ since the former is a proper lower set in $X$, so $o(D(\{ y | y \ngeq x \})) < 2^{o(X)}$. As $2^{o(X)}$ is additively closed, the natural sum of these types is also less than $2^{o(X)}$.
-
-Suppose that $o(X)$ is a successor; say $o(X)=\alpha+1$. Then there exists $x\in X$ such that $x$ is maximal in $X$ and $o(X\setminus\{x\})=\eta$; this $x$ exists as a corollary of [cite]. So if $I\in D(X)$, then either $I\in D(X\setminus\{x\})$ or $x\in I$. Moreover, there is a monotonic surjection 
-$$
- D(X\setminus\{x\}) \rightarrow \{ I \in D(X) | x\in I \},
-$$
-given by taking the union with $\{x\}$. So applying the inductive hypothesis (?),
-$$
- o(D(X)) = o( D(X\setminus\{x\}) \cup D(\{x\}) )\leq 2^{\eta} \oplus 2^{\eta} = 2^{\eta+1} = 2^{o(X)}.
-$$
-This equation holds since $2^{\eta}$ necessarily contains only a single power of $\omega$ in its Cantor normal form. This completes the proof.
-
+where the middle equality holds because $2^{\eta}$ has a single power of $\omega$ in its Cantor normal form.
 \end{proof}
 
+\begin{corollary}[\AW{Corollary~2.3}]\label{cor:upper}
+For $m\geq1$, $o(D(\mathbf{N}^m))\leq\omega^{\omega^{m-1}}$.
+\end{corollary}
+
+\begin{proof}
+We have $o(\mathbf{N}^m)=\omega^m$, so $o(D(\mathbf{N}^m))\leq 2^{\omega^m}=(2^{\omega})^{\omega^{m-1}}=\omega^{\omega^{m-1}}$.
+\end{proof}
+
+\begin{remark}[An earlier argument]
+Version 3 of the preprint, from which an earlier draft of these notes was taken, obtained the upper bound differently, by induction on $m$ and using both statements of Theorem \ref{thm:order.type} for smaller $m$. In outline: a finite lower set $S$ lies in a box $k_1\times\cdots\times k_m$. If a lower set $T$ does not contain the box, then every $t\in T$ has $t_i<k_i$ for some $i$, so $T$ lies in the union of the slabs $\mathbf{N}\times\cdots\times k_i\times\cdots\times\mathbf{N}$. This embeds the set of such $T$ into a finite product of posets $D(\mathbf{N}^{m-1}\times k_i)$, whose types $\omega^{\omega^{m-2}k_i}$ are known by induction and have natural product less than $\omega^{\omega^{m-1}}$.
+\end{remark}
+
+\subsection{The lower bound}
+
+\begin{theorem}[\AW{Proposition~2.4}]\label{thm:lower.type}
+For $m\geq1$, $o(D(\mathbf{N}^m))\geq\omega^{\omega^{m-1}}$.
+\end{theorem}
+
+The proof in \cite{paper:altman.weiermann} assigns an ordinal to each finite lower set.
+
+\begin{definition}[\AW{proof of Proposition~2.4}]\label{def:order.of.sequence}
+For $a=(a_1,\dots,a_{m-1})\in\mathbf{N}^{m-1}$ put
+\begin{equation}\label{eqn:order.of.sequence}
+ \ord(a) := \omega^{m-2} \cdot a_1 + \cdots + \omega^{0}\cdot a_{m-1} \;<\; \omega^{m-1}.
+\end{equation}
+Write the points of $\mathbf{N}^m$ as $(a,b)$ with $a\in\mathbf{N}^{m-1}$ and $b\in\mathbf{N}$. For a nonempty finite lower set $F$ of $\mathbf{N}^m$ let $s(F)$ be its set of maximal elements, a finite antichain whose downward closure is $F$, and put
+$$
+ \ord(F) := 1 + \bigoplus_{(a,b)\in s(F)} \omega^{\ord(a)}\cdot b , \qquad \ord(\emptyset):=0 .
+$$
+\end{definition}
+
+\begin{remark}[On the question raised in an earlier draft \recon]
+An earlier draft of these notes asked what $\ord(a_i)$ should mean when $a_i\in\mathbf{N}^m$, and whether \eqref{eqn:order.of.sequence} is a formal sum. With the definition as it stands in version 5 the question does not arise. The function $\ord$ on vectors is applied only to the first $m-1$ coordinates $a\in\mathbf{N}^{m-1}$, and \eqref{eqn:order.of.sequence} is an ordinary ordinal in Cantor normal form: the coordinates are listed with the most significant first, so that $\ord$ is strictly increasing for the lexicographic order. The last coordinate $b$ enters as a coefficient, and the sum defining $\ord(F)$ is a natural sum. For $m=2$ a finite lower set is a staircase, $\ord(a)=a$, and $\ord(F)=1+\bigoplus_i\omega^{a_i}\cdot b_i$ over the corners $(a_i,b_i)$ of the staircase.
+\end{remark}
+
+\begin{lemma}[Monotonicity; \AW{proof of Proposition~2.4}]\label{lem:ord.monotone}
+If $F\subseteq G$ are finite lower sets of $\mathbf{N}^m$, then $\ord(F)\leq\ord(G)$.
+\end{lemma}
+
+\begin{proof}[after \cite{paper:altman.weiermann}]
+Write $\sigma(S)=\bigoplus_{(a,b)\in S}\omega^{\ord(a)}\cdot b$ for a finite set $S$ of points, so that $\ord(F)=1+\sigma(s(F))$. We may assume $F\neq\emptyset$. The proof is by induction on the number of elements of $s(G)$. Let $s(G)=\{(c_1,d_1),\dots,(c_l,d_l)\}$, and split $s(F)$ into
+$$
+ S_1=\{(a,b)\in s(F) : (a,b)\leq(c_1,d_1)\}, \qquad S_2=s(F)\setminus S_1 .
+$$
+Since $F\subseteq G$, every element of $S_2$ lies below some $(c_i,d_i)$ with $i\geq2$. So the downward closure of $S_2$ is contained in the downward closure of $s(G)\setminus\{(c_1,d_1)\}$, and the induction hypothesis, after cancelling the $1$ on the left, gives $\sigma(S_2)\leq\sigma(s(G)\setminus\{(c_1,d_1)\})$ (this is trivial if $S_2$ is empty). Since natural sums are monotone, it suffices to show
+$$
+ \sigma(S_1)\leq\omega^{\ord(c_1)}\cdot d_1 .
+$$
+Every $(a,b)\in S_1$ has $a\leq c_1$ coordinatewise and $b\leq d_1$. Because $s(F)$ is an antichain, at most one element of $S_1$ has first part equal to $c_1$.
+
+If $(c_1,d_1)$ itself belongs to $S_1$, then every other element of $S_1$ would lie below it, which is impossible in an antichain; so $S_1=\{(c_1,d_1)\}$ and equality holds.
+
+Otherwise let $b^{*}<d_1$ be the last coordinate of the element of $S_1$ with first part $c_1$, or $b^{*}=0$ if there is none. Every other element $(a,b)$ of $S_1$ has $a\leq c_1$ and $a\neq c_1$, so $a$ is lexicographically smaller than $c_1$ and $\ord(a)<\ord(c_1)$; hence $\omega^{\ord(a)}\cdot b<\omega^{\ord(c_1)}$. A natural sum of finitely many ordinals below $\omega^{\ord(c_1)}$ is again below $\omega^{\ord(c_1)}$. Therefore
+$$
+ \sigma(S_1) < \omega^{\ord(c_1)}\cdot b^{*}+\omega^{\ord(c_1)} = \omega^{\ord(c_1)}\cdot(b^{*}+1)\leq\omega^{\ord(c_1)}\cdot d_1 .
+$$
+This completes the induction.
+\end{proof}
+
+\begin{remark}[How Theorem \ref{thm:lower.type} follows \recon]\label{rem:lower.open}
+In \cite{paper:altman.weiermann} the proposition is said to follow from Lemma \ref{lem:ord.monotone}; an earlier draft of these notes marked that step with a question mark, and it is still not written out here. One way to read it: order the finite lower sets by the value of $\ord$, breaking ties by any linear extension of inclusion. By Lemma \ref{lem:ord.monotone} this is a well-order extending inclusion, so $o(D(\mathbf{N}^m))$ is at least the order type of the set of values of $\ord$. It remains to see that this set of values has order type $\omega^{\omega^{m-1}}$. That needs an argument, because not every ordinal below $\omega^{\omega^{m-1}}$ is a value: for $m=2$ the corners of a staircase have last coordinates that increase as the first coordinates decrease, so for instance $\omega\cdot2+1$ is not attained.
+\end{remark}
+
+The remaining cases, $k\geq2$ in Theorem \ref{thm:order.type} and the type of $I(\mathbf{N}^m)$, are not treated in these notes; see \cite{paper:altman.weiermann}.
 
 \section*{Statement on the use of AI}
 \addcontentsline{toc}{section}{Statement on the use of AI}
 
-The transcription of Friedman's definitions and statements, and the proofs that carry no mark, were entered by W.~A.~K. working from the published paper. In December 2026 the roadmap (Section \ref{s:roadmap}) and its figure, all material marked \recon{}, the program \texttt{junction\_check.py}, and a pass correcting misprints were produced by Claude (Anthropic; model Claude Fable~5.2) at his direction. As stated above, the material marked \recon{} has not yet been checked line by line by W.~A.~K. or compared with Friedman's proofs.
+The transcription of Friedman's definitions and statements, and the proofs that carry no mark, were entered by W.~A.~K. working from the published paper. In December 2026 the roadmap (Section \ref{s:roadmap}) and its figure, all material marked \recon{}, the program \texttt{junction\_check.py}, the summary of \cite{paper:altman.weiermann} in Section \ref{s:order.type}, and a pass correcting misprints were produced by Claude (Anthropic; model Claude Fable~5.2) at his direction. As stated above, the material marked \recon{} has not yet been checked line by line by W.~A.~K. or compared with Friedman's proofs.
 
 \begin{thebibliography}{99}
 \raggedright
 
 \bibitem{paper:friedman} H.~M.~Friedman, \emph{Long finite sequences}, J. Combin. Theory Ser.~A \textbf{95} (2001), 102--144.
 
-\bibitem{paper:altman.weiermann} H.~Altman and A.~Weiermann, \emph{Maximum linearizations of lower sets in $\mathbb{N}^m$ with application to monomial ideals}, arXiv:1909.06719. \url{https://arxiv.org/abs/1909.06719}
+\bibitem{paper:altman.weiermann} H.~Altman and A.~Weiermann, \emph{Maximum linearizations of lower sets in $\mathbb{N}^m$ with application to monomial ideals}, arXiv:1909.06719, version 5 (2025). \url{https://arxiv.org/abs/1909.06719}
+
+\bibitem{paper:abriola} S.~Abriola, S.~Halfon, A.~Lopez, S.~Schmitz, P.~Schnoebelen and I.~Vialard, \emph{Measuring well quasi-ordered finitary powersets}, arXiv:2312.14587. \url{https://arxiv.org/abs/2312.14587}
+
+\bibitem{paper:dejongh.parikh} D.~H.~J.~de Jongh and R.~Parikh, \emph{Well-partial orderings and hierarchies}, Indag.\ Math.\ \textbf{39} (1977), 195--206.
 
 \bibitem{note:kehowski} W.~A.~Kehowski, in collaboration with Claude (Anthropic), \emph{Longer special sequences and an improved lower bound for Friedman's $n(3)$}, 2026. Code and data: \url{https://github.com/LaTeX1729/friedman-long-sequences}
 
