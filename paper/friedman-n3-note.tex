@@ -1,0 +1,318 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+% Fonts: Fourier (Utopia) where it is installed, otherwise Latin Modern.
+\IfFileExists{fourier.sty}{\usepackage{fourier}}{\usepackage{lmodern}}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\sub}{\sqsubseteq}
+\newcommand{\seqbox}[1]{\begin{quote}\raggedright\small #1\end{quote}}
+\input{fragments}
+
+\title{Longer special sequences and an improved lower bound\\ for Friedman's \texorpdfstring{$n(3)$}{n(3)}}
+\author{Walter A. Kehowski, PhD, Retd\\[3pt] {\normalsize in collaboration with Claude (Anthropic)}}
+\date{December 19, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Friedman's number $n(3)$ is the length of the longest sequence over three letters in which no block
+$x_i,\dots,x_{2i}$ is a subsequence of a later block $x_j,\dots,x_{2j}$. Friedman's lower bound
+$n(3) > A_{7198}(158386)$ rests on a ``special'' sequence of length at least $187196$ reported by
+R.~Dougherty in 1998. We exhibit an explicit special sequence of length $245772$, found by computer
+search and checked by independent programs. By Friedman's Lemma~4.3 this gives
+$n(3) > A_{9451}(207952)$. We also exhibit a binary sequence showing $m(4) \ge 1310741$ for the
+related two-letter quantity, improving the bounds $187205$ (Dougherty) and $376843$ (Dobbelaere).
+All sequences have short run-length descriptions, which are given in full.
+\end{abstract}
+
+\noindent{\small\textbf{MSC 2020:} 05D10 (primary); 03D20, 68R15 (secondary).\\
+\textbf{Keywords:} long finite sequences, block subsequence theorem, Ackermann hierarchy, computer search.}
+
+\section{Introduction}
+
+For a finite sequence $x = x_1,\dots,x_p$ write $B_i = x_i,x_{i+1},\dots,x_{2i}$ for $1 \le i \le p/2$,
+and write $u \sub v$ when $u$ is a subsequence of $v$ (not necessarily consecutive).
+
+\begin{definition}
+Let $n_0 \ge 1$. The sequence $x_1,\dots,x_p$ has \emph{property $*$ from index $n_0$} if there are no
+$n_0 \le i < j \le p/2$ with $B_i \sub B_j$. For $n_0 = 1$ we just say \emph{property $*$}.
+\end{definition}
+
+Friedman \cite{Fr} proved that for each $k$ there is a longest sequence over $k$ letters with property
+$*$; its length is $n(k)$. He showed $n(1)=3$, $n(2)=11$, and that $n(3)$ is far beyond ordinary
+notation. Let $M_k(n_0)$ be the longest length of a sequence over $k$ letters with property $*$ from
+index $n_0$, and $m(n_0) = M_2(n_0)$. The terms $x_1,\dots,x_{n_0-1}$ lie in no block and are free.
+
+Lower bounds in \cite{Fr} are stated with the hierarchy $A_1(n) = 2n$ and
+$A_{k+1}(n) = A_k^{\,n}(1)$, the $n$-fold iterate of $A_k$ applied to $1$. Thus $A_2(n)=2^n$ and
+$A_3(n)$ is a tower of $n$ twos.
+
+\begin{definition}[Friedman \cite{Fr}, Section 4]\label{def:special}
+A sequence $a$ over $\{1,2,3\}$ is \emph{special} if
+\begin{enumerate}
+\item[(i)] $a$ has property $*$;
+\item[(ii)] $a = u\,1\,3^{n-1}$ for some $n \ge 1$, and $a$ has length $2n-2$;
+\item[(iii)] for every $1 \le i \le n-1$, the block $a_i,\dots,a_{2i}$ contains at least one $1$.
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}[Friedman \cite{Fr}, Lemma 4.3]\label{lem:fr}
+Let $k \ge 3$. If there is a special sequence of length at least $26k+8$, then
+$n(3) > A_{k-1}(22k+8)$.
+\end{lemma}
+
+Friedman constructed a special sequence of length $216$ by hand, giving $n(3) > A_7(184)$. He then
+reports computations of R.~Dougherty: $m(1)=11$, $m(2)=31$, $m(3)=199$, $m(4)\ge 187205$, and a special
+sequence of length at least $187196$. With $k=7199$ in Lemma~\ref{lem:fr} this is the bound
+$n(3) > A_{7198}(158386)$ of \cite[Theorem~6.8 of the preprint]{Fr}, see also \cite{FOM}. As far as we
+know, Dougherty's sequences of length $187205$ and $187196$ were not published. For $m(4)$, the entry
+\cite{OEIS} records the later bound $m(4)\ge 376843$ due to B.~Dobbelaere (2024), again without the
+sequence. We found no later improvement of the bound for $n(3)$ or of the length of special sequences;
+\cite{VCJ}, from 2023, uses $A_{7198}(158386)$ as the current bound.
+
+\begin{theorem}\label{thm:special}
+The sequence $a$ of Section~\ref{sec:special} is a special sequence of length $245772$.
+\end{theorem}
+
+\begin{corollary}\label{cor:n3}
+$n(3) > A_{9451}(207952)$.
+\end{corollary}
+
+\begin{proof}
+Apply Lemma~\ref{lem:fr} with $k = 9452$: $26k+8 = 245760 \le 245772$ and $22k+8 = 207952$.
+\end{proof}
+
+\begin{theorem}\label{thm:m4}
+$m(4) \ge 1310741$.
+\end{theorem}
+
+Theorems~\ref{thm:special} and~\ref{thm:m4} are statements about explicit finite objects and were
+established by computer; Section~\ref{sec:verify} describes the checks. Corollary~\ref{cor:n3}
+depends in addition on Lemma~\ref{lem:fr}, which we use as stated in \cite{Fr} and have not
+re-proved. In \cite{Fr} it is an immediate consequence of Lemmas~4.1 and~4.2 there: a special
+sequence $u\,1\,3^{n-1}$ with $n \ge 13k+5$ is extended by a $2$ and then by a suitable sequence over
+$\{2,3\}$ of length exceeding $A_{k-1}(2n-4k-2)$, and the result has property $*$. The substance is in
+those two lemmas and in the Main Lemma of \cite[Section~3]{Fr}.
+
+\begin{remark}
+As we read it, the proof of Lemma~4.3 in \cite{Fr} yields $n(3) > A_{k-1}(2n-4k-2)$ whenever the special sequence has
+length $2n-2$ with $n \ge 13k+5$. For our sequence $n = 122887$ and $k = 9452$, which would give the
+slightly larger argument $207964$. We state the corollary in the form of the lemma.
+\end{remark}
+
+\section{The special sequence}\label{sec:special}
+
+We write sequences in run-length form: $3^{22}$ means twenty-two consecutive $3$s. The special
+sequence $a$ has $\seqSruns$ runs, length $245772 = 2n-2$ with $n = 122887$, and is
+\seqbox{\seqS}
+The $1$ required by Definition~\ref{def:special}(ii) is $a_{122886}$, the last $1$ above, and it is
+followed by $3^{122886} = 3^{n-1}$. The letter $2$ occurs only at positions $2$ and $3$.
+
+After the start \specialstart{} the sequence consists of thirteen \emph{stages}: a short separator
+word followed by a long run of $3$s, each run roughly twice the previous one.
+
+\begin{center}
+\begin{tabular}{rlr@{\qquad\qquad}rlr}
+\toprule
+stage & separator & run of $3$s & stage & separator & run of $3$s\\
+\midrule
+1 & $1\,3^{6}\,1$ & 22 & 8 & $1^{2}\,3\,1$ & 3836\\
+2 & $1^{2}\,3^{4}\,1$ & 53 & 9 & $1\,3^{2}\,1$ & 7676\\
+3 & $1\,3^{5}\,1$ & 113 & 10 & $1\,3\,1$ & 15357\\
+4 & $1^{2}\,3^{3}\,1$ & 234 & 11 & $1^{5}$ & 30719\\
+5 & $1\,3^{4}\,1$ & 474 & 12 & $1^{2}$ & 61442\\
+6 & $1^{2}\,3^{2}\,1$ & 955 & 13 & $1$ & 122886\\
+7 & $1\,3^{3}\,1$ & 1915 & & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+No separator is a subsequence of a later one, and each separator buys one doubling of the length;
+this is the mechanism behind the size of the sequence.
+
+The SHA-256 digest of $a$, written as $245772$ ASCII digits with no separators or newline, is
+\begin{center}\small\seqShash\end{center}
+
+\section{Binary sequences and \texorpdfstring{$m(4)$}{m(4)}}\label{sec:m4}
+
+The following binary sequence $y$ of length $1310741$ has property $*$ from index $4$, which proves
+Theorem~\ref{thm:m4}:
+\seqbox{\seqA}
+After the start \recordstart{} it has fourteen stages with separators $1^{14},1^{13},\dots,1^{1}$ and
+runs of $0$s of lengths
+$5$, $27$, $68$, $149$, $310$, $631$, $1272$, $2553$, $5114$, $10235$, $20476$, $40957$, $81918$,
+$163840$, followed by the ending \recordtail. Its SHA-256 digest (as ASCII digits) is
+\begin{center}\small\seqAhash\end{center}
+
+The special sequence of Section~\ref{sec:special} comes from a different binary sequence $z$, of
+length $245779$, with property $*$ from index $4$:
+\seqbox{\seqC}
+
+\begin{proposition}\label{prop:convert}
+Let $z$ be a sequence over two letters $s,\ell$ with property $*$ from index $4$, and let $m \ge 4$
+with $2m \le \operatorname{len}(z)$. Suppose $z_4 = s$, $z_m = s$, $z_{m+1} = \dots = z_{2m} = \ell$, and
+every block $z_i,\dots,z_{2i}$ with $4 \le i \le m$ contains $s$. Put $f(s)=1$, $f(\ell)=3$. Then
+\[
+  a \;=\; 1\;2\;2\;f(z_4)\,f(z_5)\cdots f(z_{2m})
+\]
+is a special sequence with $n = m+1$, of length $2m$.
+\end{proposition}
+
+\begin{proof}
+Conditions (ii) and (iii) hold by hypothesis for $i \ge 4$, and $B_1 = 1\,2$, $B_2 = 2\,2\,1$,
+$B_3 = 2\,1\,a_5\,a_6$ each contain a $1$. For property $*$, blocks $B_i$ with $i \ge 4$ lie in
+positions $\ge 4$, where $a$ is the letter-by-letter image of $z$ under the injective map $f$; so
+$B_i \sub B_j$ in $a$ would give the same relation in $z$, which is excluded for $4 \le i < j$.
+The blocks $B_1,B_2,B_3$ contain the letter $2$ and the blocks $B_j$, $j \ge 4$, do not, so the former
+are not subsequences of the latter. Finally $1\,2 \not\sub 2\,2\,1$ and $1\,2 \not\sub 2\,1\,a_5a_6$
+because no $2$ follows a $1$, and $2\,2\,1 \not\sub 2\,1\,a_5a_6$ because the latter has a single $2$
+(here $a_5,a_6 \in \{1,3\}$).
+\end{proof}
+
+The sequence $a$ is obtained from $z$ in this way with $s = 0$, $\ell = 1$, $m = 122886$.
+Proposition~\ref{prop:convert} explains where $a$ comes from but is not needed for
+Theorem~\ref{thm:special}, since $a$ was checked directly against Definition~\ref{def:special}.
+
+The record sequence $y$ does not convert: its long runs use the letter $y_4 = 0$, so the hypothesis
+$z_4 = s$ fails, and a search restricted to sequences satisfying the hypotheses of
+Proposition~\ref{prop:convert} has so far not produced anything longer than $z$
+(Section~\ref{sec:search}). This is why our bound for special sequences is smaller than our bound
+for $m(4)$.
+
+\section{How the sequences were found}\label{sec:search}
+
+The search is heuristic. Its output is a sequence, and the theorems rest only on checking that
+sequence; nothing below is needed for their correctness.
+
+\subsection*{A fast test for a new block}
+Extending a sequence by two letters creates one new block $B_j$, which must be compared with all
+earlier blocks. Fix $j$ and for $i < j$ let
+\[
+  E(i) \;=\; \max\{\, e \ge i-1 \;:\; x_i,\dots,x_e \sub B_j \,\}.
+\]
+Then $B_i \sub B_j$ if and only if $E(i) \ge 2i$.
+
+\begin{lemma}\label{lem:jump}
+If $E(i) = e < 2i$, then $B_{i'} \not\sub B_j$ for every $i'$ with $e/2 < i' < i$.
+\end{lemma}
+
+\begin{proof}
+Let $i' < i$ and suppose $B_{i'} \sub B_j$, so $E(i') \ge 2i'$. If $E(i') \ge i$, then
+$x_i,\dots,x_{E(i')}$ is a suffix of $x_{i'},\dots,x_{E(i')}$ and hence a subsequence of $B_j$, so
+$E(i') \le E(i) = e$. If $E(i') < i$, then $E(i') \le i-1 \le e$. Either way $2i' \le e$.
+\end{proof}
+
+So one scans $i = j-1$ downward, and after computing $E(i) = e$ jumps to $\min(i-1,\lfloor e/2\rfloor)$.
+With the sequence stored as runs and with prefix counts of each letter, $E(i)$ costs time proportional
+to the number of runs matched. In practice a new block is tested in a few dozen steps instead of $j$,
+which makes sequences of length $10^6$ cheap to extend.
+
+\subsection*{Stage search}
+Exhaustive depth-first search reproduces $m(1)=11$, $m(2)=31$, $m(3)=199$ with $4$, $16$ and $32$
+longest sequences, in agreement with Dougherty's results quoted in \cite{Fr,FOM}, but it is hopeless
+for $m(4)$. The long sequences it does find suggest the shape
+\[
+  \text{start}\;\; c^{\,r_1}\, S_1\; c^{\,r_2}\, S_2\; c^{\,r_3}\, S_3 \cdots , \qquad r_{t+1} \approx 2r_t ,
+\]
+with short separators $S_t$ that begin and end with the other letter. The program therefore works in
+two phases. While the sequence is shorter than a threshold (20 to 25 letters) every valid run length
+is tried. After that, a long run is given length $R - \delta$, where $R$ is the largest valid
+extension and $0 \le \delta \le D$; a separator of length at most $\Lambda$ is accepted only if the
+following run can reach $1.5$ times the previous one; for each separator the smallest $\delta$ is
+used; and children are tried longest separator first, with a node budget for each start. At every
+node a small general search looks for a good ending. Typical parameters were $D \in [24,40]$ and
+$\Lambda \in [10,16]$. The sequences $z$ and $y$ were found within minutes on two processor cores.
+
+The restricted search for sequences satisfying Proposition~\ref{prop:convert} ran to completion for
+starts of up to 20 letters with $\Lambda = 16$, $D = 40$ and a budget of 300 stage nodes per start,
+and found nothing longer than $z$. Longer starts, of up to 25 letters, were sampled for about 80
+minutes of processor time, also without improvement. The unrestricted searches were
+stopped by time limits while still improving, so $1310741$ should not be read as an estimate of $m(4)$.
+
+\section{Verification}\label{sec:verify}
+
+Each stored sequence was checked after the fact by the following programs. Programs 1 and 3 share
+no code with the search program; program 2 uses the same block test as the search.
+
+\begin{enumerate}
+\item \emph{Brute force in C.} Every pair $i<j$ is tested with a run-by-run greedy subsequence
+test. This was run on $a$ (three letters, from index $1$) and on $y$, $z$ and a third binary
+sequence of length $393219$ (from index $4$). The run on $y$ takes about 18 minutes.
+\item \emph{The fast test of Lemma~\ref{lem:jump} in C}, on the binary sequences.
+\item \emph{A stand-alone Python/numpy program} written separately from the definition, again
+testing every pair $i<j$. It also checks conditions (ii) and (iii) of
+Definition~\ref{def:special} for $a$. It was run on $a$, on $z$ and on the sequence of length
+$393219$. It was not run on $y$, where it would need well over an hour; $y$ rests on programs 1 and 2.
+\end{enumerate}
+
+All three programs were compared with a direct transcription of the definition (enumerate all
+$i<j$, test $B_i \sub B_j$ letter by letter) on random sequences over two and three letters, some
+valid and some not: $20000$ sequences of length up to $36$ for the Python program and $3000$ of
+length up to $60$ for the C programs, with no disagreement. The exhaustive searches built on programs
+1 and 2 visit identical numbers of nodes for $m(1)$, $m(2)$, $m(3)$.
+
+As a check on our reading of Definition~\ref{def:special}, Friedman's own special sequence of
+length $216$ \cite[Lemma~4.6]{Fr},
+\[
+ 1\;2^{2}\;1\;3\;1^{7}\;3^{2}\;1\;3\;1\;3^{8}\;1\;3^{5}\;1\;3^{20}\;1^{2}\;3^{53}\;1\;3^{108},
+\]
+is accepted as special by programs 1 and 3 and by a third, pure-Python checker.
+
+A reader who prefers not to trust any of this needs only the run-length strings printed above: the
+special sequence has $\seqSruns$ runs, and a direct implementation of
+Definition~\ref{def:special} that works on runs is a short exercise.
+
+Code, data and this note are in the repository\\ \url{https://github.com/LaTeX1729/friedman-long-sequences}.
+
+\section{Remarks and questions}
+
+\begin{enumerate}
+\item What is $m(4)$? The structure of $y$ suggests that sequences with a longer initial chain
+$1^{k},1^{k-1},\dots$ should be looked for; each extra separator doubles the length.
+\item Friedman reports Dougherty's claim that the longest special sequence has length at most
+$m(4)$ \cite{Fr,FOM}. Is there a special sequence close to the length of $y$? Equivalently, can the
+chain structure of $y$ be realised with $z_4$ equal to the separator letter, or is there a
+conversion other than Proposition~\ref{prop:convert}?
+\item The sequences are regular enough that property $*$ might be provable by hand for a
+parametrised family, which would replace the computer check by a proof.
+\end{enumerate}
+
+\section*{Statement on the use of AI}
+This work was carried out in collaboration with Claude (Anthropic; model Claude Fable~5.2) in
+November and December 2026. W.~A.~K. posed the problem, directed the work and reviewed the results.
+The search and verification programs, the computations, the literature search and the first draft of
+this text were produced by Claude at his direction. The statements of Friedman's definition and
+Lemma~4.3 were checked against the text of the preprint of \cite{Fr} and against W.~A.~K.'s own
+line-by-line notes on the published paper; the proof of that lemma was not audited.
+
+\begin{thebibliography}{9}
+\bibitem{Fr} H.~M.~Friedman, \emph{Long finite sequences}, J. Combin. Theory Ser.~A \textbf{95}
+(2001), 102--144. Preprint:
+\url{https://bpb-us-w2.wpmucdn.com/u.osu.edu/dist/1/1952/files/2014/01/LongFinSeq98-2f0wmq3.pdf}
+
+\bibitem{FOM} H.~M.~Friedman, \emph{21: Long Sequences/Update}, posting to the FOM mailing list,
+October 13, 1998. \url{https://cs.nyu.edu/pipermail/fom/1998-October/002339.html}
+
+\bibitem{OEIS} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, entry
+A093382, with a comment by B.~Dobbelaere dated May 25, 2024. \url{https://oeis.org/A093382}
+
+\bibitem{VCJ} M.~Vielhaber, M.~del P.~Canales Chac\'on and S.~Jara Ceballos, \emph{Friedman's ``Long
+finite sequences'': the end of the Busy Beaver contest}, 2023. \url{https://arxiv.org/abs/2303.02855}
+\end{thebibliography}
+
+\end{document}

@@ -1,3 +1,4 @@
 bin/
 tmp012.txt
 *best*.txt
+__pycache__/

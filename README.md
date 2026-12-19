@@ -1,5 +1,7 @@
 # Long finite sequences: computer search for Friedman's m(4) and n(3) bounds
 
+A short write-up is in `paper/` (`friedman-n3-note.pdf`, with LaTeX source).
+
 Code and data for constructing long sequences with Friedman's property \* from
 H. Friedman, *Long Finite Sequences*, J. Combin. Theory Ser. A 95 (2001), and for turning
 them into "special" sequences, which give lower bounds for n(3).
@@ -8,7 +10,7 @@ them into "special" sequences, which give lower bounds for n(3).
 
 | Quantity | Previously reported | This repository | File |
 |---|---|---|---|
-| m(4) = M_2(4) | ≥ 187205 (Dougherty, 1998, sequence not published) | **≥ 1310741** | `data/m4_1310741.txt` |
+| m(4) = M_2(4) | ≥ 187205 (Dougherty, 1998); ≥ 376843 (Dobbelaere, 2024, OEIS A093382); sequences not published | **≥ 1310741** | `data/m4_1310741.txt` |
 | Longest special sequence L | ≥ 187196 (Dougherty, 1998, sequence not published) | **≥ 245772** | `data/special_245772.txt` |
 | n(3) | > A_7198(158386) (Friedman, Theorem 6.8) | **> A_9451(207952)** | via Lemma 4.3 with k = 9452 |
 
@@ -21,11 +23,12 @@ really are, and the searches that produced the m(4) bound had not finished when 
 ### What the n(3) bound depends on
 
 * The explicit special sequence in `data/special_245772.txt` (checked, see below).
-* Friedman's Lemma 4.3, used as stated: for k ≥ 2, a special sequence of length ≥ 26k+8 gives
+* Friedman's Lemma 4.3, used as stated: for k ≥ 3, a special sequence of length ≥ 26k+8 gives
   n(3) > A_{k-1}(22k+8). Here 26·9452 + 8 = 245760 ≤ 245772 and 22·9452 + 8 = 207952.
   A is Friedman's hierarchy: A_1(n) = 2n, A_{k+1}(n) = A_k applied n times to 1.
 
-The lemma itself is not re-proved or formalised here.
+The lemma itself is not re-proved or formalised here. Its proof gives the slightly sharper
+A_{k-1}(2n-4k-2) for a special sequence of length 2n-2 with n ≥ 13k+5; here that is A_9451(207964).
 
 ## Definitions
 
@@ -87,7 +90,12 @@ letter by letter as it was built, and the stored ones were re-checked independen
   test (about 18 minutes for the longest file). Both accept all three m(4) files.
 * Special sequence: form and the "every block has a 1" clause in Python, property \* from
   index 1 by the brute-force checker over three letters (`scripts/to_special.py`).
+* `scripts/verify_independent.py`: stand-alone Python/numpy checker written from the definition; tests
+  every pair i < j and, for the special sequence, the form and the "every block has a 1" clause.
+  `--selftest` compares it with a literal transcription of the definition on 20000 random sequences.
 * `scripts/verify_special.py` is a pure-Python checker, practical only for short sequences.
+* `data/special_216_friedman.txt` is Friedman's hand-built special sequence (his Lemma 4.6). All
+  checkers accept it, which confirms that they implement his definition.
 * The fast and brute-force searches give identical node counts on m(1), m(2), m(3).
 
 ## Reproducing
@@ -108,6 +116,9 @@ Timings are for two cores of an ordinary cloud machine; results depend on the ti
 Other programs: `rle` (restricted run-length search), `sweep` (ranks choices of the first
 runs), `special` (direct three-letter search for special sequences).
 
+`scripts/junction_check.py` is separate from the search: it tests the lifting lemmas of Friedman's
+Section 3 on random strong sequences, by brute force.
+
 ## Open ends
 
 * m(4) is probably larger than 1310741: the runs were stopped by a time limit.
@@ -119,5 +130,6 @@ runs), `special` (direct three-letter search for special sequences).
 
 * H. Friedman, *Long Finite Sequences*, J. Combin. Theory Ser. A 95 (2001) 102–144.
   Preprint: https://bpb-us-w2.wpmucdn.com/u.osu.edu/dist/1/1952/files/2014/01/LongFinSeq98-2f0wmq3.pdf
+* OEIS A093382, https://oeis.org/A093382 (comment by B. Dobbelaere, May 25 2024: a(4) ≥ 376843).
 * H. Friedman, FOM posting "21: Long Sequences/Update", October 1998 (reports Dougherty's results).
   https://cs.nyu.edu/pipermail/fom/1998-October/002339.html
