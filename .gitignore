@@ -2,3 +2,10 @@ bin/
 tmp012.txt
 *best*.txt
 __pycache__/
+*.thm
+*.aux
+*.log
+*.toc
+*.out
+*.fls
+*.fdb_latexmk
