@@ -5,10 +5,19 @@
 % standard AMS-LaTeX
 \usepackage{amsmath}
 \usepackage{mathtools}
-% Fonts: Fourier (Utopia) where it is installed, otherwise Latin Modern.
-\usepackage[T1]{fontenc}
 \usepackage{amssymb}
-\IfFileExists{fourier.sty}{\usepackage{fourier}}{\usepackage{lmodern}}
+% Fonts. Compile with LuaLaTeX (or XeLaTeX) for New Computer Modern, Book weight.
+% With pdfLaTeX, or where the NewCM fonts are not installed, the fonts are Latin Modern.
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+  \IfFontExistsTF{NewCM10-Book.otf}
+    {\usepackage[default]{fontsetup}}% NewCM Book for text, sans, mono and mathematics
+    {\usepackage{unicode-math}}%      Latin Modern OpenType
+\fi
 %% BEGIN NTHEOREM
 \usepackage[thmmarks,amsmath]{ntheorem}
 %% THEOREM
@@ -72,6 +81,7 @@
 \usepackage{parskip}
 \vfuzz2pt % Don't report over-full v-boxes if over-edge is small
 \hfuzz2pt % Don't report over-full h-boxes if over-edge is small
+\emergencystretch=2em % lets math-heavy paragraphs break without sticking out, whatever the font
 % ----------------------------------------------------------------
 %%% Everything below Local Customization
 % ----------------------------------------------------------------
@@ -125,7 +135,7 @@
 \thispagestyle{empty}
 
 \title{Notes on Friedman's \emph{Long Finite Sequences}:\\ a roadmap and the lifting lemmas}
-\date{Preliminary version, December 19, 2026, 09:45 MST}
+\date{Preliminary version, December 19, 2026, 09:49 MST}
 \author{Walter A. Kehowski, PhD, Retd\\[3pt] {\normalsize in collaboration with Claude (Anthropic)}}
 
 \maketitle

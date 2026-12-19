@@ -1,9 +1,17 @@
 \documentclass[11pt]{article}
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
 \usepackage{amsmath,amssymb,amsthm}
-% Fonts: Fourier (Utopia) where it is installed, otherwise Latin Modern.
-\IfFileExists{fourier.sty}{\usepackage{fourier}}{\usepackage{lmodern}}
+% Fonts. Compile with LuaLaTeX (or XeLaTeX) for New Computer Modern, Book weight.
+% With pdfLaTeX, or where the NewCM fonts are not installed, the fonts are Latin Modern.
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+  \IfFontExistsTF{NewCM10-Book.otf}
+    {\usepackage[default]{fontsetup}}% NewCM Book for text, sans, mono and mathematics
+    {\usepackage{unicode-math}}%      Latin Modern OpenType
+\fi
 \usepackage{booktabs}
 \usepackage{microtype}
 \usepackage[margin=1.15in]{geometry}
@@ -24,7 +32,7 @@
 
 \title{Longer special sequences and an improved lower bound\\ for Friedman's \texorpdfstring{$n(3)$}{n(3)}}
 \author{Walter A. Kehowski, PhD, Retd\\[3pt] {\normalsize in collaboration with Claude (Anthropic)}}
-\date{December 19, 2026}
+\date{December 19, 2026, 09:49 MST}
 
 \begin{document}
 \maketitle

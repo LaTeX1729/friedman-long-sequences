@@ -1,6 +1,8 @@
 # Long finite sequences: computer search for Friedman's m(4) and n(3) bounds
 
 A short write-up is in `paper/` (`friedman-n3-note.pdf`, with LaTeX source).
+Both documents are meant to be compiled with LuaLaTeX, which sets them in New Computer Modern
+(Book weight) when those fonts are installed; pdfLaTeX also works and gives Latin Modern.
 
 Study notes on Friedman's paper are in `notes/` (`friedman-large-integers.pdf`, with LaTeX source):
 a roadmap of his construction and reconstructed proofs of the lifting lemmas of his Section 3.
