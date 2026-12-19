@@ -23,7 +23,7 @@ really are, and the searches that produced the m(4) bound had not finished when 
 ### What the n(3) bound depends on
 
 * The explicit special sequence in `data/special_245772.txt` (checked, see below).
-* Friedman's Lemma 4.3, used as stated: for k ≥ 2, a special sequence of length ≥ 26k+8 gives
+* Friedman's Lemma 4.3, used as stated: for k ≥ 3, a special sequence of length ≥ 26k+8 gives
   n(3) > A_{k-1}(22k+8). Here 26·9452 + 8 = 245760 ≤ 245772 and 22·9452 + 8 = 207952.
   A is Friedman's hierarchy: A_1(n) = 2n, A_{k+1}(n) = A_k applied n times to 1.
 
@@ -94,6 +94,8 @@ letter by letter as it was built, and the stored ones were re-checked independen
   every pair i < j and, for the special sequence, the form and the "every block has a 1" clause.
   `--selftest` compares it with a literal transcription of the definition on 20000 random sequences.
 * `scripts/verify_special.py` is a pure-Python checker, practical only for short sequences.
+* `data/special_216_friedman.txt` is Friedman's hand-built special sequence (his Lemma 4.6). All
+  checkers accept it, which confirms that they implement his definition.
 * The fast and brute-force searches give identical node counts on m(1), m(2), m(3).
 
 ## Reproducing

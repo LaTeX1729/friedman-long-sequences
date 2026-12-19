@@ -71,7 +71,7 @@ A sequence $a$ over $\{1,2,3\}$ is \emph{special} if
 \end{definition}
 
 \begin{lemma}[Friedman \cite{Fr}, Lemma 4.3]\label{lem:fr}
-Let $k \ge 2$. If there is a special sequence of length at least $26k+8$, then
+Let $k \ge 3$. If there is a special sequence of length at least $26k+8$, then
 $n(3) > A_{k-1}(22k+8)$.
 \end{lemma}
 
@@ -103,7 +103,10 @@ $m(4) \ge 1310741$.
 Theorems~\ref{thm:special} and~\ref{thm:m4} are statements about explicit finite objects and were
 established by computer; Section~\ref{sec:verify} describes the checks. Corollary~\ref{cor:n3}
 depends in addition on Lemma~\ref{lem:fr}, which we use as stated in \cite{Fr} and have not
-re-proved.
+re-proved. In \cite{Fr} it is an immediate consequence of Lemmas~4.1 and~4.2 there: a special
+sequence $u\,1\,3^{n-1}$ with $n \ge 13k+5$ is extended by a $2$ and then by a suitable sequence over
+$\{2,3\}$ of length exceeding $A_{k-1}(2n-4k-2)$, and the result has property $*$. The substance is in
+those two lemmas and in the Main Lemma of \cite[Section~3]{Fr}.
 
 \begin{remark}
 As we read it, the proof of Lemma~4.3 in \cite{Fr} yields $n(3) > A_{k-1}(2n-4k-2)$ whenever the special sequence has
@@ -262,6 +265,13 @@ valid and some not: $20000$ sequences of length up to $36$ for the Python progra
 length up to $60$ for the C programs, with no disagreement. The exhaustive searches built on programs
 1 and 2 visit identical numbers of nodes for $m(1)$, $m(2)$, $m(3)$.
 
+As a check on our reading of Definition~\ref{def:special}, Friedman's own special sequence of
+length $216$ \cite[Lemma~4.6]{Fr},
+\[
+ 1\;2^{2}\;1\;3\;1^{7}\;3^{2}\;1\;3\;1\;3^{8}\;1\;3^{5}\;1\;3^{20}\;1^{2}\;3^{53}\;1\;3^{108},
+\]
+is accepted as special by programs 1 and 3 and by a third, pure-Python checker.
+
 A reader who prefers not to trust any of this needs only the run-length strings printed above: the
 special sequence has $\seqSruns$ runs, and a direct implementation of
 Definition~\ref{def:special} that works on runs is a short exercise.
@@ -286,7 +296,8 @@ This work was carried out in collaboration with Claude (Anthropic; model Claude 
 November and December 2026. W.~A.~K. posed the problem, directed the work and reviewed the results.
 The search and verification programs, the computations, the literature search and the first draft of
 this text were produced by Claude at his direction. The statements of Friedman's definition and
-Lemma~4.3 were checked against the text of the preprint of \cite{Fr}; the proof of that lemma was not audited.
+Lemma~4.3 were checked against the text of the preprint of \cite{Fr} and against W.~A.~K.'s own
+line-by-line notes on the published paper; the proof of that lemma was not audited.
 
 \begin{thebibliography}{9}
 \bibitem{Fr} H.~M.~Friedman, \emph{Long finite sequences}, J. Combin. Theory Ser.~A \textbf{95}
